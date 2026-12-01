@@ -203,7 +203,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:640px){.gig{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.gig time .m{font-size:10px;letter-spacing:.1em}.gig .go{grid-column:2}}
 
 /* cables drawn across the whole page: they scroll with the content, strong in the hero, faint below */
-.cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden}
+.cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.4s ease}
+.cables-page.ready{opacity:1}
 .cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cables-page path.glow{filter:drop-shadow(0 0 6px currentColor)}
 .hero .wrap{z-index:3}
@@ -587,13 +588,18 @@ main,footer{position:relative;z-index:3}
     var top=scrollY-300, bot=scrollY+innerHeight+300;
     cables.forEach(function(c){ if(all || (c.hi>top && c.lo<bot)) c.el.setAttribute('d',d(pts(c,t))); });
   }
-  layout(); draw(0,true);
-  var relayout=function(){ layout(); draw(performance.now(),true); };
+  var T=0;                                          // own clock: advances at most 1/30 s per frame, so a busy or slow
+                                                    // moment (page still loading, weak connection) never makes the cables jump
+  layout(); draw(T,true);
+  var rt=0, relayout=function(){ clearTimeout(rt); rt=setTimeout(function(){ layout(); draw(T,true); },250); };
   addEventListener('resize',function(){ if(document.documentElement.clientWidth!==W) relayout(); });   // ignore height-only resizes (mobile address bar)
-  addEventListener('load',relayout);
-  if(window.ResizeObserver){ var lastH=0; new ResizeObserver(function(){ var h=document.body.scrollHeight; if(Math.abs(h-lastH)>40){ lastH=h; relayout(); } }).observe(document.body); }
+  if(window.ResizeObserver){ var lastH=document.body.scrollHeight; new ResizeObserver(function(){ var h=document.body.scrollHeight; if(Math.abs(h-lastH)>40){ lastH=h; relayout(); } }).observe(document.body); }
+  // fade the cables in only once fonts and images are in place, so the page building up is never seen
+  var shown=false, show=function(){ if(shown) return; shown=true; clearTimeout(rt); layout(); draw(T,true); requestAnimationFrame(function(){ svg.classList.add('ready'); }); };
+  Promise.all([document.fonts?document.fonts.ready:0, new Promise(function(r){ if(document.readyState==='complete') r(); else addEventListener('load',r); })]).then(function(){ setTimeout(show,120); });
+  setTimeout(show,3500);                            // slow connection: show anyway
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still) return;
+  if(still){ svg.classList.add('ready'); return; }
   function move(x,y,fresh){ tx=x; ty=y+scrollY; if(fresh || px<-9e4 || inf<.05){ px=tx; py=ty; } on=1; last=performance.now(); }
   addEventListener('pointermove',function(e){ if(e.pointerType!=='touch') move(e.clientX,e.clientY); },{passive:true});
   addEventListener('pointerdown',function(e){ move(e.clientX,e.clientY,true); },{passive:true});
@@ -601,13 +607,14 @@ main,footer{position:relative;z-index:3}
   addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t) move(t.clientX,t.clientY); },{passive:true});
   document.addEventListener('pointerleave',function(){ on=0; });
   addEventListener('scroll',function(){ lastScroll=performance.now(); },{passive:true});
+  var prev=0;
   (function loop(t){
-    t=t||0;
+    t=t||0; T+=Math.min(prev?t-prev:16,33); prev=t;
     if(on && t-last>1600) on=0;
     var scrolling=t-lastScroll<250;                  // while the page scrolls under a finger, let go instead of dragging
     inf+=((on&&!scrolling?1:0)-inf)*.03;
     px+=(tx-px)*.07; py+=(ty-py)*.07;
-    draw(t,false); requestAnimationFrame(loop);
+    draw(T,false); requestAnimationFrame(loop);
   })();
 })();
 (function(){
