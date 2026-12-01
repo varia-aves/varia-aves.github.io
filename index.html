@@ -202,10 +202,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gigs-empty a{color:var(--pink)}
 @media (max-width:640px){.gig{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.gig time .m{font-size:10px;letter-spacing:.1em}.gig .go{grid-column:2}}
 
-/* one cable layer for the whole page: fixed, over the hero photo, behind all text */
-svg.cables.cables-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;opacity:.78;pointer-events:none}
-svg.cables.cables-bg path{stroke-width:1.6;filter:none}
-svg.cables.cables-bg.glow path{filter:drop-shadow(0 0 6px currentColor)}
+/* cables drawn across the whole page: they scroll with the content, strong in the hero, faint below */
+.cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden}
+.cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cables-page path.glow{filter:drop-shadow(0 0 6px currentColor)}
 .hero .wrap{z-index:3}
 main,footer{position:relative;z-index:3}
 </style>
@@ -214,12 +214,7 @@ main,footer{position:relative;z-index:3}
 <body>
 
 
-<svg class="cables cables-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M-40 120 C 300 40, 420 420, 760 300 S 1200 80, 1500 260" stroke="var(--cable-y)"/>
-  <path d="M-40 520 C 260 640, 520 200, 860 460 S 1260 760, 1500 560" stroke="var(--cable-o)"/>
-  <path d="M-40 760 C 340 820, 600 560, 920 700 S 1300 420, 1500 820" stroke="var(--cable-g)"/>
-  <path d="M200 -40 C 260 300, 80 520, 380 940" stroke="var(--cable-b)"/>
-</svg>
+<svg class="cables-page" id="cables" aria-hidden="true"></svg>
 <header class="hero">
   <figure class="hero-bg"><img src="media/passionskirche.jpg" alt="Varia Aves playing a modular system live in the dark nave of the Passionskirche Berlin" fetchpriority="high"></figure>
   <div class="wrap">
@@ -459,55 +454,98 @@ main,footer{position:relative;z-index:3}
 
 <script>
 (function(){
-  // one fixed cable layer for the whole page: strong over the hero, faint further down,
-  // anchors drift on slow sine waves and give way a little to the mouse or a finger
-  var C=[
-    {p:[-40,120,300,40,420,420,760,300,1200,80,1500,260],a:70,s:.00031,ph:0},
-    {p:[-40,520,260,640,520,200,860,460,1260,760,1500,560],a:85,s:.00024,ph:1.7},
-    {p:[-40,760,340,820,600,560,920,700,1300,420,1500,820],a:65,s:.00028,ph:3.1},
-    {p:[200,-40,260,300,80,520,380,940,380,940,380,940],a:60,s:.00021,ph:4.4,vx:1}
-  ];
-  var svg=document.querySelector('svg.cables-bg'); if(!svg) return;
-  var paths=svg.querySelectorAll('path'), hero=document.querySelector('.hero');
-  var VW=1440, VH=900, R=190, PUSH=34;          // radius and max push in screen px
-  var tx=-9999, ty=-9999, px=-9999, py=-9999, on=0, inf=0, last=0;
-  function wave(c,t){
-    var q=c.p.slice(), w=function(k){return Math.sin(t*c.s*(1+k*.37)+c.ph+k*1.9)*c.a*(k%2?1:.8);};
-    if(c.vx){ q[2]+=w(1); q[4]+=w(2); q[6]+=w(3)*.5; }
-    else { q[3]+=w(1); q[5]+=w(2); q[7]+=w(3)*.6; q[9]+=w(4); q[2]+=w(5)*.4; q[8]+=w(6)*.4; }
-    return q;
+  // patch cables across the whole page. They sit in the page (scroll past like content):
+  // four strong ones over the hero, then more and more faint ones further down.
+  // Each cable is a dense line of points so a mouse or finger can visibly push it aside.
+  var svg=document.getElementById('cables'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg', hero=document.querySelector('.hero');
+  var COLORS=['var(--cable-y)','var(--cable-o)','var(--cable-g)','var(--cable-b)'];
+  var cables=[], W=0, H=0, heroH=0, STEP=22;
+  var R=210, PUSH=58;                                   // reach and strength of the push, px
+  var tx=-1e5, ty=-1e5, px=-1e5, py=-1e5, on=0, inf=0, last=0;
+  function rnd(i,k){ var x=Math.sin(i*127.1+k*311.7)*43758.5453; return x-Math.floor(x); }
+  function make(i,o){
+    var p=document.createElementNS(NS,'path'); p.style.color=COLORS[i%4]; p.setAttribute('stroke',COLORS[i%4]);
+    svg.appendChild(p); o.el=p; o.i=i; cables.push(o);
   }
-  function push(q){
-    if(inf<.01) return q;
-    var W=innerWidth, H=innerHeight;
-    for(var i=0;i<q.length;i+=2){
-      var sx=q[i]/VW*W, sy=q[i+1]/VH*H, dx=sx-px, dy=sy-py, d=Math.sqrt(dx*dx+dy*dy);
-      if(d<R && d>.5){ var f=Math.pow(1-d/R,2)*PUSH*inf; sx+=dx/d*f; sy+=dy/d*f; q[i]=sx/W*VW; q[i+1]=sy/H*VH; }
+  function layout(){
+    W=document.documentElement.clientWidth;
+    H=Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    heroH=hero?hero.offsetHeight:700;
+    svg.style.height=H+'px'; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    while(svg.firstChild) svg.removeChild(svg.firstChild); cables=[];
+    // hero: the original four (three across, one falling down the left side)
+    [[.14,70],[.58,85],[.86,65]].forEach(function(c,i){ make(i,{dir:'h',y:heroH*c[0],a:c[1],k:.0042+.0009*i,s:.00031-.00004*i,ph:i*1.7,hero:1}); });
+    make(3,{dir:'v',x:Math.min(W*.14,200),y0:-40,y1:heroH+260,a:60,k:.0045,s:.00021,ph:4.4,hero:1});
+    // below the hero: a new cable roughly every 380px, alternating colours, some running down the edges
+    var n=4, y=heroH+120;
+    while(y<H+100){
+      var r1=rnd(n,1), r2=rnd(n,2);
+      if(r1<.22){ make(n,{dir:'v',x:(r2<.5?W*(.04+.1*r2):W*(.86+.1*r2)),y0:y-260,y1:y+520,a:40+40*r2,k:.004+.002*r1,s:.0002+.00015*r2,ph:n*1.3}); }
+      else      { make(n,{dir:'h',y:y,a:45+55*r2,k:.0028+.0028*r1,s:.00018+.00016*r2,ph:n*2.1}); }
+      n++; y+=300+170*rnd(n,3);
     }
-    return q;
+    cables.forEach(function(c){
+      // strength by depth: full in the hero, easing down to faint over ~1.2 screens below it
+      var cy=c.dir==='h'?c.y:(c.y0+c.y1)/2, k=Math.min(1,Math.max(0,(cy-heroH*.7)/(innerHeight*1.2)));
+      c.op=c.hero?.8:(.8-(.8-.2)*k); c.w=c.hero?1.8:(1.8-.5*k);
+      c.el.setAttribute('stroke-width',c.w.toFixed(2)); c.el.setAttribute('stroke-opacity',c.op.toFixed(3));
+      if(c.hero||k<.25) c.el.classList.add('glow');
+    });
   }
-  function path(q){ return 'M'+q[0]+' '+q[1]+' C'+q[2]+' '+q[3]+', '+q[4]+' '+q[5]+', '+q[6]+' '+q[7]+' S'+q[8]+' '+q[9]+', '+q[10]+' '+q[11]; }
-  function fade(){
-    // full strength while the hero is in view, faint once you scroll past it
-    var h=hero?hero.offsetHeight:600, k=Math.min(1,Math.max(0,scrollY/(h*.8)));
-    svg.style.opacity=(.78-(.78-.24)*k).toFixed(3);
-    svg.classList.toggle('glow',k<.5);
+  function pts(c,t){
+    var a=[], i, v;
+    if(c.dir==='h'){
+      for(v=-40; v<=W+40; v+=STEP){
+        a.push([v, c.y + Math.sin(v*c.k + t*c.s*6 + c.ph)*c.a + Math.sin(v*c.k*.43 - t*c.s*4 + c.ph*1.7)*c.a*.55]);
+      }
+    } else {
+      for(v=c.y0; v<=c.y1; v+=STEP){
+        a.push([c.x + Math.sin(v*c.k + t*c.s*6 + c.ph)*c.a + Math.sin(v*c.k*.5 - t*c.s*3)*c.a*.4, v]);
+      }
+    }
+    if(inf>.01){
+      for(i=0;i<a.length;i++){
+        var dx=a[i][0]-px, dy=a[i][1]-py, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<R){ var f=Math.pow(1-d/R,2)*PUSH*inf/Math.max(d,1); a[i][0]+=dx*f; a[i][1]+=dy*f; }
+      }
+    }
+    return a;
   }
-  function draw(t){ for(var i=0;i<C.length;i++) paths[i].setAttribute('d',path(push(wave(C[i],t)))); }
-  addEventListener('scroll',fade,{passive:true}); addEventListener('resize',fade); fade();
+  function d(a){
+    // smooth line through the points (quadratic curves through midpoints)
+    var s='M'+a[0][0].toFixed(1)+' '+a[0][1].toFixed(1), i;
+    for(i=1;i<a.length-1;i++){
+      var mx=(a[i][0]+a[i+1][0])/2, my=(a[i][1]+a[i+1][1])/2;
+      s+=' Q'+a[i][0].toFixed(1)+' '+a[i][1].toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1);
+    }
+    return s+' L'+a[a.length-1][0].toFixed(1)+' '+a[a.length-1][1].toFixed(1);
+  }
+  function draw(t,all){
+    var top=scrollY-300, bot=scrollY+innerHeight+300;
+    cables.forEach(function(c){
+      var lo=c.dir==='h'?c.y-c.a*1.6-PUSH:c.y0, hi=c.dir==='h'?c.y+c.a*1.6+PUSH:c.y1;
+      if(all || (hi>top && lo<bot)) c.el.setAttribute('d',d(pts(c,t)));   // only redraw what is on screen
+    });
+  }
+  layout(); draw(0,true);
+  var relayout=function(){ layout(); draw(performance.now(),true); };
+  addEventListener('resize',relayout); addEventListener('load',relayout);
+  if(window.ResizeObserver){ var lastH=0; new ResizeObserver(function(){ var h=document.body.scrollHeight; if(Math.abs(h-lastH)>40){ lastH=h; relayout(); } }).observe(document.body); }
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still){ draw(0); return; }
-  function move(x,y){ tx=x; ty=y; if(px<-9000){px=x;py=y;} on=1; last=performance.now(); }
+  if(still) return;
+  function move(x,y){ tx=x; ty=y+scrollY; if(px<-9e4){px=tx;py=ty;} on=1; last=performance.now(); }
   addEventListener('pointermove',function(e){ move(e.clientX,e.clientY); },{passive:true});
   addEventListener('pointerdown',function(e){ move(e.clientX,e.clientY); },{passive:true});
+  addEventListener('touchstart',function(e){ var t=e.touches[0]; if(t) move(t.clientX,t.clientY); },{passive:true});
   addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t) move(t.clientX,t.clientY); },{passive:true});
   document.addEventListener('pointerleave',function(){ on=0; });
   (function loop(t){
     t=t||0;
-    if(on && t-last>1600) on=0;                 // fingers lift: cables settle back
-    inf+=((on?1:0)-inf)*.05;                    // ease in and out
-    px+=(tx-px)*.12; py+=(ty-py)*.12;            // follow the pointer softly
-    draw(t); requestAnimationFrame(loop);
+    if(on && t-last>1800) on=0;                       // finger lifted / mouse resting: settle back
+    inf+=((on?1:0)-inf)*.08;
+    px+=(tx-px)*.18; py+=(ty-py)*.18;
+    draw(t,false); requestAnimationFrame(loop);
   })();
 })();
 (function(){
