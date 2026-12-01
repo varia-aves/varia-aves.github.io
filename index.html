@@ -519,11 +519,11 @@ main,footer{position:relative;z-index:3}
     if(c.kind==='orig') return bez(sway(ORIG[c.o],t),W/1440,heroH/900,46,true,a);
     if(c.kind==='bluehead') return bez(sway(ORIG[3],t),W/1440,heroH/900,40,false,a);
     if(c.kind==='blue'){                               // one piece of the blue cable below the hero
-      var e=blueEnd(t), x0=e[0], y0=e[1], xt=Math.min(W*.07,110), from=Math.max(c.y0,y0);
-      if(c.first) a.push([x0,y0]);
+      var e=blueEnd(t), x0=e[0], y0=e[1], xt=Math.min(W*.07,110);
+      var k0=Math.max(0,Math.floor((c.y0-y0)/STEP)), k1=Math.floor((c.y1-y0)/STEP);
       var m0=Math.max(-1.2,Math.min(1.2,e[2]));
-      for(v=Math.ceil((from+.01-y0)/STEP)*STEP+y0; v<=c.y1; v+=STEP){
-        var dv=v-y0, b=sm(dv/520);
+      for(var kk=k0; kk<=k1; kk++){
+        v=y0+kk*STEP; var dv=v-y0, b=sm(dv/520);
         var along=x0+m0*Math.min(dv,520)*(1-.5*Math.min(dv,520)/520);          // keep going the way the hero cable was heading, easing off
         var path=x0+(xt-x0)*sm(dv/900) + meander(BLUE,v,t)*sm(dv/450);          // then settle into the slow meander at the left edge
         a.push([along*(1-b)+path*b, v]);
@@ -531,8 +531,8 @@ main,footer{position:relative;z-index:3}
       return a;
     }
     if(c.kind==='right'){                              // one piece of the green cable from the right
-      var y1=heroH*.82, xr=W*.93;
-      for(v=c.y0; v<=c.y1; v+=STEP){
+      var y1=heroH*.82, xr=W*.93, j0=Math.floor((c.y0-y1)/STEP), j1=Math.floor((c.y1-y1)/STEP);
+      for(var jj=j0; jj<=j1; jj++){ v=y1+jj*STEP;
         var k=sm((v-y1)/420);
         a.push([W+60+(xr-(W+60))*k + meander(GREEN,v,t)*k, v]);
       }
@@ -551,8 +551,8 @@ main,footer{position:relative;z-index:3}
     while(y<H+40){
       var y1=Math.min(H+40,y+CHUNK);
       var o=make(g,{kind:kind,y0:y,y1:y1,first:first,lo:y-80,hi:y1+80});
-      o.el.setAttribute('stroke-width','1.7'); first=false;
-      if(y1>=H+40) break; y=y1-STEP;   // one step overlap so pieces join
+      o.el.setAttribute('stroke-width','1.7'); o.el.setAttribute('stroke-linecap','butt'); first=false;
+      if(y1>=H+40) break; y=y1;   // neighbours share exactly one point: no doubled, brighter spot at the joint
     }
   }
   function layout(){
@@ -564,7 +564,7 @@ main,footer{position:relative;z-index:3}
     defs=document.createElementNS(NS,'defs'); svg.appendChild(defs);
     for(var j=0;j<3;j++){ var h=make(COLORS[j],{kind:'orig',o:j,lo:-60,hi:heroH+60}); h.el.setAttribute('stroke-width','2'); h.el.setAttribute('stroke-opacity','.85'); }
     var gb=gradient('cgb',COLORS[3]), gg=gradient('cgg',COLORS[2]);
-    var bh=make(gb,{kind:'bluehead',lo:-60,hi:heroH+80}); bh.el.setAttribute('stroke-width','1.9');
+    var bh=make(gb,{kind:'bluehead',lo:-60,hi:heroH+80}); bh.el.setAttribute('stroke-width','1.7'); bh.el.setAttribute('stroke-linecap','butt');
     pieces('blue',gb,gb,heroH*.9);
     pieces('right',gg,gg,heroH*.82);
     var n=4, y=heroH+140;
