@@ -135,7 +135,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .live,.listen,.book{grid-template-columns:1fr}
   .hero{min-height:0;padding-bottom:56px}
   .hero>.wrap:last-child,.hero>.wrap:last-child>div{display:contents}
-  .cables{z-index:2;opacity:.85}
   .hero .namerow,.hero .tag,.hero .facts,.hero .cta{order:4;position:relative;z-index:3;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   .hero .namerow{order:2;z-index:3}
   .namerow .burger{margin-top:.2em}
@@ -203,11 +202,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gigs-empty a{color:var(--pink)}
 @media (max-width:640px){.gig{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.gig time .m{font-size:10px;letter-spacing:.1em}.gig .go{grid-column:2}}
 
-/* cables across the whole page: fixed, faint, behind all content */
-svg.cables.cables-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.24;pointer-events:none}
-svg.cables.cables-bg path{stroke-width:1.4;filter:none}
-main,footer{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){svg.cables.cables-bg{opacity:.1}}
+/* one cable layer for the whole page: fixed, over the hero photo, behind all text */
+svg.cables.cables-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;opacity:.78;pointer-events:none}
+svg.cables.cables-bg path{stroke-width:1.6;filter:none}
+svg.cables.cables-bg.glow path{filter:drop-shadow(0 0 6px currentColor)}
+.hero .wrap{z-index:3}
+main,footer{position:relative;z-index:3}
 </style>
 <script data-goatcounter="https://varia-aves.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -222,12 +222,6 @@ main,footer{position:relative;z-index:1}
 </svg>
 <header class="hero">
   <figure class="hero-bg"><img src="media/passionskirche.jpg" alt="Varia Aves playing a modular system live in the dark nave of the Passionskirche Berlin" fetchpriority="high"></figure>
-  <svg class="cables" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-40 120 C 300 40, 420 420, 760 300 S 1200 80, 1500 260" stroke="var(--cable-y)"/>
-    <path d="M-40 520 C 260 640, 520 200, 860 460 S 1260 760, 1500 560" stroke="var(--cable-o)"/>
-    <path d="M-40 760 C 340 820, 600 560, 920 700 S 1300 420, 1500 820" stroke="var(--cable-g)"/>
-    <path d="M200 -40 C 260 300, 80 520, 380 940" stroke="var(--cable-b)"/>
-  </svg>
   <div class="wrap">
     <div>
       <div class="namerow">
@@ -465,24 +459,56 @@ main,footer{position:relative;z-index:1}
 
 <script>
 (function(){
-  // each cable: two-segment cubic; anchors drift on slow sine waves so the cables sway like they hang off a patched rack
+  // one fixed cable layer for the whole page: strong over the hero, faint further down,
+  // anchors drift on slow sine waves and give way a little to the mouse or a finger
   var C=[
     {p:[-40,120,300,40,420,420,760,300,1200,80,1500,260],a:70,s:.00031,ph:0},
     {p:[-40,520,260,640,520,200,860,460,1260,760,1500,560],a:85,s:.00024,ph:1.7},
     {p:[-40,760,340,820,600,560,920,700,1300,420,1500,820],a:65,s:.00028,ph:3.1},
     {p:[200,-40,260,300,80,520,380,940,380,940,380,940],a:60,s:.00021,ph:4.4,vx:1}
   ];
-  var svgs=document.querySelectorAll('svg.cables');
-  function d(c,t){
-    var q=c.p.slice(), w=function(i,k){return Math.sin(t*c.s*(1+k*.37)+c.ph+k*1.9)*c.a*(k%2?1:.8);};
-    if(c.vx){ q[2]+=w(0,1); q[4]+=w(0,2); q[6]+=w(0,3)*.5; }
-    else { q[3]+=w(0,1); q[5]+=w(0,2); q[7]+=w(0,3)*.6; q[9]+=w(0,4); q[2]+=w(0,5)*.4; q[8]+=w(0,6)*.4; }
-    return 'M'+q[0]+' '+q[1]+' C'+q[2]+' '+q[3]+', '+q[4]+' '+q[5]+', '+q[6]+' '+q[7]+' S'+q[8]+' '+q[9]+', '+q[10]+' '+q[11];
+  var svg=document.querySelector('svg.cables-bg'); if(!svg) return;
+  var paths=svg.querySelectorAll('path'), hero=document.querySelector('.hero');
+  var VW=1440, VH=900, R=190, PUSH=34;          // radius and max push in screen px
+  var tx=-9999, ty=-9999, px=-9999, py=-9999, on=0, inf=0, last=0;
+  function wave(c,t){
+    var q=c.p.slice(), w=function(k){return Math.sin(t*c.s*(1+k*.37)+c.ph+k*1.9)*c.a*(k%2?1:.8);};
+    if(c.vx){ q[2]+=w(1); q[4]+=w(2); q[6]+=w(3)*.5; }
+    else { q[3]+=w(1); q[5]+=w(2); q[7]+=w(3)*.6; q[9]+=w(4); q[2]+=w(5)*.4; q[8]+=w(6)*.4; }
+    return q;
   }
-  function draw(t){ svgs.forEach(function(sv,k){ var ps=sv.querySelectorAll('path'); for(var i=0;i<C.length;i++) ps[i].setAttribute('d',d(C[i],t+k*41000)); }); }
+  function push(q){
+    if(inf<.01) return q;
+    var W=innerWidth, H=innerHeight;
+    for(var i=0;i<q.length;i+=2){
+      var sx=q[i]/VW*W, sy=q[i+1]/VH*H, dx=sx-px, dy=sy-py, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<R && d>.5){ var f=Math.pow(1-d/R,2)*PUSH*inf; sx+=dx/d*f; sy+=dy/d*f; q[i]=sx/W*VW; q[i+1]=sy/H*VH; }
+    }
+    return q;
+  }
+  function path(q){ return 'M'+q[0]+' '+q[1]+' C'+q[2]+' '+q[3]+', '+q[4]+' '+q[5]+', '+q[6]+' '+q[7]+' S'+q[8]+' '+q[9]+', '+q[10]+' '+q[11]; }
+  function fade(){
+    // full strength while the hero is in view, faint once you scroll past it
+    var h=hero?hero.offsetHeight:600, k=Math.min(1,Math.max(0,scrollY/(h*.8)));
+    svg.style.opacity=(.78-(.78-.24)*k).toFixed(3);
+    svg.classList.toggle('glow',k<.5);
+  }
+  function draw(t){ for(var i=0;i<C.length;i++) paths[i].setAttribute('d',path(push(wave(C[i],t)))); }
+  addEventListener('scroll',fade,{passive:true}); addEventListener('resize',fade); fade();
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(still){ draw(0); return; }
-  (function loop(t){ draw(t||0); requestAnimationFrame(loop); })();
+  function move(x,y){ tx=x; ty=y; if(px<-9000){px=x;py=y;} on=1; last=performance.now(); }
+  addEventListener('pointermove',function(e){ move(e.clientX,e.clientY); },{passive:true});
+  addEventListener('pointerdown',function(e){ move(e.clientX,e.clientY); },{passive:true});
+  addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t) move(t.clientX,t.clientY); },{passive:true});
+  document.addEventListener('pointerleave',function(){ on=0; });
+  (function loop(t){
+    t=t||0;
+    if(on && t-last>1600) on=0;                 // fingers lift: cables settle back
+    inf+=((on?1:0)-inf)*.05;                    // ease in and out
+    px+=(tx-px)*.12; py+=(ty-py)*.12;            // follow the pointer softly
+    draw(t); requestAnimationFrame(loop);
+  })();
 })();
 (function(){
   // stretch "Aves" with letter-spacing so its right edge lines up with "Varia"
