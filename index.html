@@ -90,6 +90,10 @@ section{padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--line)}
 /* listen */
 .listen{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card.feature{grid-column:1/-1;min-height:clamp(380px,46vw,560px)}
+.card.video{display:block;min-height:0;background:var(--ground-2)}
+.card.video img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;z-index:auto}
+.card.video::after{display:none}
+.card.video .in{padding:22px 24px 26px}
 .card.feature h3{font-size:clamp(28px,4vw,48px)}
 .card .badge{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:var(--pink);color:var(--ground);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;border-radius:6px;overflow:hidden;text-decoration:none;isolation:isolate}
@@ -223,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li>Building techno live</li><li>Eurorack + TR-1000</li><li>No backing tracks</li><li>Berlin</li>
       </ul>
       <div class="cta">
-        <a class="btn solid" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">▶ Hear the latest set</a>
+        <a class="btn solid" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">▶ Watch the latest set</a>
         <a class="btn ghost" href="#booking">Booking</a>
       </div>
     </div>
@@ -295,13 +299,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head"><h2>Listen &amp; watch</h2><span class="label">Recordings</span></div>
       <div class="listen">
-        <a class="card feature" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
-          <img src="media/live-pink.jpg" alt="" loading="lazy" style="object-position:50% 35%">
+        <a class="card feature video" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">
+          <img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001 in red light" loading="lazy">
           <div class="in">
             <span class="badge">Latest set</span><br>
+            <span class="label">YouTube · 85 min live set · Nov 2026</span>
+            <h3>Live at OSZI 001, ciao ciao Berlin</h3>
+            <p>Closing set of OSZI 001 "Slow Burn", recorded in Kreuzberg. Modular and hardware, fully improvised.</p>
+            <span class="play"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 10.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the set</span>
+          </div>
+        </a>
+        <a class="card" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
+          <img src="media/live-pink.jpg" alt="" loading="lazy" style="object-position:50% 35%">
+          <div class="in">
             <span class="label">SoundCloud · Live recording</span>
             <h3>Live at Endrave, Rostock</h3>
-            <p>The set that sums up where the sound is right now. Recorded live, fully improvised.</p>
+            <p>Recorded live, fully improvised.</p>
             <span class="play"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 10.5v13l10.5-6.5z" fill="currentColor"/></svg>Listen on SoundCloud</span>
           </div>
         </a>
@@ -312,15 +325,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <h3>Live at FLOW by Projektil, Passionskirche Berlin</h3>
             <p>Full live set, filmed on the night.</p>
             <span class="play"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 10.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the set</span>
-          </div>
-        </a>
-        <a class="card" href="https://on.soundcloud.com/bLrwi65j3UOjaRlMOd" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-set">
-          <img src="media/live-blue.jpg" alt="" loading="lazy">
-          <div class="in">
-            <span class="label">SoundCloud · Live recording</span>
-            <h3>Live set</h3>
-            <p>Recorded live, unedited.</p>
-            <span class="play"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 10.5v13l10.5-6.5z" fill="currentColor"/></svg>Listen on SoundCloud</span>
           </div>
         </a>
       </div>
