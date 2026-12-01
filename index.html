@@ -203,10 +203,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:640px){.gig{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.gig time .m{font-size:10px;letter-spacing:.1em}.gig .go{grid-column:2}}
 
 /* cables drawn across the whole page: they scroll with the content, strong in the hero, faint below */
-.cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.4s ease}
-.cables-page.ready{opacity:1}
+.cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
 .cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cables-page path.glow{filter:drop-shadow(0 0 6px currentColor)}
 .hero .wrap{z-index:3}
 main,footer{position:relative;z-index:3}
 </style>
@@ -456,40 +454,42 @@ main,footer{position:relative;z-index:3}
 <script>
 (function(){
   // patch cables across the whole page. They sit in the page and scroll past like content.
-  // Hero: the original four sweeping cables (bezier shapes, slow sway). The falling blue one keeps
-  // going down the page, a green one swings in from the right below the hero, and further down a new
-  // faint cable crosses the page every so often. Mouse/finger bends them softly.
+  // Hero: the original four sweeping cables. The falling blue one keeps going down the page,
+  // a green one swings in from the right below the hero, and further down a new faint cable
+  // crosses the page every so often. Mouse/finger bends them softly.
+  // Performance: no SVG filters, long cables are cut into short pieces and only what is on
+  // screen gets redrawn, so phones only repaint a small area per frame.
   var svg=document.getElementById('cables'); if(!svg) return;
   var NS='http://www.w3.org/2000/svg', hero=document.querySelector('.hero');
   var COLORS=['var(--cable-y)','var(--cable-o)','var(--cable-g)','var(--cable-b)'];
-  var cables=[], W=0, H=0, heroH=0, STEP=22, defs, VH0=innerHeight;
-  var R=220, PUSH=34, EASE=.045;                        // reach and strength of the push (px), how slowly points follow
+  var cables=[], W=0, H=0, heroH=0, STEP=24, CHUNK=600, defs, VH0=innerHeight;
+  var R=220, PUSH=34, EASE=.045;
   var tx=-1e5, ty=-1e5, px=-1e5, py=-1e5, on=0, inf=0, last=0, lastScroll=-1e5;
-  // the original hero cables, in a 1440 x 900 box stretched over the hero
   var ORIG=[
     {p:[-40,120,300,40,420,420,760,300,1200,80,1500,260],a:70,s:.00031,ph:0},
     {p:[-40,520,260,640,520,200,860,460,1260,760,1500,560],a:85,s:.00024,ph:1.7},
     {p:[-40,760,340,820,600,560,920,700,1300,420,1500,820],a:65,s:.00028,ph:3.1},
     {p:[200,-40,260,300,80,520,380,940,380,940,380,940],a:60,s:.00021,ph:4.4,vx:1}
   ];
+  var BLUE={k:.0021,s:.00021,a:55,ph:4.4}, GREEN={k:.0017,s:.00017,a:40,ph:2.2};
   function rnd(i,k){ var x=Math.sin(i*127.1+k*311.7)*43758.5453; return x-Math.floor(x); }
   function sm(x){ x=Math.min(1,Math.max(0,x)); return x*x*(3-2*x); }
   function depth(y){ return Math.min(1,Math.max(0,(y-heroH*.7)/(VH0*1.2))); }
-  function make(i,o){
-    var p=document.createElementNS(NS,'path'); p.style.color=COLORS[i%4]; p.setAttribute('stroke',COLORS[i%4]);
-    svg.appendChild(p); o.el=p; o.i=i; cables.push(o); return o;
+  function make(color,o){
+    var p=document.createElementNS(NS,'path'); p.setAttribute('stroke',color);
+    svg.appendChild(p); o.el=p; cables.push(o); return o;
   }
-  function gradient(id,color,from){
+  function gradient(id,color){
     var g=document.createElementNS(NS,'linearGradient');
     g.setAttribute('id',id); g.setAttribute('gradientUnits','userSpaceOnUse');
     g.setAttribute('x1',0); g.setAttribute('y1',0); g.setAttribute('x2',0); g.setAttribute('y2',H);
-    [[0,from],[heroH*.7/H,from],[Math.min(1,(heroH*.7+VH0*1.2)/H),.2],[1,.2]].forEach(function(s){
+    [[0,.8],[heroH*.7/H,.8],[Math.min(1,(heroH*.7+VH0*1.2)/H),.2],[1,.2]].forEach(function(s){
       var st=document.createElementNS(NS,'stop'); st.setAttribute('offset',s[0]); st.setAttribute('style','stop-color:'+color+';stop-opacity:'+s[1]); g.appendChild(st);
     });
     defs.appendChild(g); return 'url(#'+id+')';
   }
   // --- shapes -------------------------------------------------------------
-  function sway(o,t){            // original control-point sway, slowed a bit
+  function sway(o,t){
     var q=o.p.slice(), w=function(k){return Math.sin(t*.7*o.s*(1+k*.37)+o.ph+k*1.9)*o.a*(k%2?1:.8);};
     if(o.vx){ q[2]+=w(1); q[4]+=w(2); q[6]+=w(3)*.5; }
     else { q[3]+=w(1); q[5]+=w(2); q[7]+=w(3)*.6; q[9]+=w(4); q[2]+=w(5)*.4; q[8]+=w(6)*.4; }
@@ -509,33 +509,44 @@ main,footer{position:relative;z-index:3}
     var s1=Math.sin(t*c.s*.7+c.ph), s2=Math.sin(t*c.s*.56+c.ph*1.3);
     return Math.sin(v*c.k + c.ph + s1*.9)*c.a*.8 + Math.sin(v*c.k*.5 - s2*.6)*c.a*.4;
   }
+  function blueEnd(t){ var q=sway(ORIG[3],t); return [q[6]*W/1440, q[7]*heroH/900]; }
   function base(c,t){
-    var a=[], v, sx=W/1440, sy=heroH/900;
-    if(c.kind==='orig'){ return bez(sway(ORIG[c.o],t),sx,sy,46,true,a); }
-    if(c.kind==='blue'){                              // original falling cable, then on down the page
-      bez(sway(ORIG[3],t),sx,sy,40,false,a);
-      var e=a[a.length-1], x0=e[0], y0=e[1], xt=Math.min(W*.07,110);
-      for(v=y0+STEP; v<=H+40; v+=STEP){
-        var r=sm((v-y0)/700);
-        a.push([x0+(xt-x0)*r + meander(c,v,t)*sm((v-y0)/350), v]);
+    var a=[], v;
+    if(c.kind==='orig') return bez(sway(ORIG[c.o],t),W/1440,heroH/900,46,true,a);
+    if(c.kind==='bluehead') return bez(sway(ORIG[3],t),W/1440,heroH/900,40,false,a);
+    if(c.kind==='blue'){                               // one piece of the blue cable below the hero
+      var e=blueEnd(t), x0=e[0], y0=e[1], xt=Math.min(W*.07,110), from=Math.max(c.y0,y0);
+      if(c.first) a.push([x0,y0]);
+      for(v=Math.ceil((from+.01-y0)/STEP)*STEP+y0; v<=c.y1; v+=STEP){
+        a.push([x0+(xt-x0)*sm((v-y0)/700) + meander(BLUE,v,t)*sm((v-y0)/350), v]);
       }
       return a;
     }
-    if(c.kind==='right'){                             // swings in from the right edge below the hero
+    if(c.kind==='right'){                              // one piece of the green cable from the right
       var y1=heroH*.82, xr=W*.93;
-      for(v=y1; v<=H+40; v+=STEP){
+      for(v=c.y0; v<=c.y1; v+=STEP){
         var k=sm((v-y1)/420);
-        a.push([W+60+(xr-(W+60))*k + meander(c,v,t)*k, v]);
+        a.push([W+60+(xr-(W+60))*k + meander(GREEN,v,t)*k, v]);
       }
       return a;
     }
-    var s1=Math.sin(t*c.s*.7+c.ph), s2=Math.sin(t*c.s*.56+c.ph*1.3);   // crossing cables further down
+    var s1=Math.sin(t*c.s*.7+c.ph), s2=Math.sin(t*c.s*.56+c.ph*1.3);
     for(v=-40; v<=W+40; v+=STEP){
       a.push([v, c.y + Math.sin(v*c.k + c.ph + s1*.9)*c.a*.8 + Math.sin(v*c.k*.43 + c.ph*1.7 - s2*.7)*c.a*.5]);
     }
     return a;
   }
   // --- layout ---------------------------------------------------------------
+  function pieces(kind,color,g,from){
+    // long cable cut into short overlapping pieces (each repaints on its own)
+    var y=from, first=true;
+    while(y<H+40){
+      var y1=Math.min(H+40,y+CHUNK);
+      var o=make(g,{kind:kind,y0:y,y1:y1,first:first,lo:y-80,hi:y1+80});
+      o.el.setAttribute('stroke-width','1.7'); first=false;
+      if(y1>=H+40) break; y=y1-STEP;   // one step overlap so pieces join
+    }
+  }
   function layout(){
     W=document.documentElement.clientWidth;
     H=Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
@@ -543,26 +554,23 @@ main,footer{position:relative;z-index:3}
     svg.style.height=H+'px'; svg.setAttribute('viewBox','0 0 '+W+' '+H);
     while(svg.firstChild) svg.removeChild(svg.firstChild); cables=[];
     defs=document.createElementNS(NS,'defs'); svg.appendChild(defs);
-    for(var j=0;j<3;j++) make(j,{kind:'orig',o:j,lo:-60,hi:heroH+60,hero:1});
-    make(3,{kind:'blue',k:.0021,s:.00021,a:55,ph:4.4,lo:-60,hi:H+60,grad:.8});
-    make(2,{kind:'right',k:.0017,s:.00017,a:40,ph:2.2,lo:heroH*.8,hi:H+60,grad:.8});
+    for(var j=0;j<3;j++){ var h=make(COLORS[j],{kind:'orig',o:j,lo:-60,hi:heroH+60}); h.el.setAttribute('stroke-width','2'); h.el.setAttribute('stroke-opacity','.85'); }
+    var gb=gradient('cgb',COLORS[3]), gg=gradient('cgg',COLORS[2]);
+    var bh=make(gb,{kind:'bluehead',lo:-60,hi:heroH+80}); bh.el.setAttribute('stroke-width','1.9');
+    pieces('blue',gb,gb,heroH*.9);
+    pieces('right',gg,gg,heroH*.82);
     var n=4, y=heroH+140;
     while(y<H+60){
-      var r1=rnd(n,1), r2=rnd(n,2), amp=45+50*r2;
-      make(n,{kind:'h',y:y,a:amp,k:.0028+.0026*r1,s:.00018+.00014*r2,ph:n*2.1,lo:y-amp*1.4-PUSH,hi:y+amp*1.4+PUSH});
+      var r1=rnd(n,1), r2=rnd(n,2), amp=45+50*r2, k=depth(y);
+      var c=make(COLORS[n%4],{kind:'h',y:y,a:amp,k:.0028+.0026*r1,s:.00018+.00014*r2,ph:n*2.1,lo:y-amp*1.4-PUSH,hi:y+amp*1.4+PUSH});
+      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2)); c.el.setAttribute('stroke-opacity',(.8-(.8-.2)*k).toFixed(3));
       n++; y+=300+170*rnd(n,3);
     }
-    cables.forEach(function(c,j){
-      if(c.grad){ c.el.setAttribute('stroke',gradient('cg'+j,COLORS[c.i%4],c.grad)); c.el.setAttribute('stroke-width','1.7'); return; }
-      var k=c.hero?0:depth(c.y);
-      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2));
-      c.el.setAttribute('stroke-opacity',(.8-(.8-.2)*k).toFixed(3));
-      if(k<.25) c.el.classList.add('glow');
-    });
   }
   // --- soft push + drawing --------------------------------------------------
   function pts(c,t){
     var a=base(c,t), i;
+    if(!a.length) return a;
     if(!c.off || c.off.length!==a.length*2) c.off=new Float32Array(a.length*2);
     var o=c.off;
     for(i=0;i<a.length;i++){
@@ -577,6 +585,7 @@ main,footer{position:relative;z-index:3}
     return a;
   }
   function d(a){
+    if(a.length<2) return '';
     var s='M'+a[0][0].toFixed(1)+' '+a[0][1].toFixed(1), i;
     for(i=1;i<a.length-1;i++){
       var mx=(a[i][0]+a[i+1][0])/2, my=(a[i][1]+a[i+1][1])/2;
@@ -585,21 +594,18 @@ main,footer{position:relative;z-index:3}
     return s+' L'+a[a.length-1][0].toFixed(1)+' '+a[a.length-1][1].toFixed(1);
   }
   function draw(t,all){
-    var top=scrollY-300, bot=scrollY+innerHeight+300;
-    cables.forEach(function(c){ if(all || (c.hi>top && c.lo<bot)) c.el.setAttribute('d',d(pts(c,t))); });
+    var top=scrollY-200, bot=scrollY+innerHeight+200;
+    for(var i=0;i<cables.length;i++){ var c=cables[i]; if(all || (c.hi>top && c.lo<bot)) c.el.setAttribute('d',d(pts(c,t))); }
   }
-  var T=0;                                          // own clock: advances at most 1/30 s per frame, so a busy or slow
-                                                    // moment (page still loading, weak connection) never makes the cables jump
+  var T=0;                                          // own clock: advances at most 1/30 s per frame, so a busy moment never makes the cables jump
   layout(); draw(T,true);
   var rt=0, relayout=function(){ clearTimeout(rt); rt=setTimeout(function(){ layout(); draw(T,true); },250); };
   addEventListener('resize',function(){ if(document.documentElement.clientWidth!==W) relayout(); });   // ignore height-only resizes (mobile address bar)
   if(window.ResizeObserver){ var lastH=document.body.scrollHeight; new ResizeObserver(function(){ var h=document.body.scrollHeight; if(Math.abs(h-lastH)>40){ lastH=h; relayout(); } }).observe(document.body); }
-  // fade the cables in only once fonts and images are in place, so the page building up is never seen
-  var shown=false, show=function(){ if(shown) return; shown=true; clearTimeout(rt); layout(); draw(T,true); requestAnimationFrame(function(){ svg.classList.add('ready'); }); };
-  Promise.all([document.fonts?document.fonts.ready:0, new Promise(function(r){ if(document.readyState==='complete') r(); else addEventListener('load',r); })]).then(function(){ setTimeout(show,120); });
-  setTimeout(show,3500);                            // slow connection: show anyway
+  // cables are there from the first moment; once fonts/images have settled, one quiet re-measure
+  Promise.all([document.fonts?document.fonts.ready:0, new Promise(function(r){ if(document.readyState==='complete') r(); else addEventListener('load',r); })]).then(function(){ if(Math.abs((hero?hero.offsetHeight:heroH)-heroH)>2 || document.documentElement.clientWidth!==W) relayout(); });
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still){ svg.classList.add('ready'); return; }
+  if(still) return;
   function move(x,y,fresh){ tx=x; ty=y+scrollY; if(fresh || px<-9e4 || inf<.05){ px=tx; py=ty; } on=1; last=performance.now(); }
   addEventListener('pointermove',function(e){ if(e.pointerType!=='touch') move(e.clientX,e.clientY); },{passive:true});
   addEventListener('pointerdown',function(e){ move(e.clientX,e.clientY,true); },{passive:true});
@@ -611,10 +617,11 @@ main,footer{position:relative;z-index:3}
   (function loop(t){
     t=t||0; T+=Math.min(prev?t-prev:16,33); prev=t;
     if(on && t-last>1600) on=0;
-    var scrolling=t-lastScroll<250;                  // while the page scrolls under a finger, let go instead of dragging
+    var scrolling=t-lastScroll<250;
     inf+=((on&&!scrolling?1:0)-inf)*.03;
     px+=(tx-px)*.07; py+=(ty-py)*.07;
-    draw(T,false); requestAnimationFrame(loop);
+    if(!document.hidden) draw(T,false);
+    requestAnimationFrame(loop);
   })();
 })();
 (function(){
