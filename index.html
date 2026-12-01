@@ -202,12 +202,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gigs-empty{margin:0;color:var(--muted)}
 .gigs-empty a{color:var(--pink)}
 @media (max-width:640px){.gig{grid-template-columns:84px minmax(0,1fr);gap:8px 18px}.gig time .m{font-size:10px;letter-spacing:.1em}.gig .go{grid-column:2}}
+
+/* cables across the whole page: fixed, faint, behind all content */
+svg.cables.cables-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.24;pointer-events:none}
+svg.cables.cables-bg path{stroke-width:1.4;filter:none}
+main,footer{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){svg.cables.cables-bg{opacity:.1}}
 </style>
 <script data-goatcounter="https://varia-aves.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
 
+<svg class="cables cables-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 120 C 300 40, 420 420, 760 300 S 1200 80, 1500 260" stroke="var(--cable-y)"/>
+  <path d="M-40 520 C 260 640, 520 200, 860 460 S 1260 760, 1500 560" stroke="var(--cable-o)"/>
+  <path d="M-40 760 C 340 820, 600 560, 920 700 S 1300 420, 1500 820" stroke="var(--cable-g)"/>
+  <path d="M200 -40 C 260 300, 80 520, 380 940" stroke="var(--cable-b)"/>
+</svg>
 <header class="hero">
   <figure class="hero-bg"><img src="media/passionskirche.jpg" alt="Varia Aves playing a modular system live in the dark nave of the Passionskirche Berlin" fetchpriority="high"></figure>
   <svg class="cables" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
@@ -460,14 +472,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     {p:[-40,760,340,820,600,560,920,700,1300,420,1500,820],a:65,s:.00028,ph:3.1},
     {p:[200,-40,260,300,80,520,380,940,380,940,380,940],a:60,s:.00021,ph:4.4,vx:1}
   ];
-  var paths=document.querySelectorAll('.cables path');
+  var svgs=document.querySelectorAll('svg.cables');
   function d(c,t){
     var q=c.p.slice(), w=function(i,k){return Math.sin(t*c.s*(1+k*.37)+c.ph+k*1.9)*c.a*(k%2?1:.8);};
     if(c.vx){ q[2]+=w(0,1); q[4]+=w(0,2); q[6]+=w(0,3)*.5; }
     else { q[3]+=w(0,1); q[5]+=w(0,2); q[7]+=w(0,3)*.6; q[9]+=w(0,4); q[2]+=w(0,5)*.4; q[8]+=w(0,6)*.4; }
     return 'M'+q[0]+' '+q[1]+' C'+q[2]+' '+q[3]+', '+q[4]+' '+q[5]+', '+q[6]+' '+q[7]+' S'+q[8]+' '+q[9]+', '+q[10]+' '+q[11];
   }
-  function draw(t){ for(var i=0;i<C.length;i++) paths[i].setAttribute('d',d(C[i],t)); }
+  function draw(t){ svgs.forEach(function(sv,k){ var ps=sv.querySelectorAll('path'); for(var i=0;i<C.length;i++) ps[i].setAttribute('d',d(C[i],t+k*41000)); }); }
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(still){ draw(0); return; }
   (function loop(t){ draw(t||0); requestAnimationFrame(loop); })();
