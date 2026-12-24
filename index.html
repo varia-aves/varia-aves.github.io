@@ -14,9 +14,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://varia-aves.github.io/media/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Space+Mono&display=swap">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M7 10h18M7 22h18' stroke='%23ece9e2' stroke-width='2.5'/%3E%3Cpath d='M14 16h11' stroke='%23e8629f' stroke-width='2.5'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* Layout follows the 2027 press kit: black ground, Anton for the few big statements, Archivo Narrow for reading,
    Space Mono for small labels, black and white photos, thin rules. Pink only as a small accent. */
@@ -59,6 +61,19 @@ section{padding-block:clamp(48px,6vw,96px)}
 .cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
 .cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 main,footer{position:relative;z-index:3}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+.quote .hot{background-image:url(media/grain.png),linear-gradient(currentColor,currentColor);background-blend-mode:multiply}
+@media (min-width:600px){.quote{text-indent:-.29em;padding-left:.29em;margin-left:-.29em}}
+::selection{background:var(--pink);color:var(--bg);-webkit-text-fill-color:var(--bg)}
+.band{position:relative}
+.gallery a::before,.band::after,.sheet figure::after,.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(media/grain.png) 0 0/200px;mix-blend-mode:multiply;opacity:.7}
+.gallery a::before{z-index:1}.gallery a::after{z-index:2}.card::before{z-index:-1}
+@media (hover:hover){.gallery a{overflow:hidden}.gallery img{transition:transform .6s ease}.gallery a:hover img{transform:scale(1.03)}}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.on{opacity:1;transform:none}
 .grain,.name,.big,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign{-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -116,7 +131,7 @@ main,footer{position:relative;z-index:3}
   <div class="wrap hero-foot">
     <p class="tag"><b>Hypnotic techno, played live.</b> Long, patient sequences on a modular system and a drum machine. No track list, no second take.</p>
     <div class="row">
-      <a class="btn solid" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">▶ Watch the latest set</a>
+      <a class="btn solid" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">▶&#xFE0E; Watch the latest set</a>
       <a class="btn" href="#booking">Booking</a>
     </div>
     <p class="hero-mail"><span class="label">Contact</span> <a class="ul" href="mailto:varia.aves@gmail.com" data-goatcounter-click="hero-email">varia.aves@gmail.com</a></p>
@@ -197,7 +212,7 @@ main,footer{position:relative;z-index:3}
             <span class="label">YouTube · 85 min · Nov 2026</span>
             <h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3>
             <p>Closing set of OSZI 001 “Slow Burn”. Fully improvised.</p>
-            <span class="more">▶&nbsp; Watch the set</span>
+            <span class="more">▶&#xFE0E;&nbsp; Watch the set</span>
           </div>
         </a>
         <a class="card" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
@@ -205,7 +220,7 @@ main,footer{position:relative;z-index:3}
           <div class="in">
             <span class="label">SoundCloud · Live recording</span>
             <h3>Live at Endrave, Rostock</h3>
-            <span class="more">▶&nbsp; Listen on SoundCloud</span>
+            <span class="more">▶&#xFE0E;&nbsp; Listen on SoundCloud</span>
           </div>
         </a>
         <a class="card" href="https://youtu.be/fFR2UMFRfBk" target="_blank" rel="noopener" data-goatcounter-click="youtube-live-set">
@@ -213,7 +228,7 @@ main,footer{position:relative;z-index:3}
           <div class="in">
             <span class="label">YouTube · Live performance</span>
             <h3>Live at FLOW, Passionskirche Berlin</h3>
-            <span class="more">▶&nbsp; Watch the set</span>
+            <span class="more">▶&#xFE0E;&nbsp; Watch the set</span>
           </div>
         </a>
       </div>
@@ -273,7 +288,7 @@ main,footer{position:relative;z-index:3}
 
   <style>
   .knick{display:inline-block;transform-origin:0 85%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
-  .knick.on{transform:rotate(6deg)}
+  .on .knick{transform:rotate(6deg)}
   #about .big{padding-bottom:.32em}
   .intro{max-width:62ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:28px 0 0}
   .band{margin:clamp(48px,6vw,80px) 0}
@@ -290,7 +305,7 @@ main,footer{position:relative;z-index:3}
       <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
       <p class="intro">Every set I play is made in the moment, on a modular system and a drum machine, in front of the people who hear it. There is no track list and no second take. What you hear exists once, in that room, and then it is gone.</p>
     </div>
-    <figure class="band"><img src="media/press-hall.jpg" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy"></figure>
+    <figure class="band reveal"><img src="media/press-hall.jpg" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy"></figure>
     <div class="wrap pillars">
       <div class="pillar"><span class="label">01</span><h3>The sound</h3><p>Hypnotic techno with long, patient sequences. Grooves that carry the body so the head can switch off. Deep, but not cold, with a playful twist. There is always a bit of chaos in it, things that wobble and surprise before they fall into place.</p></div>
       <div class="pillar"><span class="label">02</span><h3>The system</h3><p>A 104&nbsp;HP Eurorack case and a Roland TR&#8209;1000. Most of the routing is patched before the show, so on stage my hands stay on the voices: pitch, filters, sequences, effects. A random sequencer writes the melodies, so I often hear an idea for the first time together with the floor.</p></div>
@@ -338,7 +353,7 @@ main,footer{position:relative;z-index:3}
   </style>
   <section id="booking">
     <div class="sheet">
-      <figure><img src="media/press-stairs.jpg" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy"></figure>
+      <figure class="reveal"><img src="media/press-stairs.jpg" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy"></figure>
       <div class="side">
         <div class="head"><span class="label">Booking &amp; bio</span><span class="label">Berlin</span></div>
         <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
@@ -369,7 +384,7 @@ main,footer{position:relative;z-index:3}
   .strike{position:relative;display:inline-block}
   .strike::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:.07em;background:var(--pink) url(media/grain.png) 0 0/240px;background-blend-mode:multiply;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.6,0,.2,1)}
   .sign br+*+.strike::after,.sign .strike:last-child::after{transition-delay:.35s}
-  .signoff.on .strike::after{transform:scaleX(1)}
+  .sign.on .strike::after{transform:scaleX(1)}
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .gallery figure{margin:0}
   .gallery a{display:block;position:relative}
@@ -388,10 +403,10 @@ main,footer{position:relative;z-index:3}
     <div class="wrap">
       <div class="head"><span class="label">Press photos</span><span class="label">Tap to download</span></div>
       <div class="gallery">
-        <figure class="w2"><a href="media/press-arms.jpg" download data-goatcounter-click="photo-press-arms"><img src="media/press-arms.jpg" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy"></a></figure>
-        <figure><a href="media/press-crouch.jpg" download data-goatcounter-click="photo-press-crouch"><img src="media/press-crouch.jpg" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy"></a></figure>
-        <figure><a href="media/sisyphos.jpg" download data-goatcounter-click="photo-sisyphos"><img src="media/sisyphos.jpg" alt="Varia Aves holding a modular case in front of the Sisyphos duck gate" loading="lazy"></a></figure>
-        <figure class="w2"><a href="media/live-back.jpg" download data-goatcounter-click="photo-live-back"><img class="lift" src="media/live-back.jpg" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy"></a></figure>
+        <figure class="w2 reveal"><a href="media/press-arms.jpg" download data-goatcounter-click="photo-press-arms"><img src="media/press-arms.jpg" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy"></a></figure>
+        <figure class="reveal"><a href="media/press-crouch.jpg" download data-goatcounter-click="photo-press-crouch"><img src="media/press-crouch.jpg" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy"></a></figure>
+        <figure class="reveal"><a href="media/sisyphos.jpg" download data-goatcounter-click="photo-sisyphos"><img src="media/sisyphos.jpg" alt="Varia Aves holding a modular case in front of the Sisyphos duck gate" loading="lazy"></a></figure>
+        <figure class="w2 reveal"><a href="media/live-back.jpg" download data-goatcounter-click="photo-live-back"><img class="lift" src="media/live-back.jpg" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy"></a></figure>
       </div>
     </div>
   </section>
@@ -637,14 +652,26 @@ document.getElementById('copy').addEventListener('click', function(){
 <script>
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function watch(el,cls,margin){
+  // Fires once the element sits "lift" px above the bottom of the screen (clear of the thumb).
+  // Uses a sentinel below the element instead of rootMargin, because rootMargin is ignored inside embedded frames.
+  function watch(el,cls,lift){
     if(!el) return;
     if(rm||!('IntersectionObserver' in window)){ el.classList.add(cls); return; }
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add(cls); io.disconnect(); } }); },{rootMargin:margin});
-    io.observe(el);
+    var probe=el;
+    if(lift){
+      probe=document.createElement('span');
+      probe.setAttribute('aria-hidden','true');
+      probe.style.cssText='position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:calc(100% + '+lift+'px)';
+      if(getComputedStyle(el).position==='static') el.style.position='relative';
+      el.appendChild(probe);
+    }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add(cls); io.disconnect(); if(probe!==el) probe.remove(); } }); });
+    io.observe(probe);
   }
-  watch(document.querySelector('.knick'),'on','0px 0px -58% 0px');
-  watch(document.querySelector('.signoff'),'on','0px 0px -60% 0px');
+  var H=Math.min(window.innerHeight||800,(screen&&screen.height)||800);
+  watch(document.querySelector('#about .big'),'on',Math.round(H*.4));
+  watch(document.querySelector('.signoff .sign'),'on',Math.round(H*.45));
+  document.querySelectorAll('.reveal').forEach(function(el){watch(el,'on',0)});
 })();
 </script>
 </body>
