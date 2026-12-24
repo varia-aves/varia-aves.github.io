@@ -86,6 +86,8 @@ main,footer{position:relative;z-index:3}
 @media (min-width:701px) and (max-width:1024px){.hero{min-height:0}.hero-foot{padding-top:120px}}
 .tag{font-size:clamp(19px,1.8vw,22px);line-height:1.45;max-width:34ch;margin:0 0 26px}
 .tag b{font-weight:600}
+.hero-mail{margin:18px 0 0;font-size:17px;text-shadow:0 0 14px var(--bg)}
+.hero-mail .label{margin-right:10px;color:var(--ink)}
 .cover-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(36px,6vw,72px)}
 .cover-line .label{color:var(--ink)}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:46px;height:46px;padding:0 12px;border:1px solid var(--line);background:rgba(11,11,11,.5);cursor:pointer;flex:none}
@@ -115,6 +117,7 @@ main,footer{position:relative;z-index:3}
       <a class="btn solid" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">▶ Watch the latest set</a>
       <a class="btn" href="#booking">Booking</a>
     </div>
+    <p class="hero-mail"><span class="label">Booking</span> <a class="ul" href="mailto:varia.aves@gmail.com" data-goatcounter-click="hero-email">varia.aves@gmail.com</a></p>
     <div class="cover-line"><span class="label">Eurorack + TR&#8209;1000</span><span class="label">135–145 BPM</span><span class="label">No laptop</span></div>
   </div>
 </header>
@@ -139,7 +142,6 @@ main,footer{position:relative;z-index:3}
     <a href="#press">Press</a>
     <a href="#booking">Booking</a>
     <a href="#photos">Photos</a>
-    <a href="#faq">FAQ</a>
   </nav>
   <a class="label ul" href="mailto:varia.aves@gmail.com" style="text-transform:none;letter-spacing:.04em;margin-top:auto">varia.aves@gmail.com</a>
 </aside>
@@ -192,7 +194,7 @@ main,footer{position:relative;z-index:3}
             <span class="badge">Latest set</span>
             <span class="label">YouTube · 85 min · Nov 2026</span>
             <h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3>
-            <p>Closing set of OSZI 001 “Slow Burn”, recorded in Kreuzberg. Modular and drum machine, fully improvised.</p>
+            <p>Closing set of OSZI 001 “Slow Burn”. Fully improvised.</p>
             <span class="more">▶&nbsp; Watch the set</span>
           </div>
         </a>
@@ -306,7 +308,7 @@ main,footer{position:relative;z-index:3}
       <div class="head"><span class="label">Press</span><span class="label">Trifec · Dec 2026</span></div>
       <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="dim">and then I bring&nbsp;it&nbsp;in.”</span></p>
       <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
-        <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3><p>A conversation about hypnotic grooves and the courage to play without a safety net.</p></div>
+        <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
         <span class="btn sm">Read the interview ↗</span>
       </a>
     </div>
@@ -378,28 +380,6 @@ main,footer{position:relative;z-index:3}
     </div>
   </section>
 
-  <style>
-  .faq{max-width:none}
-  .faq details:first-child{border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:400 24px/1.1 var(--display);text-transform:uppercase}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--muted);transition:transform .25s}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq summary:hover{color:var(--pink)}
-  .faq details p{margin:0 0 22px;max-width:60ch;color:var(--muted)}
-  </style>
-  <section id="faq">
-    <div class="wrap">
-      <div class="head"><span class="label">FAQ</span><span class="label">For promoters</span></div>
-      <div class="faq">
-        <details><summary>How do I book you?</summary><p>Email <a class="ul" href="mailto:varia.aves@gmail.com">varia.aves@gmail.com</a> with the date, the venue or festival, the stage and the slot. I’ll answer within a few days and send a short tech rider.</p></details>
-        <details><summary>What does a booking cost?</summary><p>It depends on the event, the set length and travel. Tell me the details and I’ll send a number.</p></details>
-        <details><summary>Is it really all improvised?</summary><p>Yes. No backing tracks, no prepared arrangements. Every set is built live on the modular system and the TR&#8209;1000, and reacts to the room.</p></details>
-        <details><summary>Do you play outside Berlin?</summary><p>Yes. Based in Berlin, happy to travel. I’ve played in Rostock, Brandenburg, Poland and Thailand.</p></details>
-      </div>
-    </div>
-  </section>
 </main>
 
 <style>
@@ -411,7 +391,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
 <footer>
   <div class="wrap">
     <p class="sign">No laptop.<br>No replay.</p>
-    <div class="head"><span class="label">Varia Aves · Berlin</span><span class="label">No cookies · anonymous stats</span></div>
+    <div class="head"><a class="label ul" href="mailto:varia.aves@gmail.com" style="text-transform:none;letter-spacing:.04em;color:var(--ink)" data-goatcounter-click="footer-email">varia.aves@gmail.com</a><span class="label">Berlin · no cookies</span></div>
   </div>
 </footer>
 
