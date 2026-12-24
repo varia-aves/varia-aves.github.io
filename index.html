@@ -59,6 +59,8 @@ section{padding-block:clamp(48px,6vw,96px)}
 .cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
 .cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 main,footer{position:relative;z-index:3}
+.grain,.name,.big,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign{-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script data-goatcounter="https://varia-aves.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -365,7 +367,7 @@ main,footer{position:relative;z-index:3}
   <style>
   .sign{font:400 clamp(64px,11vw,168px)/.95 var(--display);text-transform:uppercase;margin:0}
   .strike{position:relative;display:inline-block}
-  .strike::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:.07em;background:var(--pink);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+  .strike::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:.07em;background:var(--pink) url(media/grain.png) 0 0/240px;background-blend-mode:multiply;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.6,0,.2,1)}
   .sign br+*+.strike::after,.sign .strike:last-child::after{transition-delay:.35s}
   .signoff.on .strike::after{transform:scaleX(1)}
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
