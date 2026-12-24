@@ -86,7 +86,7 @@ main,footer{position:relative;z-index:3}
 @media (min-width:861px){.stick{display:none}}
 .hall{padding:0}
 .band.strip{margin:0}
-.band.strip img{height:clamp(200px,26vw,340px);object-position:50% 62%}
+.band.strip img{height:clamp(200px,26vw,340px);object-position:50% 62%;filter:grayscale(1) contrast(1.08)}
 .sub{max-width:34ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:22px 0 0;color:var(--ink)}
 @media (min-width:861px){#about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end}#about .head{grid-column:1/-1}#about .sub{margin:0 0 .4em}}
 .grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -192,17 +192,17 @@ main,footer{position:relative;z-index:3}
 <a class="stick" id="stick" href="#booking" aria-hidden="true" tabindex="-1">Booking</a>
 <main>
   <style>
-  .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .set{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
-  .set .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+  .set .th{position:relative;aspect-ratio:2.2/1;overflow:hidden;background:var(--bg2)}
   .set .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:transform .6s ease}
   .set .th::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(media/grain.png) 0 0/200px;mix-blend-mode:multiply;opacity:.7}
   .set:hover .th img{transform:scale(1.03)}
-  .set .pl{position:absolute;left:10px;bottom:10px;z-index:1;width:38px;height:38px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:13px;transition:background .2s}
-  .set:hover .pl{background:var(--pink)}
-  .set .badge{position:absolute;left:10px;top:10px;z-index:1;margin:0}
-  .set .tx{display:flex;flex-direction:column;flex:1;padding-top:14px}
-  .set h3{margin:6px 0 14px;font-size:clamp(22px,2vw,28px)}
+  .set .pl{position:absolute;right:10px;bottom:10px;z-index:1;width:32px;height:32px;display:grid;place-items:center;background:rgba(11,11,11,.78);color:var(--ink);border:1px solid rgba(236,233,226,.5);font-size:11px;transition:background .2s,color .2s}
+  .set:hover .pl{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+  .set .badge{position:absolute;right:10px;top:10px;z-index:1;margin:0}
+  .set .tx{display:flex;flex-direction:column;flex:1;padding-top:12px}
+  .set h3{margin:4px 0 10px;font-size:clamp(20px,1.9vw,26px)}
   .set .go{margin-top:auto;font:600 15px/1 var(--body);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
   .set:hover .go{color:var(--pink)}
   .badge{display:inline-block;background:var(--pink);color:var(--bg);font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
@@ -216,13 +216,8 @@ main,footer{position:relative;z-index:3}
   .rlinks a{display:inline-flex;align-items:center;min-height:40px;font:600 15px/1 var(--body);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
   .rlinks a:hover{color:var(--pink)}
   @media (max-width:860px){
-    .sets{grid-template-columns:1fr;gap:14px}
-    .set{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:start}
-    .set .th{width:136px;height:auto}
-    .set .tx{padding-top:0}
-    .set h3{margin:4px 0 8px;font-size:20px}
-    .set .pl{width:30px;height:30px;left:6px;bottom:6px;font-size:11px}
-    .set .badge{left:6px;top:6px;padding:4px 6px;font-size:9.5px}
+    .sets{grid-template-columns:1fr;gap:26px}
+    .set .th{aspect-ratio:2.6/1}
     .releases{grid-template-columns:1fr}
     .rel{padding:12px 0;border-top:1px solid var(--line)}
     .releases .head{margin-bottom:12px}
@@ -250,7 +245,8 @@ main,footer{position:relative;z-index:3}
 
   <style>
   .gigs{list-style:none;margin:0;padding:0}
-  .gig{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+  .gig{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 28px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+  .gig .go{grid-column:2;margin-top:6px}
   .gig time{display:flex;flex-direction:column;line-height:1}
   .gig time .d{font:400 clamp(44px,5vw,64px)/.9 var(--display)}
   .gig time .m{margin-top:6px;white-space:nowrap}
@@ -281,22 +277,27 @@ main,footer{position:relative;z-index:3}
     </div>
   </section>
 
+  <section class="hall" aria-label="Photo">
+    <figure class="band strip reveal"><img src="media/live-blue.jpg" srcset="media/live-blue-800.jpg 800w, media/live-blue.jpg 1054w" sizes="100vw" alt="Varia Aves playing modular live, seen across the booth" loading="lazy" decoding="async" style="object-position:50% 38%"></figure>
+  </section>
+
   <style>
   .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
-  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
+  .article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
   .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
   .article .btn{pointer-events:none;justify-self:start}
+  .article .rd{min-height:56px;padding:10px 16px;line-height:1.25;text-align:left;align-self:center}
+  @media (max-width:600px){.article h3{font-size:22px}}
   .article p{margin:0;color:var(--muted);max-width:60ch}
   .article:hover h3{color:var(--pink)}
-  @media (max-width:700px){.article{grid-template-columns:1fr}}
   </style>
   <section id="press">
     <div class="wrap">
       <div class="head"><h2 class="label">Press</h2><span class="label">Interview</span></div>
       <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="hot">and then I bring&nbsp;it&nbsp;in.”</span></p>
       <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
+        <span class="btn sm rd">Read the<br>interview ↗</span>
         <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
-        <span class="btn sm">Read the interview ↗</span>
       </a>
     </div>
   </section>
@@ -321,7 +322,11 @@ main,footer{position:relative;z-index:3}
     </div>
   </section>
 
-<section id="releases-sec">
+  <section class="hall" aria-label="Photo">
+    <figure class="band strip reveal"><img src="media/press-stairs.jpg" style="object-position:50% 30%" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="100vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <section id="releases-sec">
     <div class="wrap">
       <ul class="releases" id="releases" style="margin-top:0">
         <li class="head"><h2 class="label">Releases</h2><span class="label">2026</span></li>
@@ -346,10 +351,14 @@ main,footer{position:relative;z-index:3}
 
   <style>
   #booking{padding-block:0}
-  .sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .sheet{display:block}
   .sheet figure{margin:0;position:relative}
   .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 92%}
-  .sheet .side{padding-block:clamp(48px,6vw,96px);padding-inline:clamp(20px,5vw,80px) max(var(--pad),calc((100vw - 1240px)/2 + 20px))}
+  .sheet .side{max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,96px) max(20px,env(safe-area-inset-right,0px)) clamp(48px,6vw,96px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+  .sheet .side>.head{grid-column:1/-1}
+  .sheet .side>.quote,.sheet .side>.bio{grid-column:1}
+  .sheet .side>.facts,.sheet .side>.row{grid-column:2}
+  .sheet .side>.facts{grid-row:2/span 2}
   .sheet .quote{font-size:clamp(36px,3.8vw,58px)}
   .bio{margin:24px 0 36px;max-width:58ch}
   .facts{margin:0}
@@ -357,14 +366,15 @@ main,footer{position:relative;z-index:3}
   .facts div:last-child{border-bottom:1px solid var(--line)}
   .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
   .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
-  .sheet .row{margin-top:28px}
+  .sheet .row{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sheet .row .btn{width:100%;padding:0 12px;text-align:center}
+  @media (max-width:520px){.sheet .row{grid-template-columns:1fr}}
   @media (min-width:701px) and (max-width:860px){.sheet figure img{aspect-ratio:3/2!important}}
-  @media (max-width:860px){.sheet .side{padding-inline:var(--pad)}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
+  @media (max-width:860px){.sheet .side{padding-inline:var(--pad);display:block}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
   @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
   </style>
   <section id="booking">
     <div class="sheet">
-      <figure class="reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="(max-width:860px) 100vw, 42vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
       <div class="side">
         <div class="head"><h2 class="label">Booking</h2><span class="label">Berlin</span></div>
         <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
@@ -529,7 +539,10 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     });
   }
   // animation loop: only while the hero is on screen, ~30 fps is plenty for motion this slow
-  var raf=0, vis=true, lastT=0, lastY=scrollY, vel=0;
+  var raf=0, vis=true, lastT=0, lastY=scrollY, vel=0, touch=0;
+  function poke(){ touch=Math.min(16,touch+8); start(); }
+  hero.addEventListener('touchstart',poke,{passive:true});
+  hero.addEventListener('pointerdown',poke);
   function frame(now){
     raf=0; if(!vis) return;
     var dt=now-lastT;
@@ -537,8 +550,8 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
       dt=Math.min(dt,100)/1000; lastT=now;
       var y=scrollY, v=(y-lastY)/dt; lastY=y;              // px/s
       vel+=(v-vel)*(1-Math.exp(-dt/.35));                    // low-pass the velocity
-      var target=Math.max(-4,Math.min(4,vel*.006));          // page moves up -> loops lag and hang a touch lower
-      sag+=(target-sag)*(1-Math.exp(-dt/.6));
+      var target=Math.max(-14,Math.min(14,vel*.02))+touch;          // page moves up -> loops lag and hang a touch lower
+      sag+=(target-sag)*(1-Math.exp(-dt/.5)); touch*=Math.exp(-dt/.9);
       render(now);
     }
     raf=requestAnimationFrame(frame);
@@ -559,25 +572,26 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     var n=phone?(room>=90?4:3):6, gap=phone?Math.min(32,room/(n-1)):46;
     for(var i=n-1;i>=0;i--) xs.push(Math.round(xr-i*gap));
     if(xs[0]<lim){ var sh=lim-xs[0]; xs=xs.map(function(x){return x+sh;}); }
-    var labs=phone?(n>3?['CLK','CV','IN','OUT']:['CLK','IN','OUT']):['CLK','RST','CV','GATE','IN','OUT'];
+    var labs=phone?(n>3?['CLK','RST','PITCH','OUT']:['CLK','PITCH','OUT']):['CLK','RST','PITCH','GATE','FM','OUT'];
+    var rCLK=0, rPITCH=phone?(n>3?2:1):2;
     panel(xs[0]-(phone?13:28),xs[n-1]+(phone?13:28),jy,!phone);
     // left strip: in the margin on the label line when there is room, otherwise a row under the name
     var mar=top.l, wide=mar>=84, lx=[], ly, lgap=wide?Math.min(26,(mar-40)/2):30, ln=3;
     for(i=0;i<ln;i++) lx.push(Math.round((wide?mar/2-lgap:Math.max(26,mar+6))+i*lgap));
     ly=wide?jy:Math.round(nb+(phone?36:32));
-    var llabs=['SEQ','LFO','ENV'];
+    var llabs=['CV','TRIG','ENV'];
     panel(lx[0]-(wide?13:40),lx[ln-1]+13,ly,false);
     // grey cables, nested so they never cross: [left jack, right jack, low point, colour, opacity, width]
     var plan;
-    if(wide)       plan=[[2,0,nb-92,'#cfcbc2',.5,2],[1,1,nb-46,'#a9a59d',.5,2.1],[0,2,nb+2,'#8d8a84',.55,2.2]];
-    else if(phone) plan=[[2,0,ly+(tag.t-ly)*.24,'#cfcbc2',.55,2],[0,n-2,ly+(tag.t-ly)*.36,'#9a968f',.6,2.1]];
-    else           plan=[[2,0,ly+(tag.t-ly)*.5,'#cfcbc2',.5,2],[1,2,ly+(tag.t-ly)*.64,'#a9a59d',.5,2.1],[0,4,ly+(tag.t-ly)*.78,'#8d8a84',.55,2.2]];
+    if(wide)       plan=[[1,rCLK,nb-60,'#cfcbc2',.55,2.1],[0,rPITCH,nb+10,'#9a968f',.6,2.2]];
+    else if(phone) plan=[[1,rCLK,ly+(tag.t-ly)*.32,'#cfcbc2',.6,2.1],[0,rPITCH,ly+(tag.t-ly)*.5,'#9a968f',.65,2.2]];
+    else           plan=[[1,rCLK,ly+(tag.t-ly)*.6,'#cfcbc2',.55,2.1],[0,rPITCH,ly+(tag.t-ly)*.8,'#9a968f',.6,2.2]];
     var usedL={},usedR={},P=n-1; usedR[P]=1;
     var pers=[8.6,7.1,9.4], phs=[0,2.1,4.0];
     plan.forEach(function(q,k){
       usedL[q[0]]=usedR[q[1]]=1;
       var pts=catenary([lx[q[0]],ly],[xs[q[1]],jy],Math.max(q[2],Math.max(ly,jy)+40),phone?22:30);
-      make({pts:pts,col:q[3],op:q[4],w:q[5],per:pers[k],ph:phs[k],amp:phone?2.4:3.2,sg:1,a0:leave(pts,false),a1:leave(pts,true),L:q[0],R:q[1]});
+      make({pts:pts,col:q[3],op:q[4],w:q[5],per:pers[k]*.75,ph:phs[k],amp:phone?9:11,sg:1,a0:leave(pts,false),a1:leave(pts,true),L:q[0],R:q[1]});
     });
     // pink: OUT -> Booking (side-on plug)
     var pc=null;
@@ -588,10 +602,10 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
         // over the dark right edge of the photo, then out again and hooked into the plug from the right.
         var yA=nb, yB=nb+(ty-nb)*.5;
         pts=[[px,jy,0],[px+(W-14-px)*.55,jy+(nb-jy)*.38,.35],[W-16,nb-20,.8],[W-62,yB,1],[W-14,ty-56,.55],[ex2+6,ty,0]];
-        pc=make({pts:pts,ph0:[px,jy-40],ph1:[ex2+40,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:8.1,ph:1.2,amp:2.2,sg:.6,casing:1});
+        pc=make({pts:pts,ph0:[px,jy-40],ph1:[ex2+40,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:6,sg:.6,casing:1});
       }else{
         pts=catenary([px,jy],[ex2,ty],ty,30).reverse();
-        pc=make({pts:pts,ph1:[ex2-30,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:8.1,ph:1.2,amp:2.6,sg:.6,casing:1});
+        pc=make({pts:pts,ph1:[ex2-30,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:7,sg:.6,casing:1});
       }
       pc.a0=leave(pts,false); pc.tx=tx; pc.ty=ty; pc.L=L;
     }
