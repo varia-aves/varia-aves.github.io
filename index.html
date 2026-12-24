@@ -444,52 +444,75 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
 
 <script>
 (function(){
-  // Hero patch cables: every cable runs from a patch jack to a patch jack (or into the Booking button),
-  // hangs with a soft sag and sways a little when the page is scrolled. Hero only, SVG, no filters.
+  // Hero patch cables: a slim patch strip on the line of the top label. Every cable runs plug-to-plug
+  // between jacks (or into the Booking button), hangs with a soft catenary sag and sways very slightly
+  // when the page is scrolled. Hero only, SVG, no filters, static with reduced motion.
   var svg=document.getElementById('cables'), hero=document.querySelector('.hero');
   if(!svg||!hero) return;
   var NS='http://www.w3.org/2000/svg', rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,lastW=0,cables=[],raf=0,lastY=scrollY,PL=30;
+  var W=0,H=0,lastW=0,cables=[],raf=0,lastY=scrollY,PL=15,INK='#ece9e2',BG='#0b0b0b',PINK='#e8629f';
   function el(par,tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e;}
   function rel(node){var r=node.getBoundingClientRect(),h=hero.getBoundingClientRect();return {l:r.left-h.left,r:r.right-h.left,t:r.top-h.top,b:r.bottom-h.top,w:r.width,h:r.height};}
-  function jack(x,y){
-    el(svg,'circle',{cx:x,cy:y,r:10.5,fill:'none',stroke:'#ece9e2','stroke-width':1,'stroke-opacity':.28});
-    el(svg,'circle',{cx:x,cy:y,r:7,fill:'#0b0b0b',stroke:'#ece9e2','stroke-width':1.3,'stroke-opacity':.85});
-    el(svg,'circle',{cx:x,cy:y,r:2.6,fill:'#ece9e2','fill-opacity':.8});
+  function hex(x,y,r){var p=[];for(var i=0;i<6;i++){var a=Math.PI/3*i+Math.PI/6;p.push((x+r*Math.cos(a)).toFixed(2)+','+(y+r*Math.sin(a)).toFixed(2));}return p.join(' ');}
+  function screw(x,y){
+    el(svg,'circle',{cx:x,cy:y,r:2.6,fill:BG,stroke:INK,'stroke-width':.8,'stroke-opacity':.32});
+    el(svg,'line',{x1:x-1.6,y1:y+1.1,x2:x+1.6,y2:y-1.1,stroke:INK,'stroke-width':.8,'stroke-opacity':.32});
   }
-  function plug(par,x,y,ang,c){
-    var g=el(par,'g',{transform:'translate('+x+','+y+') rotate('+ang+')'});
-    el(g,'rect',{x:-30,y:-2.6,width:9,height:5.2,rx:1.4,fill:'#0b0b0b',stroke:c,'stroke-width':1.2});
-    el(g,'rect',{x:-21,y:-5,width:14,height:10,rx:2,fill:'#0b0b0b',stroke:c,'stroke-width':1.2});
-    el(g,'line',{x1:-16,y1:-5,x2:-16,y2:5,stroke:c,'stroke-width':.9,opacity:.6});
-    el(g,'rect',{x:-7,y:-1.8,width:7,height:3.6,rx:1.2,fill:c});
-    return g;
+  function jack(x,y,lab,empty){ // 3.5 mm jack seen head-on: hex nut, threaded bushing, label above
+    el(svg,'polygon',{points:hex(x,y,8.2),fill:'#121212',stroke:INK,'stroke-width':.9,'stroke-opacity':.5});
+    el(svg,'circle',{cx:x,cy:y,r:5.4,fill:BG,stroke:INK,'stroke-width':.8,'stroke-opacity':.4});
+    if(empty) el(svg,'circle',{cx:x,cy:y,r:2.3,fill:'#000',stroke:INK,'stroke-width':.6,'stroke-opacity':.35});
+    var t=el(svg,'text',{x:x,y:y-13.5,'text-anchor':'middle',fill:INK,'fill-opacity':.55,'font-size':7.5,'letter-spacing':'.08em','font-family':'"Space Mono",ui-monospace,monospace'});
+    t.textContent=lab;
   }
-  function make(spec){ // spec: {x1,y1,x2,y2,sag,col,op,w,kind}
-    var c=spec; c.pos=0; c.vel=0; c.k=0.045+Math.random()*0.03; c.damp=0.9;
-    c.path=el(svg,'path',{fill:'none',stroke:c.col,'stroke-width':c.w,'stroke-opacity':c.op,'stroke-linecap':'round'});
+  function plugFront(x,y,c){ // plug seen from the back: sleeve ring inside the hex nut, strain relief falling down
+    el(svg,'path',{d:'M'+(x-3.1)+','+(y+3)+' L'+(x-2.2)+','+(y+PL)+' L'+(x+2.2)+','+(y+PL)+' L'+(x+3.1)+','+(y+3)+'Z',fill:'#161616',stroke:c,'stroke-width':.8,'stroke-opacity':.75});
+    el(svg,'circle',{cx:x,cy:y,r:5.5,fill:'#161616',stroke:c,'stroke-width':1.3,'stroke-opacity':.95});
+    el(svg,'circle',{cx:x,cy:y,r:3.3,fill:BG,stroke:c,'stroke-width':.7,'stroke-opacity':.55});
+    el(svg,'path',{d:'M'+(x-4.1)+','+(y-1.6)+' A4.4,4.4 0 0 1 '+(x-1.6)+','+(y-4.1),fill:'none',stroke:INK,'stroke-width':.8,'stroke-opacity':.35});
+  }
+  function plugSide(x,y,c,L){ // plug in profile, tip at (x,y) pointing left, cable leaves at x+L
+    var g=el(svg,'g',{transform:'translate('+x+','+y+')'});
+    el(g,'path',{d:'M0,0 L2.2,-1.5 H6 V1.5 H2.2Z',fill:c});                                      // tip
+    el(g,'rect',{x:6,y:-2.4,width:4,height:4.8,fill:BG,stroke:c,'stroke-width':.8});               // sleeve
+    el(g,'rect',{x:10,y:-4.6,width:L*.42,height:9.2,rx:1.4,fill:'#141414',stroke:c,'stroke-width':1});
+    for(var i=1;i<6;i++){var kx=10+i*L*.42/6; el(g,'line',{x1:kx,y1:-3.6,x2:kx,y2:3.6,stroke:c,'stroke-width':.6,'stroke-opacity':.55});}
+    el(g,'path',{d:'M'+(10+L*.42)+',-3.2 L'+L+',-1.6 V1.6 L'+(10+L*.42)+',3.2Z',fill:'#141414',stroke:c,'stroke-width':.8});
+  }
+  function make(spec){
+    var c=spec; c.pos=0; c.vel=0; c.k=spec.k||0.018; c.damp=0.89;
+    var lay=c.layer||svg;
+    c.p0=el(lay,'path',{fill:'none',stroke:BG,'stroke-width':c.w+2,'stroke-opacity':.9});           // casing: separates crossings
+    c.p1=el(lay,'path',{fill:'none',stroke:c.col,'stroke-width':c.w,'stroke-opacity':c.op});        // rubber
+    c.p2=el(lay,'path',{fill:'none',stroke:c.hi||INK,'stroke-width':.6,'stroke-opacity':c.op*.75,transform:'translate(-.55,-.5)'}); // sheen
     cables.push(c); return c;
   }
-  function shape(c){
-    var o=c.pos;
-    if(c.kind==='book'){
-      return c.d(o);
-    }
-    var y1=c.y1+PL, y2=c.y2+PL, s=c.sag+o;
-    return 'M'+c.x1+','+y1+' C'+(c.x1+o*.15)+','+(y1+s)+' '+(c.x2+o*.15)+','+(y2+s)+' '+c.x2+','+y2;
+  function hang(c,o){ // jack-to-jack: two cubic segments, vertical out of each plug, flat at the low point
+    var y=c.y+PL, s=c.sag+o*.6, mx=(c.x1+c.x2)/2+o*.35, ly=y+s, dx=(c.x2-c.x1)*.3;
+    return 'M'+c.x1+','+y+' C'+c.x1+','+(y+s*.62)+' '+(mx-dx)+','+ly+' '+mx+','+ly
+      +' S'+c.x2+','+(y+s*.62)+' '+c.x2+','+y;
   }
-  function render(){ cables.forEach(function(c){ c.path.setAttribute('d',shape(c)); }); }
+  function spline(p,endC){ // Catmull-Rom through p[1..], p[0] is a phantom fixing the start tangent; endC = last handle
+    var d='M'+p[1][0]+','+p[1][1];
+    for(var i=1;i<p.length-1;i++){
+      var a=p[i-1],b=p[i],c=p[i+1],e=p[i+2];
+      var c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6], c2=e?[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]:endC;
+      d+=' C'+c1[0].toFixed(1)+','+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+','+c2[1].toFixed(1)+' '+c[0].toFixed(1)+','+c[1].toFixed(1);
+    }
+    return d;
+  }
+  function render(){ cables.forEach(function(c){ var d=c.d?c.d(c.pos):hang(c,c.pos); c.p0.setAttribute('d',d); c.p1.setAttribute('d',d); c.p2.setAttribute('d',d); }); }
   function step(){
     raf=0; var moving=false;
-    cables.forEach(function(c){ c.vel+=-c.k*c.pos; c.vel*=c.damp; c.pos+=c.vel; if(Math.abs(c.pos)>.05||Math.abs(c.vel)>.05) moving=true; });
+    cables.forEach(function(c){ c.vel+=-c.k*c.pos; c.vel*=c.damp; c.pos+=c.vel; if(Math.abs(c.pos)>.03||Math.abs(c.vel)>.03) moving=true; else {c.pos=0;c.vel=0;} });
     render();
     if(moving) raf=requestAnimationFrame(step);
   }
   function onScroll(){
     var y=scrollY, v=y-lastY; lastY=y;
     if(rm||y>H+300||!cables.length) return;
-    var kick=Math.max(-6,Math.min(6,v*.12));
-    cables.forEach(function(c){ c.vel+=kick*(c.kind==='book'?.5:1)*(c.sag/220+.4); });
+    var kick=Math.max(-1.2,Math.min(1.2,v*.04));        // tiny, and fading out as a cable approaches its limit
+    cables.forEach(function(c){ c.vel+=kick*c.amp*Math.max(0,1-Math.abs(c.pos)/9); });
     if(!raf) raf=requestAnimationFrame(step);
   }
   function layout(){
@@ -499,31 +522,42 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     var phone=W<700, name=rel(document.querySelector('.name')), top=rel(document.querySelector('.top .label'));
     var bu=rel(document.getElementById('burger'));
     var book=document.querySelector('.hero-foot a.btn[href="#booking"]'), bk=book?rel(book):null;
-    var jy=Math.round(top.t+top.h/2);                 // jacks sit on the line of the top label
-    var gap=phone?34:46, xr=bu.l-(phone?26:44);        // row of jacks ending left of the menu button
-    var n=phone?4:6, xs=[]; for(var i=n-1;i>=0;i--) xs.push(xr-i*gap);
-    if(xs[0]<top.r+20){ var sh=top.r+20-xs[0]; xs=xs.map(function(x){return x+sh;}); }
-    var depth=phone?(name.b-jy)*.85:(name.b-jy)*.8;
-    var plan=phone?[[0,2,depth*.95,'#b9b5ad',.42],[1,3,depth*.6,'#85827c',.5]]
-                  :[[0,3,depth*1.0,'#b9b5ad',.4],[1,4,depth*.72,'#85827c',.48],[2,5,depth*.45,'#ece9e2',.38]];
-    var P=phone?xs[n-1]:xs[n-1];
-    // cables first (behind plugs), then jacks/plugs
-    var specs=[];
-    plan.forEach(function(q){ specs.push(make({x1:xs[q[0]],y1:jy,x2:xs[q[1]],y2:jy,sag:q[2],col:q[3],op:q[4],w:1.6})); });
+    var jy=Math.round(top.t+top.h/2)+5;                // jacks sit on the line of the top label
+    var xr=bu.l-(phone?30:52), lim=top.r+(phone?24:40), room=xr-lim, xs=[];
+    var n=phone?(room>=90?4:3):6, gap=phone?Math.min(32,room/(n-1)):46;
+    for(var i=n-1;i>=0;i--) xs.push(Math.round(xr-i*gap));
+    if(xs[0]<lim){ var sh=lim-xs[0]; xs=xs.map(function(x){return x+sh;}); }
+    var labs=phone?(n>3?['CLK','CV','IN','OUT']:['CLK','IN','OUT']):['CLK','RST','CV','GATE','IN','OUT'];
+    // module strip: hairline panel with two screws
+    var sx=xs[0]-(phone?13:28), ex=xs[n-1]+(phone?13:28), st=jy-23, sb=jy+12;
+    el(svg,'rect',{x:sx,y:st,width:ex-sx,height:sb-st,rx:2,fill:BG,'fill-opacity':.55,stroke:INK,'stroke-width':.8,'stroke-opacity':.16});
+    if(!phone){ screw(sx+9,jy-5); screw(ex-9,jy-5); }
+    var depth=(name.b-jy);
+    // [from, to, sag, colour, opacity, width, sway amp]
+    var plan=phone?[[0,n-2,depth*.5,'#a7a39b',.55,2,1]]
+                  :[[0,3,depth*.62,'#8d8a84',.55,2.1,1],[1,4,depth*.4,'#cfcbc2',.62,2.2,.8]];
+    var used={}; plan.forEach(function(q){used[q[0]]=used[q[1]]=1;});
+    var P=n-1; used[P]=1;
+    // draw cables back-to-front: deepest/darkest first
+    plan.forEach(function(q){ make({x1:xs[q[0]],x2:xs[q[1]],y:jy,sag:q[2],col:q[3],op:q[4],w:q[5],amp:q[6],k:.014+q[0]*.004}); });
+    var pc=null;
     if(bk){
-      var tx=bk.r+3, ty=bk.t+bk.h/2, px=P, py=jy+PL;
-      var pc=make({kind:'book',col:'#e8629f',op:1,w:2.2,sag:180});
+      var L=phone?20:26, tx=Math.round(bk.r)-2, ty=Math.round(bk.t+bk.h/2), ex2=tx+L, px=xs[P], py=jy+PL;
+      pc=make({col:PINK,hi:'#f6b5d2',op:1,w:2.3,amp:.9,k:.011});
       pc.d=phone?function(o){
-        return 'M'+px+','+py+' C'+px+','+(py+(ty-py)*.42+o)+' '+(W*.5+o*.4)+','+(ty-W*.62)+' '+(W*.66)+','+(ty-W*.3+o*.3)
-          +' S'+(W+4)+','+(ty-14)+' '+(tx+30)+','+ty;
+        // slack S drawn as a smooth spline: out of OUT, swings left behind the name, crosses the dark ceiling
+        // above the photo, bows down the right margin and hooks into the plug horizontally.
+        return spline([[px,py-40],[px,py],[px-8,py+(name.b-py)*.4],[W*.39+o*.3,name.b-2],[W*.67+o*.5,name.b+92],
+                       [W-30+o*.3,name.b+(ty-name.b)*.5],[W-13,ty-40],[ex2,ty]],[ex2+14,ty]);
       }:function(o){
-        return 'M'+px+','+py+' C'+px+','+(py+(ty-py)*.6+o)+' '+(tx+200+o*.5)+','+ty+' '+(tx+30)+','+ty;
+        return 'M'+px+','+py+' C'+(px+o*.2)+','+(py+(ty-py)*.62+o)+' '+(ex2+(px-ex2)*.42+o*.5)+','+ty+' '+ex2+','+ty;
       };
+      pc.tx=tx; pc.ty=ty; pc.L=L;
     }
     render();
-    xs.forEach(function(x){ jack(x,jy); });
-    plan.forEach(function(q){ plug(svg,xs[q[0]],jy,-90,q[3]); plug(svg,xs[q[1]],jy,-90,q[3]); });
-    if(bk){ plug(svg,P,jy,-90,'#e8629f'); plug(svg,bk.r+3,bk.t+bk.h/2,180,'#e8629f'); }
+    xs.forEach(function(x,i){ jack(x,jy,labs[i],!used[i]); });
+    plan.forEach(function(q){ plugFront(xs[q[0]],jy,q[3]); plugFront(xs[q[1]],jy,q[3]); });
+    if(pc){ plugFront(xs[P],jy,PINK); plugSide(pc.tx,pc.ty,PINK,pc.L); }
   }
   var tmr=0;
   function relayout(){ clearTimeout(tmr); tmr=setTimeout(function(){ if(innerWidth!==lastW||hero.offsetHeight!==H) layout(); },200); }
