@@ -9,11 +9,12 @@
 <meta property="og:url" content="https://varia-aves.github.io/">
 <meta property="og:title" content="Varia Aves – Live modular techno, Berlin">
 <meta property="og:description" content="Raw, hypnotic techno built live on modular. Fully improvised, no backing tracks.">
-<meta property="og:image" content="https://varia-aves.github.io/media/og.jpg">
+<meta property="og:image" content="https://varia-aves.github.io/media/og-2027.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Varia Aves in a concrete corridor holding his modular case">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://varia-aves.github.io/media/og.jpg">
+<meta name="twitter:image" content="https://varia-aves.github.io/media/og-2027.jpg">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0b0b0b">
@@ -74,7 +75,14 @@ main,footer{position:relative;z-index:3}
 @media (hover:hover){.gallery a{overflow:hidden}.gallery img{transition:transform .6s ease}.gallery a:hover img{transform:scale(1.03)}}
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .reveal.on{opacity:1;transform:none}
-.grain,.name,.big,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.js .hero-bg img{filter:brightness(.12) contrast(1.4);transition:filter 2.2s cubic-bezier(.2,.7,.2,1)}
+.js .hero-bg img.in{filter:none}
+.card:not(.feature) .more{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card:not(.feature):hover .more{background:transparent;color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+@media (max-width:640px){.gig{align-items:start}.gig time{padding-top:4px}}
+.tm{display:none}@media (hover:hover){.tt{display:none}.tm{display:inline}}
+.rel img{filter:grayscale(1) brightness(.88)}
+.grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign{-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -412,7 +420,7 @@ main,footer{position:relative;z-index:3}
 
   <section id="photos">
     <div class="wrap">
-      <div class="head"><span class="label">Press photos</span><span class="label">Tap to download</span></div>
+      <div class="head"><span class="label">Press photos</span><span class="label"><span class="tt">Tap</span><span class="tm">Click</span> to download</span></div>
       <div class="gallery">
         <figure class="w2 reveal"><a href="media/press-arms.jpg" download data-goatcounter-click="photo-press-arms"><img src="media/press-arms.jpg" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy"></a></figure>
         <figure class="reveal"><a href="media/press-crouch.jpg" download data-goatcounter-click="photo-press-crouch"><img src="media/press-crouch.jpg" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy"></a></figure>
@@ -543,6 +551,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   }
   function layout(){
     W=document.documentElement.clientWidth;
+    svg.style.height='0';
     H=Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     heroH=hero?hero.offsetHeight:700;
     svg.style.height=H+'px'; svg.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -622,6 +631,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   function set(open){
     d.classList.toggle('open',open); s.hidden=!open;
     d.setAttribute('aria-hidden',String(!open)); b.setAttribute('aria-expanded',String(open));
+    document.body.style.overflow=open?'hidden':''; var mn=document.querySelector('main'); if(mn) mn.inert=open;
     if(open) c.focus(); else b.focus({preventScroll:true});
   }
   b.addEventListener('click',function(){ set(true); });
@@ -661,6 +671,9 @@ document.getElementById('copy').addEventListener('click', function(){
 (function(){var n=Date.now(),l=0;document.querySelectorAll('#gigs .gig').forEach(function(g){var u=Date.parse(g.dataset.until);if(u&&u<n){g.remove()}else{l++}});if(!l){var e=document.getElementById('gigs-empty');if(e)e.hidden=false;var u=document.getElementById('gigs');if(u)u.hidden=true}})();
 </script>
 <script>
+(function(){var i=document.querySelector('.hero-bg img');if(!i)return;
+function s(){requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.add('in')})})}
+i.complete?s():(i.addEventListener('load',s),i.addEventListener('error',s))})();
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Fires once the element sits "lift" px above the bottom of the screen (clear of the thumb).
