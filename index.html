@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://varia-aves.github.io/media/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Space+Mono&display=swap">
 <style>
 /* Layout follows the 2027 press kit: black ground, Anton for the few big statements, Archivo Narrow for reading,
    Space Mono for small labels, black and white photos, thin rules. Pink only as a small accent. */
@@ -36,9 +36,11 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad) max(20px,env(safe-area-inset-right,0px))}
-.label{font:400 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.big{font:400 clamp(52px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;margin:0}
-h3{font:400 clamp(22px,2.2vw,28px)/1.05 var(--display);text-transform:uppercase;margin:0}
+.label{font:400 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.big{font:400 clamp(64px,11vw,168px)/.95 var(--display);text-transform:uppercase;margin:0}
+h3{font:400 24px/1.1 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
+h3.m{font-size:clamp(24px,2.4vw,32px)}
+p{text-wrap:pretty}
 .dim{color:var(--muted)}
 .hot{color:var(--pink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -46,9 +48,12 @@ h3{font:400 clamp(22px,2.2vw,28px)/1.05 var(--display);text-transform:uppercase;
 .btn:hover{border-color:var(--pink);color:var(--pink)}
 .btn.solid:hover{background:var(--pink);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.more{font:600 15px/1 var(--body);color:var(--pink);text-decoration:none}
+.more{font:600 15px/1 var(--body);color:var(--ink);text-decoration:none}
+.ul{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px;text-decoration-thickness:1px}
+.ul:hover{color:var(--pink)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
 /* every section opens with the press kit's header line: a rule, a label left, a label right */
-section{padding-block:clamp(56px,8vw,120px)}
+section{padding-block:clamp(48px,6vw,96px)}
 .head{display:flex;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
 .head .label:first-child{color:var(--ink)}
 .cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
@@ -73,9 +78,11 @@ main,footer{position:relative;z-index:3}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .top .label{color:var(--ink)}
 .top-r{display:flex;align-items:flex-start;gap:20px;text-align:right}
-.name{font:400 clamp(110px,19vw,290px)/.84 var(--display);text-transform:uppercase;margin:clamp(16px,3vw,32px) 0 0}
+.name{font:400 clamp(110px,19vw,290px)/.95 var(--display);text-transform:uppercase;margin:clamp(16px,3vw,32px) 0 0}
 .name span{display:block}
 .hero-foot{margin-top:auto;padding-top:clamp(32px,4vw,56px);padding-bottom:28px}
+.top .label,.tag{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+@media (min-width:701px) and (max-width:1024px){.hero{min-height:0}.hero-foot{padding-top:120px}}
 .tag{font-size:clamp(19px,1.8vw,22px);line-height:1.45;max-width:34ch;margin:0 0 26px}
 .tag b{font-weight:600}
 .cover-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(36px,6vw,72px)}
@@ -92,7 +99,6 @@ main,footer{position:relative;z-index:3}
   .hero>.wrap:nth-of-type(1){order:1}.hero>.wrap:nth-of-type(2){order:2}.hero-foot{order:4;margin-top:-8vw;padding-top:0}
   .name{font-size:31vw}
   .cover-line{margin-top:36px}
-  .cover-line .label:nth-child(2){display:none}
 }
 </style>
 <header class="hero">
@@ -108,7 +114,7 @@ main,footer{position:relative;z-index:3}
       <a class="btn solid" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">▶ Watch the latest set</a>
       <a class="btn" href="#booking">Booking</a>
     </div>
-    <div class="cover-line"><span class="label">Improvised hypnotic techno</span><span class="label">Eurorack + TR-1000 · 135–145 BPM</span><span class="label">No laptop</span></div>
+    <div class="cover-line"><span class="label">Eurorack + TR&#8209;1000</span><span class="label">135–145 BPM</span><span class="label">No laptop</span></div>
   </div>
 </header>
 
@@ -120,7 +126,7 @@ main,footer{position:relative;z-index:3}
 .drawer nav{display:flex;flex-direction:column}
 .drawer nav a{font:400 38px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
 .drawer nav a:hover{color:var(--pink)}
-.drawer .label{margin:auto 0 0}
+.drawer nav a:last-child{border-bottom:0}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
@@ -132,19 +138,20 @@ main,footer{position:relative;z-index:3}
     <a href="#press">Press</a>
     <a href="#booking">Booking</a>
     <a href="#photos">Photos</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <p class="label">varia.aves@gmail.com</p>
+  <a class="label ul" href="mailto:varia.aves@gmail.com" style="text-transform:none;letter-spacing:.04em;margin-top:auto">varia.aves@gmail.com</a>
 </aside>
 
 <main>
   <style>
-  .listen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;overflow:hidden;text-decoration:none;isolation:isolate;background:var(--bg2)}
+  .listen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg)}
+  .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;overflow:hidden;text-decoration:none;isolation:isolate;background:var(--bg)}
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.08);transition:transform .6s ease}
   .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,11,0) 35%,rgba(11,11,11,.94))}
   .card:hover img{transform:scale(1.03)}
-  .card .in{padding:22px 24px 24px}
-  .card h3{margin:8px 0 8px}
+  .card .in{padding:24px}
+  .card h3{margin:8px 0 8px;font-size:clamp(24px,2.4vw,32px)}
   .card p{margin:0;color:#bdb9b2;font-size:16px}
   .card .label{color:#c9c5be}
   .card .more{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;margin-top:18px;padding:0 18px;background:var(--ink);color:var(--bg);transition:background .2s}
@@ -153,23 +160,25 @@ main,footer{position:relative;z-index:3}
   .card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:0}
   .card.feature img{position:static;width:100%;height:100%;aspect-ratio:16/9}
   .card.feature::after{display:none}
-  .card.feature .in{display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-  .card.feature h3{font-size:clamp(30px,3.4vw,48px);line-height:.95}
+  .card.feature .in{display:flex;flex-direction:column;justify-content:flex-end;padding:24px 0 0 32px}
+  .card.feature h3{font-size:clamp(32px,3.4vw,48px);line-height:1.02}
   .badge{align-self:flex-start;background:var(--pink);color:var(--bg);font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;margin-bottom:14px}
   .releases{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
   .releases .head{grid-column:1/-1}
   .rel{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
-  .rel img{width:72px;height:72px;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+  .rel img{width:72px;height:72px;object-fit:cover;filter:grayscale(1);transition:filter .3s;outline:1px solid var(--line);outline-offset:-1px}
   .rel:hover img{filter:none}
-  .rel h3{font-size:22px;margin:2px 0 4px}
-  .rlinks{display:flex;flex-wrap:wrap;gap:4px 14px}
-  .rlinks a{font:600 14px/1.6 var(--body);color:var(--pink);text-decoration:none}
-  .rlinks a:hover{color:var(--ink)}
+  .rel h3{margin:2px 0 0}
+  .rlinks{display:flex;flex-wrap:wrap;gap:0 18px}
+  .rlinks a{display:inline-flex;align-items:center;min-height:40px;font:600 15px/1 var(--body);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
+  .rlinks a:hover{color:var(--pink)}
   @media (max-width:860px){
     .listen,.card.feature{grid-template-columns:1fr}
+    .card.feature .in{padding:20px 0 8px}
     .card{min-height:340px}
     .releases{grid-template-columns:1fr}
-    .rel{padding:12px 0;border-bottom:1px solid var(--line)}
+    .rel{padding:12px 0;border-top:1px solid var(--line)}
+    .releases .head{margin-bottom:12px}
   }
   </style>
   <section id="listen">
@@ -181,13 +190,13 @@ main,footer{position:relative;z-index:3}
           <div class="in">
             <span class="badge">Latest set</span>
             <span class="label">YouTube · 85 min · Nov 2026</span>
-            <h3>Live at OSZI 001, ciao ciao Berlin</h3>
-            <p>Closing set of OSZI 001 "Slow Burn", recorded in Kreuzberg. Modular and drum machine, fully improvised.</p>
+            <h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3>
+            <p>Closing set of OSZI 001 “Slow Burn”, recorded in Kreuzberg. Modular and drum machine, fully improvised.</p>
             <span class="more">▶&nbsp; Watch the set</span>
           </div>
         </a>
         <a class="card" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
-          <img src="media/live-pink.jpg" alt="" loading="lazy" style="object-position:50% 35%">
+          <img src="media/live-pink.jpg" alt="" loading="lazy" style="object-position:50% 70%">
           <div class="in">
             <span class="label">SoundCloud · Live recording</span>
             <h3>Live at Endrave, Rostock</h3>
@@ -225,19 +234,18 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <style>
-  #dates{padding-top:0}
   .gigs{list-style:none;margin:0;padding:0}
   .gig{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
   .gig time{display:flex;flex-direction:column;line-height:1}
   .gig time .d{font:400 clamp(44px,5vw,64px)/.9 var(--display)}
   .gig time .m{margin-top:6px;white-space:nowrap}
-  .gig h3{font-size:clamp(24px,2.6vw,34px);margin:0 0 6px}
+  .gig h3{font-size:clamp(24px,2.4vw,32px);margin:0 0 6px}
+  .gig:last-child{border-bottom:1px solid var(--line)}
   .gig p{margin:0;color:var(--muted);font-size:16px}
   .gig p b{color:var(--ink);font-weight:600}
-  .gig .go{font:600 15px/1 var(--body);color:var(--pink);text-decoration:none;white-space:nowrap}
-  .gig .go:hover{color:var(--ink)}
+  .gig .go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);font:600 14px/1 var(--body);text-decoration:none;white-space:nowrap;justify-self:start}
+  .gig .go:hover{border-color:var(--pink);color:var(--pink)}
   .gigs-empty{margin:0;color:var(--muted)}
-  .gigs-empty a{color:var(--pink)}
   @media (max-width:640px){.gig{grid-template-columns:76px minmax(0,1fr);gap:8px 16px}.gig .go{grid-column:2}}
   </style>
   <section id="dates">
@@ -254,7 +262,7 @@ main,footer{position:relative;z-index:3}
           <a class="go" href="https://ra.co/events/2572647" target="_blank" rel="noopener" data-goatcounter-click="ra-phaseone-xmas">RA tickets ↗</a>
         </li>
       </ul>
-      <p class="gigs-empty" id="gigs-empty" hidden>New dates coming soon. Recently: OSZI Berlin, Sisyphos, ://about blank, ANDEREWELT. Festival. For bookings: <a href="#booking">get in touch</a>.</p>
+      <p class="gigs-empty" id="gigs-empty" hidden>New dates coming soon. Recently played: OSZI Berlin, Sisyphos, ://about blank and ANDEREWELT.&nbsp;Festival. Bookings: <a class="ul" href="#booking">get in touch</a>.</p>
     </div>
   </section>
 
@@ -271,22 +279,23 @@ main,footer{position:relative;z-index:3}
   <section id="about">
     <div class="wrap">
       <div class="head"><span class="label">About</span><span class="label">How a set works</span></div>
-      <h2 class="big">Nothing here<br>is in order</h2>
+      <h2 class="big">Nothing<br>here is<br>in order</h2>
       <p class="intro">Every set I play is made in the moment, on a modular system and a drum machine, in front of the people who hear it. There is no track list and no second take. What you hear exists once, in that room, and then it is gone.</p>
     </div>
     <figure class="band"><img src="media/press-hall.jpg" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy"></figure>
     <div class="wrap pillars">
       <div class="pillar"><span class="label">01</span><h3>The sound</h3><p>Hypnotic techno with long, patient sequences. Grooves that carry the body so the head can switch off. Deep, but not cold, with a playful twist. There is always a bit of chaos in it, things that wobble and surprise before they fall into place.</p></div>
-      <div class="pillar"><span class="label">02</span><h3>The system</h3><p>A 104 HP Eurorack case and a Roland TR-1000. Most of the routing is patched before the show, so on stage my hands stay on the voices: pitch, filters, sequences, effects. A random sequencer writes the melodies, so I often hear an idea for the first time together with the floor.</p></div>
-      <div class="pillar"><span class="label">03</span><h3>Controlled chaos</h3><p>I don't tune my synths. My sets live from disharmony, and sometimes I push a voice out of tune on purpose. The machines drift, a pattern breaks, something goes where nobody planned it. Order is what the room finds together after a while.</p></div>
-      <div class="pillar"><span class="label">04</span><h3>On stage</h3><p>I pitch ideas to the room. When the floor answers, I go deeper and stay longer. When it doesn't, I try something else until it lands. Sets run 60 to 120 minutes, ideal 90. If there is a projector, I can bring my own live visuals over HDMI.</p></div>
+      <div class="pillar"><span class="label">02</span><h3>The system</h3><p>A 104&nbsp;HP Eurorack case and a Roland TR&#8209;1000. Most of the routing is patched before the show, so on stage my hands stay on the voices: pitch, filters, sequences, effects. A random sequencer writes the melodies, so I often hear an idea for the first time together with the floor.</p></div>
+      <div class="pillar"><span class="label">03</span><h3>Controlled chaos</h3><p>I don’t tune my synths. My sets live from disharmony, and sometimes I push a voice out of tune on purpose. The machines drift, a pattern breaks, something goes where nobody planned it. Order is what the room finds together after a while.</p></div>
+      <div class="pillar"><span class="label">04</span><h3>On stage</h3><p>I pitch ideas to the room. When the floor answers, I go deeper and stay longer. When it doesn’t, I try something else until it lands. Sets run 60 to 120 minutes, ideal 90. If there is a projector, I can bring my own live visuals over HDMI.</p></div>
     </div>
   </section>
 
   <style>
-  .quote{font:400 clamp(38px,5.4vw,84px)/.95 var(--display);text-transform:uppercase;margin:0;max-width:17ch}
-  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
+  .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
+  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
   .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
+  .article .btn{pointer-events:none;justify-self:start}
   .article p{margin:0;color:var(--muted);max-width:60ch}
   .article:hover h3{color:var(--pink)}
   @media (max-width:700px){.article{grid-template-columns:1fr}}
@@ -294,10 +303,10 @@ main,footer{position:relative;z-index:3}
   <section id="press">
     <div class="wrap">
       <div class="head"><span class="label">Press</span><span class="label">Trifec · Dec 2026</span></div>
-      <p class="quote">“I can feel where a sequence is going before I can hear it, <span class="dim">and then I bring it in.”</span></p>
+      <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="dim">and then I bring&nbsp;it&nbsp;in.”</span></p>
       <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
         <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3><p>A conversation about hypnotic grooves and the courage to play without a safety net.</p></div>
-        <span class="more">Read the interview ↗</span>
+        <span class="btn sm">Read the interview ↗</span>
       </a>
     </div>
   </section>
@@ -306,17 +315,17 @@ main,footer{position:relative;z-index:3}
   #booking{padding-block:0}
   .sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .sheet figure{margin:0;position:relative}
-  .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 72%}
-  .sheet .side{padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px)}
-  .sheet .quote{font-size:clamp(34px,3.8vw,58px)}
+  .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 92%}
+  .sheet .side{padding-block:clamp(48px,6vw,96px);padding-inline:clamp(20px,5vw,80px) max(var(--pad),calc((100vw - 1240px)/2 + 20px))}
+  .sheet .quote{font-size:clamp(36px,3.8vw,58px)}
   .bio{margin:24px 0 36px;max-width:58ch}
   .facts{margin:0}
-  .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
   .facts div:last-child{border-bottom:1px solid var(--line)}
-  .facts dt{margin:0} .facts dd{margin:0;font-size:16px}
-  .facts a{text-decoration:none} .facts a:hover{color:var(--pink)}
+  .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
+  .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
   .sheet .row{margin-top:28px}
-  @media (max-width:860px){.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
+  @media (max-width:860px){.sheet .side{padding-inline:var(--pad)}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
   @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
   </style>
   <section id="booking">
@@ -324,17 +333,16 @@ main,footer{position:relative;z-index:3}
       <figure><img src="media/press-stairs.jpg" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy"></figure>
       <div class="side">
         <div class="head"><span class="label">Booking &amp; bio</span><span class="label">Berlin</span></div>
-        <p class="quote">If you took parts of my sets, they wouldn't be finished tracks. <span class="hot">That's what makes it feel alive.</span></p>
-        <p class="bio">Varia Aves is the live project of Berlin based Patrick. The name is Latin for colorful birds. Since moving to modular in early 2025 he has played Sisyphos, ://about blank, ANDEREWELT. Festival and OSZI Berlin. He is resident at Ciao Ciao, hosts the live only night Modular goes Späti and co-founded the MYZL collective. Releases on labels in Italy and Belgium.</p>
+        <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
+        <p class="bio">Varia Aves is the live project of Berlin-based Patrick. The name is Latin for colorful birds. Since moving to modular in early 2025 he has played Sisyphos, ://about blank, ANDEREWELT.&nbsp;Festival and OSZI Berlin. He is resident at Ciao Ciao, hosts the live-only night Modular goes Späti and co&#8209;founded the MYZL collective. Releases on labels in Italy and Belgium.</p>
         <dl class="facts">
-          <div><dt class="label">Played</dt><dd>Sisyphos · ://about blank · ANDEREWELT. Festival · OSZI Berlin</dd></div>
-          <div><dt class="label">Setup</dt><dd>Eurorack 104 HP, Roland TR-1000</dd></div>
-          <div><dt class="label">Tempo</dt><dd>135 to 145 BPM</dd></div>
-          <div><dt class="label">Set</dt><dd>60 to 120 min, ideal 90</dd></div>
+          <div><dt class="label">Setup</dt><dd>Eurorack 104&nbsp;HP, Roland TR&#8209;1000</dd></div>
+          <div><dt class="label">Tempo</dt><dd>135–145 BPM</dd></div>
+          <div><dt class="label">Set</dt><dd>60–120 min, ideal 90</dd></div>
           <div><dt class="label">Needs</dt><dd>Table min. 120 × 60 cm, 3 sockets, 2 stereo + 1 mono line in (6.3 mm jack), booth monitor</dd></div>
           <div><dt class="label">Listen</dt><dd><a href="https://soundcloud.com/varia_aves" target="_blank" rel="noopener" data-goatcounter-click="soundcloud">SoundCloud ↗</a> · <a href="https://open.spotify.com/artist/0FmHyiLRUAzilULTVvwmrZ" target="_blank" rel="noopener" data-goatcounter-click="spotify">Spotify ↗</a></dd></div>
           <div><dt class="label">Follow</dt><dd><a href="https://instagram.com/varia.aves" target="_blank" rel="noopener" data-goatcounter-click="instagram">Instagram ↗</a> · <a href="https://youtube.com/@Varia_Aves" target="_blank" rel="noopener" data-goatcounter-click="youtube-channel">YouTube ↗</a></dd></div>
-          <div><dt class="label">Contact</dt><dd><span id="mail">varia.aves@gmail.com</span> · Booking via Subfreqs Berlin</dd></div>
+          <div><dt class="label">Booking</dt><dd><span id="mail">varia.aves@gmail.com</span><br><span class="dim">Agency: Subfreqs Berlin</span></dd></div>
         </dl>
         <div class="row">
           <button class="btn solid" id="copy" type="button" data-goatcounter-click="copy-email">Copy email</button>
@@ -347,7 +355,8 @@ main,footer{position:relative;z-index:3}
   <style>
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .gallery figure{margin:0}
-  .gallery img{width:100%;height:clamp(260px,30vw,440px);object-fit:cover;filter:grayscale(1) contrast(1.06)}
+  .gallery img{width:100%;height:clamp(260px,30vw,440px);object-fit:cover;filter:grayscale(1) contrast(1.15)}
+  .gallery .lift{filter:grayscale(1) contrast(1.3) brightness(1.12)}
   .gallery .w2{grid-column:span 2}
   @media (max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery img{height:56vw}}
   </style>
@@ -358,18 +367,18 @@ main,footer{position:relative;z-index:3}
         <figure class="w2"><img src="media/press-arms.jpg" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy"></figure>
         <figure><img src="media/press-crouch.jpg" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy"></figure>
         <figure><img src="media/sisyphos.jpg" alt="Varia Aves holding a modular case in front of the Sisyphos duck gate" loading="lazy"></figure>
-        <figure class="w2"><img src="media/live-back.jpg" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy"></figure>
+        <figure class="w2"><img class="lift" src="media/live-back.jpg" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <style>
-  #faq{padding-top:0}
-  .faq{max-width:820px}
+  .faq{max-width:none}
+  .faq details:first-child{border-top:1px solid var(--line)}
   .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:400 clamp(22px,2.2vw,28px)/1.1 var(--display);text-transform:uppercase}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font:400 24px/1.1 var(--display);text-transform:uppercase}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--pink);transition:transform .25s}
+  .faq summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--muted);transition:transform .25s}
   .faq details[open] summary::after{transform:rotate(45deg)}
   .faq summary:hover{color:var(--pink)}
   .faq details p{margin:0 0 22px;max-width:60ch;color:var(--muted)}
@@ -378,25 +387,25 @@ main,footer{position:relative;z-index:3}
     <div class="wrap">
       <div class="head"><span class="label">FAQ</span><span class="label">For promoters</span></div>
       <div class="faq">
-        <details><summary>How do I book Varia Aves?</summary><p>Send an email to varia.aves@gmail.com with the date, the venue or festival, the stage and the slot you have in mind. You'll get an answer within a few days and a short tech rider.</p></details>
-        <details><summary>What does a booking cost?</summary><p>The fee depends on the event, the set length and travel. Send a short request with the details and you'll get a clear offer, no back and forth.</p></details>
-        <details><summary>Is it really all improvised?</summary><p>Yes. No laptop, no backing tracks, no prepared arrangements. Every set is built live on the modular system and the TR-1000, and reacts to the room.</p></details>
-        <details><summary>Do you play outside Berlin?</summary><p>Yes. Varia Aves is based in Berlin and plays clubs and festivals across Europe.</p></details>
+        <details><summary>How do I book you?</summary><p>Email <a class="ul" href="mailto:varia.aves@gmail.com">varia.aves@gmail.com</a> with the date, the venue or festival, the stage and the slot. I’ll answer within a few days and send a short tech rider.</p></details>
+        <details><summary>What does a booking cost?</summary><p>It depends on the event, the set length and travel. Tell me the details and I’ll send a number.</p></details>
+        <details><summary>Is it really all improvised?</summary><p>Yes. No backing tracks, no prepared arrangements. Every set is built live on the modular system and the TR&#8209;1000, and reacts to the room.</p></details>
+        <details><summary>Do you play outside Berlin?</summary><p>Yes. Based in Berlin, happy to travel. I’ve played in Rostock, Brandenburg, Poland and Thailand.</p></details>
       </div>
     </div>
   </section>
 </main>
 
 <style>
-footer{padding:clamp(56px,8vw,110px) 0 calc(28px + env(safe-area-inset-bottom,0px))}
-.sign{font:400 clamp(64px,11vw,170px)/.86 var(--display);text-transform:uppercase;margin:0 0 clamp(36px,5vw,64px)}
+footer{padding:clamp(48px,6vw,96px) 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.sign{font:400 clamp(64px,11vw,168px)/.95 var(--display);text-transform:uppercase;margin:0 0 clamp(36px,5vw,64px)}
 footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
 @media (max-width:600px){footer .head{flex-direction:column;gap:4px}}
 </style>
 <footer>
   <div class="wrap">
     <p class="sign">No laptop.<br>No replay.</p>
-    <div class="head"><span class="label">Varia Aves · Berlin</span><span class="label">Anonymous visitor stats via GoatCounter · no cookies</span></div>
+    <div class="head"><span class="label">Varia Aves · Berlin</span><span class="label">No cookies · anonymous stats</span></div>
   </div>
 </footer>
 
@@ -432,7 +441,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     var g=document.createElementNS(NS,'linearGradient');
     g.setAttribute('id',id); g.setAttribute('gradientUnits','userSpaceOnUse');
     g.setAttribute('x1',0); g.setAttribute('y1',0); g.setAttribute('x2',0); g.setAttribute('y2',H);
-    [[0,.45],[heroH*.75/H,.45],[Math.min(1,(heroH+VH0*.5)/H),.08],[1,.08]].forEach(function(s){
+    [[0,.45],[heroH*.75/H,.45],[Math.min(1,(heroH+VH0*.6)/H),.03],[1,.03]].forEach(function(s){
       var st=document.createElementNS(NS,'stop'); st.setAttribute('offset',s[0]); st.setAttribute('style','stop-color:'+color+';stop-opacity:'+s[1]); g.appendChild(st);
     });
     defs.appendChild(g); return 'url(#'+id+')';
@@ -515,12 +524,11 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     var gb=gradient('cgb',COLORS[3]), gg=gradient('cgg',COLORS[2]);
     var bh=make(gb,{kind:'bluehead',lo:-60,hi:heroH+80}); bh.el.setAttribute('stroke-width','1.7'); bh.el.setAttribute('stroke-linecap','butt');
     pieces('blue',gb,gb,heroH*.9);
-    pieces('right',gg,gg,heroH*.82);
     var n=4, y=heroH+140;
     while(y<H+60){
       var r1=rnd(n,1), r2=rnd(n,2), amp=45+50*r2, k=depth(y);
       var c=make(COLORS[1+n%2],{kind:'h',y:y,a:amp,k:.0028+.0026*r1,s:.00018+.00014*r2,ph:n*2.1,lo:y-amp*1.4-PUSH,hi:y+amp*1.4+PUSH});
-      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2)); c.el.setAttribute('stroke-opacity',(.12-(.12-.05)*k).toFixed(3));
+      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2)); c.el.setAttribute('stroke-opacity',(.09-(.09-.05)*k).toFixed(3));
       n++; y+=300+170*rnd(n,3);
     }
   }
