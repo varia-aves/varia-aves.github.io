@@ -329,6 +329,15 @@ main,footer{position:relative;z-index:3}
   .band img{width:100%;height:clamp(280px,42vw,600px);object-fit:cover}
   #about .counter{max-width:none;margin:clamp(28px,4vw,48px) 0 0;text-align:right;font:400 clamp(38px,5.4vw,80px)/.95 var(--display);text-transform:uppercase;color:var(--pink)}
   #about .counter .hot{background-image:url(media/grain.png),linear-gradient(currentColor,currentColor);background-size:240px,auto;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  #about .counter br.m{display:none}
+  @media (max-width:700px){
+    #about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
+    #about .head{grid-column:1/-1}
+    #about .big{grid-column:1;grid-row:2}
+    #about .counter{grid-column:2;grid-row:2;margin:0 0 calc(.32em*2 + 4px);font-size:clamp(26px,8.2vw,40px);line-height:.95}
+    #about .counter br.m{display:inline}#about .counter .sp{display:none}
+  }
+  @media (max-width:359px){#about .wrap{display:block}#about .counter{margin:24px 0 0}}
   @media (prefers-reduced-transparency:reduce){#about .counter .hot{-webkit-text-fill-color:currentColor}}
 
   </style>
@@ -336,7 +345,7 @@ main,footer{position:relative;z-index:3}
     <div class="wrap">
       <div class="head"><h2 class="label">About</h2></div>
       <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
-      <p class="sub counter"><span class="hot">Till it<br>takes place.</span></p>
+      <p class="sub counter"><span class="hot">Till it<br>takes<span class="sp"> </span><br class="m">place.</span></p>
       <figure class="ab-img band reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="40vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
     </div>
   </section>
