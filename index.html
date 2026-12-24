@@ -96,6 +96,7 @@ main,footer{position:relative;z-index:3}
 .band.strip{margin:0}
 .band.strip img{height:clamp(220px,26vw,360px);object-position:var(--op,50% 50%);filter:grayscale(1) contrast(1.08)}
 @media (min-width:701px){.band.strip img{object-position:var(--opw,var(--op,50% 50%))}}
+@media (min-width:701px){.band.strip img.rack{height:auto;aspect-ratio:3/1}}
 .sub{max-width:34ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:22px 0 0;color:var(--ink)}
 #order .ab-img{display:none}
 @media (min-width:701px){
@@ -332,7 +333,7 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/press-rack.jpg" srcset="media/press-rack-800.jpg 800w, media/press-rack.jpg 1400w" sizes="100vw" alt="Varia Aves on a stairwell holding his patched Eurorack case" loading="lazy" decoding="async" style="--op:50% 64%;--opw:50% 66%"></figure>
+    <figure class="band strip reveal"><img src="media/press-rack.jpg" srcset="media/press-rack-800.jpg 800w, media/press-rack.jpg 1400w" sizes="100vw" alt="Varia Aves on a stairwell holding his patched Eurorack case" loading="lazy" decoding="async" class="rack" style="--op:50% 64%;--opw:50% 68%"></figure>
   </section>
 
   <style>
@@ -472,6 +473,8 @@ main,footer{position:relative;z-index:3}
   .gallery .w2{grid-column:span 2}
   @media (min-width:701px){.gallery{grid-template-columns:2fr 1fr 1fr}.gallery .w2{grid-column:auto}}
   @media (max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery img{height:56vw}}
+  .gallery img{height:auto!important;object-fit:contain}
+  @media (min-width:701px){.gallery{grid-template-columns:1.739fr .75fr .753fr;align-items:start}}
   </style>
   <section class="signoff" aria-label="No laptop. No replay.">
     <div class="wrap"><p class="sign">No <span class="strike">laptop.</span><br>No <span class="strike">replay.</span></p></div>
