@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://varia-aves.github.io/media/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Space+Mono&display=swap">
 <style>
 /* Layout follows the 2027 press kit: black ground, Anton for the few big statements, Archivo Narrow for reading,
    Space Mono for small labels, black and white photos, thin rules. Pink only as a small accent. */
@@ -24,32 +24,32 @@
   --bg:#0b0b0b; --bg2:#141414; --ink:#ece9e2; --muted:#8f8b84; --line:rgba(236,233,226,.16); --pink:#e8629f;
   --cable-y:#ece9e2; --cable-o:#b9b5ad; --cable-g:#85827c; --cable-b:#e8629f;
   --display:"Anton","Arial Narrow",Impact,sans-serif;
-  --body:"Archivo Narrow","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Space Mono",ui-monospace,Menlo,monospace;
   --pad:max(20px,env(safe-area-inset-left,0px));
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad) max(20px,env(safe-area-inset-right,0px))}
-.label{font:400 11px/1.6 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.label{font:400 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .big{font:400 clamp(52px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;margin:0}
 h3{font:400 clamp(22px,2.2vw,28px)/1.05 var(--display);text-transform:uppercase;margin:0}
 .dim{color:var(--muted)}
 .hot{color:var(--pink)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--pink);color:var(--pink)}
 .btn.solid:hover{background:var(--pink);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.more{font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);text-decoration:none}
+.more{font:600 15px/1 var(--body);color:var(--pink);text-decoration:none}
 /* every section opens with the press kit's header line: a rule, a label left, a label right */
 section{padding-block:clamp(56px,8vw,120px)}
-.head{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:12px;margin-bottom:clamp(28px,4vw,48px)}
+.head{display:flex;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
 .head .label:first-child{color:var(--ink)}
 .cables-page{position:absolute;top:0;left:0;width:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
 .cables-page path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -66,8 +66,9 @@ main,footer{position:relative;z-index:3}
 /* cover */
 .hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;overflow:hidden}
 .hero-bg{position:absolute;inset:0;margin:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 38%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.85),rgba(11,11,11,.2) 45%,rgba(11,11,11,0) 70%),linear-gradient(180deg,rgba(11,11,11,.35),rgba(11,11,11,0) 30%,rgba(11,11,11,0) 60%,var(--bg))}
+.hero-bg{left:28%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,11,.75) 30%,rgba(11,11,11,0) 58%),linear-gradient(180deg,rgba(11,11,11,.4),rgba(11,11,11,0) 25%,rgba(11,11,11,0) 62%,var(--bg))}
 .hero .wrap{position:relative;z-index:3;width:100%}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .top .label{color:var(--ink)}
@@ -75,20 +76,22 @@ main,footer{position:relative;z-index:3}
 .name{font:400 clamp(110px,19vw,290px)/.84 var(--display);text-transform:uppercase;margin:clamp(16px,3vw,32px) 0 0}
 .name span{display:block}
 .hero-foot{margin-top:auto;padding-top:clamp(32px,4vw,56px);padding-bottom:28px}
-.tag{font-size:clamp(19px,1.9vw,23px);line-height:1.4;max-width:32ch;margin:0 0 26px}
+.tag{font-size:clamp(19px,1.8vw,22px);line-height:1.45;max-width:34ch;margin:0 0 26px}
 .tag b{font-weight:600}
-.cover-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:12px;margin-top:clamp(40px,7vw,88px)}
+.cover-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(36px,6vw,72px)}
 .cover-line .label{color:var(--ink)}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:46px;height:46px;padding:0 12px;border:1px solid var(--line);background:rgba(11,11,11,.5);cursor:pointer;flex:none}
 .burger span{height:1.5px;background:var(--ink)}
 .burger span:nth-child(2){width:65%;align-self:flex-end;background:var(--pink)}
 .burger:hover{border-color:var(--pink)}
 @media (max-width:700px){
-  .top-r .label{display:none}
-  .hero{min-height:min(100svh,760px)}
-  .hero-bg img{object-position:58% 40%}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.55),rgba(11,11,11,0) 32%,rgba(11,11,11,.1) 50%,rgba(11,11,11,.92) 78%,var(--bg))}
+  .hero{min-height:0}
+  .hero-bg{position:relative;inset:auto;order:3;height:112vw;max-height:620px;margin-top:-10vw}
+  .hero-bg img{object-position:50% 45%}
+  .hero-bg::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(11,11,11,0) 24%,rgba(11,11,11,0) 70%,var(--bg) 100%)}
+  .hero>.wrap:nth-of-type(1){order:1}.hero>.wrap:nth-of-type(2){order:2}.hero-foot{order:4;margin-top:-8vw;padding-top:0}
   .name{font-size:31vw}
+  .cover-line{margin-top:36px}
   .cover-line .label:nth-child(2){display:none}
 }
 </style>
@@ -96,7 +99,7 @@ main,footer{position:relative;z-index:3}
   <figure class="hero-bg"><img src="media/press-corridor.jpg" alt="Varia Aves standing at the end of a long concrete corridor, holding his modular case" fetchpriority="high"></figure>
   <div class="wrap top">
     <span class="label">Live modular techno<br>Improvised · Berlin</span>
-    <div class="top-r"><span class="label">Press kit 2027</span><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
+    <div class="top-r"><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
   </div>
   <div class="wrap"><h1 class="name" style="-webkit-user-select:none;user-select:none"><span>Varia</span><span>Aves</span></h1></div>
   <div class="wrap hero-foot">
@@ -142,8 +145,11 @@ main,footer{position:relative;z-index:3}
   .card:hover img{transform:scale(1.03)}
   .card .in{padding:22px 24px 24px}
   .card h3{margin:8px 0 8px}
-  .card p{margin:0;color:var(--muted);font-size:16px}
-  .card .more{display:inline-block;margin-top:16px}
+  .card p{margin:0;color:#bdb9b2;font-size:16px}
+  .card .label{color:#c9c5be}
+  .card .more{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;margin-top:18px;padding:0 18px;background:var(--ink);color:var(--bg);transition:background .2s}
+  .card:hover .more{background:var(--pink)}
+  .card .in{display:flex;flex-direction:column;align-items:flex-start}
   .card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:0}
   .card.feature img{position:static;width:100%;height:100%;aspect-ratio:16/9}
   .card.feature::after{display:none}
@@ -157,7 +163,7 @@ main,footer{position:relative;z-index:3}
   .rel:hover img{filter:none}
   .rel h3{font-size:22px;margin:2px 0 4px}
   .rlinks{display:flex;flex-wrap:wrap;gap:4px 14px}
-  .rlinks a{font:400 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);text-decoration:none}
+  .rlinks a{font:600 14px/1.6 var(--body);color:var(--pink);text-decoration:none}
   .rlinks a:hover{color:var(--ink)}
   @media (max-width:860px){
     .listen,.card.feature{grid-template-columns:1fr}
@@ -177,7 +183,7 @@ main,footer{position:relative;z-index:3}
             <span class="label">YouTube · 85 min · Nov 2026</span>
             <h3>Live at OSZI 001, ciao ciao Berlin</h3>
             <p>Closing set of OSZI 001 "Slow Burn", recorded in Kreuzberg. Modular and drum machine, fully improvised.</p>
-            <span class="more">▶ Watch the set</span>
+            <span class="more">▶&nbsp; Watch the set</span>
           </div>
         </a>
         <a class="card" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
@@ -185,7 +191,7 @@ main,footer{position:relative;z-index:3}
           <div class="in">
             <span class="label">SoundCloud · Live recording</span>
             <h3>Live at Endrave, Rostock</h3>
-            <span class="more">▶ Listen on SoundCloud</span>
+            <span class="more">▶&nbsp; Listen on SoundCloud</span>
           </div>
         </a>
         <a class="card" href="https://youtu.be/fFR2UMFRfBk" target="_blank" rel="noopener" data-goatcounter-click="youtube-live-set">
@@ -193,7 +199,7 @@ main,footer{position:relative;z-index:3}
           <div class="in">
             <span class="label">YouTube · Live performance</span>
             <h3>Live at FLOW, Passionskirche Berlin</h3>
-            <span class="more">▶ Watch the set</span>
+            <span class="more">▶&nbsp; Watch the set</span>
           </div>
         </a>
       </div>
@@ -221,14 +227,14 @@ main,footer{position:relative;z-index:3}
   <style>
   #dates{padding-top:0}
   .gigs{list-style:none;margin:0;padding:0}
-  .gig{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+  .gig{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
   .gig time{display:flex;flex-direction:column;line-height:1}
   .gig time .d{font:400 clamp(44px,5vw,64px)/.9 var(--display)}
   .gig time .m{margin-top:6px;white-space:nowrap}
   .gig h3{font-size:clamp(24px,2.6vw,34px);margin:0 0 6px}
   .gig p{margin:0;color:var(--muted);font-size:16px}
   .gig p b{color:var(--ink);font-weight:600}
-  .gig .go{font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);text-decoration:none;white-space:nowrap}
+  .gig .go{font:600 15px/1 var(--body);color:var(--pink);text-decoration:none;white-space:nowrap}
   .gig .go:hover{color:var(--ink)}
   .gigs-empty{margin:0;color:var(--muted)}
   .gigs-empty a{color:var(--pink)}
@@ -248,7 +254,7 @@ main,footer{position:relative;z-index:3}
           <a class="go" href="https://ra.co/events/2572647" target="_blank" rel="noopener" data-goatcounter-click="ra-phaseone-xmas">RA tickets ↗</a>
         </li>
       </ul>
-      <p class="gigs-empty" id="gigs-empty" hidden>New dates coming soon. For bookings: <a href="#booking">get in touch</a>.</p>
+      <p class="gigs-empty" id="gigs-empty" hidden>New dates coming soon. Recently: OSZI Berlin, Sisyphos, ://about blank, ANDEREWELT. Festival. For bookings: <a href="#booking">get in touch</a>.</p>
     </div>
   </section>
 
@@ -279,7 +285,7 @@ main,footer{position:relative;z-index:3}
 
   <style>
   .quote{font:400 clamp(38px,5.4vw,84px)/.95 var(--display);text-transform:uppercase;margin:0;max-width:17ch}
-  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-top:clamp(36px,4vw,56px);padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);text-decoration:none}
+  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
   .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
   .article p{margin:0;color:var(--muted);max-width:60ch}
   .article:hover h3{color:var(--pink)}
@@ -297,7 +303,7 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <style>
-  #booking{padding-block:0;border-top:1px solid var(--line)}
+  #booking{padding-block:0}
   .sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .sheet figure{margin:0;position:relative}
   .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 72%}
@@ -382,9 +388,9 @@ main,footer{position:relative;z-index:3}
 </main>
 
 <style>
-footer{padding:clamp(56px,8vw,110px) 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer{padding:clamp(56px,8vw,110px) 0 calc(28px + env(safe-area-inset-bottom,0px))}
 .sign{font:400 clamp(64px,11vw,170px)/.86 var(--display);text-transform:uppercase;margin:0 0 clamp(36px,5vw,64px)}
-footer .head{margin:0;flex-wrap:wrap}
+footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
 @media (max-width:600px){footer .head{flex-direction:column;gap:4px}}
 </style>
 <footer>
@@ -426,7 +432,7 @@ footer .head{margin:0;flex-wrap:wrap}
     var g=document.createElementNS(NS,'linearGradient');
     g.setAttribute('id',id); g.setAttribute('gradientUnits','userSpaceOnUse');
     g.setAttribute('x1',0); g.setAttribute('y1',0); g.setAttribute('x2',0); g.setAttribute('y2',H);
-    [[0,.75],[heroH*.7/H,.75],[Math.min(1,(heroH*.7+VH0*1.2)/H),.28],[1,.28]].forEach(function(s){
+    [[0,.45],[heroH*.75/H,.45],[Math.min(1,(heroH+VH0*.5)/H),.08],[1,.08]].forEach(function(s){
       var st=document.createElementNS(NS,'stop'); st.setAttribute('offset',s[0]); st.setAttribute('style','stop-color:'+color+';stop-opacity:'+s[1]); g.appendChild(st);
     });
     defs.appendChild(g); return 'url(#'+id+')';
@@ -505,7 +511,7 @@ footer .head{margin:0;flex-wrap:wrap}
     svg.style.height=H+'px'; svg.setAttribute('viewBox','0 0 '+W+' '+H);
     while(svg.firstChild) svg.removeChild(svg.firstChild); cables=[];
     defs=document.createElementNS(NS,'defs'); svg.appendChild(defs);
-    for(var j=0;j<3;j++){ var h=make(COLORS[j],{kind:'orig',o:j,lo:-60,hi:heroH+60}); h.el.setAttribute('stroke-width','2'); h.el.setAttribute('stroke-opacity','.5'); }
+    for(var j=0;j<3;j++){ var h=make(COLORS[j],{kind:'orig',o:j,lo:-60,hi:heroH+60}); h.el.setAttribute('stroke-width','2'); h.el.setAttribute('stroke-opacity','.32'); }
     var gb=gradient('cgb',COLORS[3]), gg=gradient('cgg',COLORS[2]);
     var bh=make(gb,{kind:'bluehead',lo:-60,hi:heroH+80}); bh.el.setAttribute('stroke-width','1.7'); bh.el.setAttribute('stroke-linecap','butt');
     pieces('blue',gb,gb,heroH*.9);
@@ -513,8 +519,8 @@ footer .head{margin:0;flex-wrap:wrap}
     var n=4, y=heroH+140;
     while(y<H+60){
       var r1=rnd(n,1), r2=rnd(n,2), amp=45+50*r2, k=depth(y);
-      var c=make(COLORS[n%4],{kind:'h',y:y,a:amp,k:.0028+.0026*r1,s:.00018+.00014*r2,ph:n*2.1,lo:y-amp*1.4-PUSH,hi:y+amp*1.4+PUSH});
-      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2)); c.el.setAttribute('stroke-opacity',(.45-(.45-.12)*k).toFixed(3));
+      var c=make(COLORS[1+n%2],{kind:'h',y:y,a:amp,k:.0028+.0026*r1,s:.00018+.00014*r2,ph:n*2.1,lo:y-amp*1.4-PUSH,hi:y+amp*1.4+PUSH});
+      c.el.setAttribute('stroke-width',(1.8-.5*k).toFixed(2)); c.el.setAttribute('stroke-opacity',(.12-(.12-.05)*k).toFixed(3));
       n++; y+=300+170*rnd(n,3);
     }
   }
