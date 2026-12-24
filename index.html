@@ -208,15 +208,15 @@ main,footer{position:relative;z-index:3}
   .set .th::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(media/grain.png) 0 0/200px;mix-blend-mode:multiply;opacity:.7}
   .set:hover .th img{transform:scale(1.03)}
   .set .th{outline:1px solid var(--line);outline-offset:-1px}
-  .set .pl{position:absolute;right:12px;bottom:12px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,11,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);border:1px solid rgba(236,233,226,.7);font-size:13px;line-height:1;padding-left:3px;transition:background .2s,color .2s,border-color .2s}
-  .set:hover .pl{background:var(--pink);color:var(--bg);border-color:var(--pink)}
   .set .meta{display:flex;align-items:center;gap:10px}
   .set .new{color:var(--pink)}
   .set .new::before{content:"";display:inline-block;width:6px;height:6px;background:var(--pink);margin-right:7px;vertical-align:1px}
   .set .tx{display:flex;flex-direction:column;flex:1;padding-top:14px}
   .set h3{margin:6px 0 12px;font-size:clamp(22px,1.9vw,26px)}
-  .set .go{margin-top:auto;font:600 15px/1 var(--body);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
-  .set:hover .go{color:var(--pink)}
+  .set .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px 0 6px;border:1px solid rgba(236,233,226,.55);border-radius:999px;font:600 15px/1 var(--body);transition:border-color .2s,color .2s}
+  .set .pi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:11px;padding-left:2px;transition:background .2s}
+  .set:hover .go{border-color:var(--pink);color:var(--pink)}
+  .set:hover .pi{background:var(--pink)}
   .badge{display:inline-block;background:var(--pink);color:var(--bg);font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
   .releases{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
   .releases .head{grid-column:1/-1}
@@ -244,16 +244,16 @@ main,footer{position:relative;z-index:3}
       <div class="head"><h2 class="label">Listen</h2><span class="label">Live recordings</span></div>
       <div class="sets">
         <a class="set" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">
-          <span class="th"><img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001" loading="lazy" decoding="async" style="object-position:50% 100%"><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
-          <span class="tx"><span class="meta"><span class="label">YouTube · 85 min</span><span class="label new">Latest</span></span><h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3><span class="go">Watch the set ↗</span></span>
+          <span class="th"><img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001" loading="lazy" decoding="async" style="object-position:50% 100%"></span>
+          <span class="tx"><span class="meta"><span class="label">YouTube · 85 min</span><span class="label new">Latest</span></span><h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3><span class="go"><span class="pi" aria-hidden="true">▶&#xFE0E;</span>Watch the set</span></span>
         </a>
         <a class="set" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
-          <span class="th"><img src="media/live-pink.jpg" alt="Varia Aves live at Endrave, Rostock" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
-          <span class="tx"><span class="label">SoundCloud</span><h3>Live at Endrave, Rostock</h3><span class="go">Listen ↗</span></span>
+          <span class="th"><img src="media/live-pink.jpg" alt="Varia Aves live at Endrave, Rostock" loading="lazy" decoding="async" style="object-position:50% 38%"></span>
+          <span class="tx"><span class="label">SoundCloud</span><h3>Live at Endrave, Rostock</h3><span class="go"><span class="pi" aria-hidden="true">▶&#xFE0E;</span>Listen</span></span>
         </a>
         <a class="set" href="https://youtu.be/fFR2UMFRfBk" target="_blank" rel="noopener" data-goatcounter-click="youtube-live-set">
-          <span class="th"><img src="media/yt-studio.jpg" alt="Varia Aves live at FLOW, Passionskirche Berlin" loading="lazy" decoding="async" style="object-position:52% 45%"><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
-          <span class="tx"><span class="label">YouTube</span><h3>Live at FLOW, Passionskirche Berlin</h3><span class="go">Watch the set ↗</span></span>
+          <span class="th"><img src="media/yt-studio.jpg" alt="Varia Aves live at FLOW, Passionskirche Berlin" loading="lazy" decoding="async" style="object-position:52% 45%"></span>
+          <span class="tx"><span class="label">YouTube</span><h3>Live at FLOW, Passionskirche Berlin</h3><span class="go"><span class="pi" aria-hidden="true">▶&#xFE0E;</span>Watch the set</span></span>
         </a>
       </div>
     </div>
@@ -294,7 +294,7 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/live-blue.jpg" srcset="media/live-blue-800.jpg 800w, media/live-blue.jpg 1054w" sizes="100vw" alt="Varia Aves playing modular live, seen across the booth" loading="lazy" decoding="async" style="--op:50% 36%;--opw:50% 33%"></figure>
+    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async" style="--op:50% 80%"></figure>
   </section>
 
   <style>
@@ -320,7 +320,7 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async" style="--op:50% 80%"></figure>
+    <figure class="band strip reveal"><img src="media/live-back.jpg" srcset="media/live-back-800.jpg 800w, media/live-back.jpg 1054w" sizes="100vw" alt="Varia Aves’ hands on the modular system during a live set" loading="lazy" decoding="async" style="--op:35% 52%"></figure>
   </section>
 
   <style>
@@ -330,12 +330,19 @@ main,footer{position:relative;z-index:3}
   .intro{max-width:62ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:28px 0 0}
   .band{margin:clamp(48px,6vw,80px) 0 0}
   .band img{width:100%;height:clamp(280px,42vw,600px);object-fit:cover}
+  @media (max-width:700px){
+    #about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,4vw,24px);align-items:end}
+    #about .head{grid-column:1/-1}
+    #about .sub{grid-column:2;grid-row:2;margin:0 0 calc(.32em + 6px);font-size:14.5px;line-height:1.42;max-width:none}
+    #about .big{grid-column:1;grid-row:2}
+  }
+  @media (max-width:340px){#about .wrap{display:block}#about .sub{margin-top:14px}}
   </style>
   <section id="about">
     <div class="wrap">
       <div class="head"><h2 class="label">About</h2><span class="label">Improvised</span></div>
       <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
-      <p class="sub">Every set is improvised on the spot. What you hear exists once, in that room, and then it is gone.</p>
+      <p class="sub">Every set is improvised on the spot. <span class="hot">What you hear exists once, in that room, and then it is gone.</span></p>
       <figure class="ab-img band reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="40vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
     </div>
   </section>
@@ -384,9 +391,11 @@ main,footer{position:relative;z-index:3}
   .facts div:last-child{border-bottom:1px solid var(--line)}
   .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
   .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
-  .sheet .row{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .sheet .row .btn{width:100%;padding:0 12px;text-align:center}
-  @media (max-width:520px){.sheet .row{grid-template-columns:1fr}}
+  .sheet .row{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:52px 52px;gap:10px;max-width:520px}
+  .sheet .row .btn{width:100%;padding:0 18px;text-align:center;min-height:0}
+  .sheet .row .btn:not(.solid){justify-content:flex-start}
+  .sheet .row .btn.solid{grid-row:1/span 2;aspect-ratio:1;width:auto;height:100%;padding:12px;line-height:1.15;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left}
+  .sheet .row .btn.solid::before{content:"↗";align-self:flex-end;margin-bottom:auto;font-weight:400}
   @media (min-width:701px) and (max-width:860px){.sheet figure img{aspect-ratio:3/2!important}}
   @media (max-width:860px){.sheet .side{padding-inline:var(--pad);display:block}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
   @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
@@ -409,7 +418,7 @@ main,footer{position:relative;z-index:3}
           <div><dt class="label">Booking</dt><dd>Subfreqs Berlin · <a href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-subfreqs">subfreqs.berlin@gmail.com</a></dd></div>
         </dl>
         <div class="row">
-          <a class="btn solid" href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-request">Booking request</a>
+          <a class="btn solid" href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-request">Booking<br>request</a>
           <a class="btn" href="media/varia-aves-tech-rider.pdf" target="_blank" rel="noopener" data-goatcounter-click="tech-rider">Tech rider (PDF)</a>
           <button class="btn" id="copy" type="button" data-goatcounter-click="copy-email">Copy contact email</button>
         </div>
@@ -619,8 +628,8 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
         // lazy S down the right side: out of OUT, a bow to the margin beside the name, a soft swing inward
         // over the dark right edge of the photo, then out again and hooked into the plug from the right.
         var yA=nb, yB=nb+(ty-nb)*.5;
-        pts=[[px,jy,0],[px+(W-14-px)*.55,jy+(nb-jy)*.38,.35],[W-16,nb-20,.8],[W-62,yB,1],[W-14,ty-56,.55],[ex2+6,ty,0]];
-        pc=make({pts:pts,ph0:[px,jy-40],ph1:[ex2+40,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:6,sg:.6,casing:1});
+        pts=[[px,jy,0],[px+(W-14-px)*.55,jy+(nb-jy)*.38,.35],[W-16,nb-20,.8],[W-62,yB,1],[W-13,ty-60,.45],[ex2,ty,0]];
+        pc=make({pts:pts,ph0:[px,jy-40],ph1:[ex2-40,ty-30],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:6,sg:.6,casing:1});
       }else{
         pts=catenary([px,jy],[ex2,ty],ty,30).reverse();
         pc=make({pts:pts,ph1:[ex2-30,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:7,sg:.6,casing:1});
