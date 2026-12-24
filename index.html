@@ -82,6 +82,10 @@ main,footer{position:relative;z-index:3}
 @media (max-width:640px){.gig{align-items:start}.gig time{padding-top:4px}}
 .tm{display:none}@media (hover:hover){.tt{display:none}.tm{display:inline}}
 .facts a,.hero-mail a,footer .head a{padding-block:10px;margin-block:-10px}
+.stick{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:600 15px/1 var(--body);text-decoration:none;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.stick::before{content:"";width:6px;height:6px;background:var(--pink);margin-right:10px}
+.stick.on{opacity:1;transform:none;pointer-events:auto}
+@media (min-width:861px){.stick{display:none}}
 .grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign,.quote span,.knick,.strike,.gig time .d,.grain,.drawer nav a span{-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -173,15 +177,16 @@ main,footer{position:relative;z-index:3}
   <button class="close" id="close" type="button" aria-label="Close menu">×</button>
   <nav>
     <a href="#listen" data-n="01"><span>Listen</span></a>
-    <a href="#dates" data-n="02"><span>Dates</span></a>
+    <a href="#press" data-n="02"><span>Press</span></a>
     <a href="#about" data-n="03"><span>About</span></a>
-    <a href="#press" data-n="04"><span>Press</span></a>
-    <a href="#booking" data-n="05"><span>Booking</span></a>
+    <a href="#booking" data-n="04"><span>Booking</span></a>
+    <a href="#dates" data-n="05"><span>Dates</span></a>
     <a href="#photos" data-n="06"><span>Photos</span></a>
   </nav>
   <div class="foot"><span class="label">Contact</span><a class="ul" href="mailto:varia.aves@gmail.com" style="font-size:15px">varia.aves@gmail.com</a></div>
 </aside>
 
+<a class="stick" id="stick" href="#booking" aria-hidden="true" tabindex="-1">Booking</a>
 <main>
   <style>
   .listen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg)}
@@ -230,7 +235,6 @@ main,footer{position:relative;z-index:3}
             <span class="badge">Latest set</span>
             <span class="label">YouTube · 85 min · Nov 2026</span>
             <h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3>
-            <p>Closing set: “Slow Burn”</p>
             <span class="more">▶&#xFE0E;&nbsp; Watch the set</span>
           </div>
         </a>
@@ -251,24 +255,87 @@ main,footer{position:relative;z-index:3}
           </div>
         </a>
       </div>
-      <ul class="releases" id="releases">
-        <li class="head"><h2 class="label">Releases</h2><span class="label">2026</span></li>
-        <li class="rel">
-          <img src="media/cover-larp.jpg" alt="Cover of Larp by Varia Aves on Sisma Records" loading="lazy" decoding="async">
-          <div><span class="label">Sisma Records · 2026</span><h3>Larp</h3>
-            <div class="rlinks"><a href="https://www.beatport.com/release/larp/7181806" target="_blank" rel="noopener" data-goatcounter-click="beatport-larp">Beatport ↗</a><a href="https://open.spotify.com/album/7ov12JEEhIcjnN4A7uAnRs" target="_blank" rel="noopener" data-goatcounter-click="spotify-larp">Spotify ↗</a></div></div>
-        </li>
-        <li class="rel">
-          <img src="media/cover-deepcircle.jpg" alt="Cover of Deep Circle Vol. 1 on POINTZERO Rec" loading="lazy" decoding="async">
-          <div><span class="label">POINTZERO Rec · 2026</span><h3>Lavin</h3>
-            <div class="rlinks"><a href="https://pointzer0rec.bandcamp.com/album/deep-circle-vol-1-compiled-by-geometek" target="_blank" rel="noopener" data-goatcounter-click="bandcamp-lavin">Bandcamp ↗</a><a href="https://www.beatport.com/release/deep-circle-vol-1/7097906" target="_blank" rel="noopener" data-goatcounter-click="beatport-lavin">Beatport ↗</a></div></div>
-        </li>
-        <li class="rel">
-          <img src="media/cover-transmissions.jpg" alt="Cover of Transmissions 04" loading="lazy" decoding="async">
-          <div><span class="label">Transmissions · 2026</span><h3>Meet the Jazz</h3>
-            <div class="rlinks"><a href="https://transmissionss.bandcamp.com/track/varia-aves-meet-the-jazz" target="_blank" rel="noopener" data-goatcounter-click="bandcamp-meet-the-jazz">Bandcamp ↗</a></div></div>
-        </li>
-      </ul>
+    </div>
+  </section>
+
+  <style>
+  .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
+  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
+  .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
+  .article .btn{pointer-events:none;justify-self:start}
+  .article p{margin:0;color:var(--muted);max-width:60ch}
+  .article:hover h3{color:var(--pink)}
+  @media (max-width:700px){.article{grid-template-columns:1fr}}
+  </style>
+  <section id="press">
+    <div class="wrap">
+      <div class="head"><h2 class="label">Press</h2><span class="label">Interview</span></div>
+      <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="hot">and then I bring&nbsp;it&nbsp;in.”</span></p>
+      <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
+        <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
+        <span class="btn sm">Read the interview ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <style>
+  .knick{display:inline-block;transform-origin:0 85%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
+  .on .knick{transform:rotate(6deg)}
+  #about .big{padding-bottom:.32em}
+  .intro{max-width:62ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:28px 0 0}
+  .band{margin:clamp(48px,6vw,80px) 0 0}
+  .band img{width:100%;height:clamp(280px,42vw,600px);object-fit:cover}
+  </style>
+  <section id="about">
+    <div class="wrap">
+      <div class="head"><h2 class="label">About</h2><span class="label">Improvised</span></div>
+      <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
+    </div>
+    <figure class="band reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <style>
+  #booking{padding-block:0}
+  .sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .sheet figure{margin:0;position:relative}
+  .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 92%}
+  .sheet .side{padding-block:clamp(48px,6vw,96px);padding-inline:clamp(20px,5vw,80px) max(var(--pad),calc((100vw - 1240px)/2 + 20px))}
+  .sheet .quote{font-size:clamp(36px,3.8vw,58px)}
+  .bio{margin:24px 0 36px;max-width:58ch}
+  .facts{margin:0}
+  .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+  .facts div:last-child{border-bottom:1px solid var(--line)}
+  .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
+  .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
+  .sheet .row{margin-top:28px}
+  @media (min-width:701px) and (max-width:860px){.sheet figure img{aspect-ratio:3/2!important}}
+  @media (max-width:860px){.sheet .side{padding-inline:var(--pad)}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
+  @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
+  </style>
+  <section id="booking">
+    <div class="sheet">
+      <figure class="reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="(max-width:860px) 100vw, 42vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
+      <div class="side">
+        <div class="head"><h2 class="label">Booking</h2><span class="label">Berlin</span></div>
+        <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
+        <p class="bio">Varia Aves is the live project of Berlin-based Patrick. Since early 2025 he has played Sisyphos, ://about blank, ANDEREWELT.&nbsp;Festival and OSZI Berlin, is resident at Ciao Ciao, hosts Modular goes Späti and co&#8209;founded MYZL.</p>
+        <dl class="facts">
+          <div><dt class="label">Setup</dt><dd>Eurorack 104&nbsp;HP, Roland TR&#8209;1000</dd></div>
+          <div><dt class="label">Tempo</dt><dd>135–145 BPM</dd></div>
+          <div><dt class="label">Set</dt><dd>60–120 min, ideally 90</dd></div>
+          <div><dt class="label">Needs</dt><dd>Table min. 120 × 60 cm, 3 power sockets, 2 stereo + 1 mono line inputs (6.3 mm jack), booth monitor</dd></div>
+          <div><dt class="label">Visuals</dt><dd>Own live visuals via HDMI (needs projector)</dd></div>
+          <div><dt class="label">Travel</dt><dd>1 person, from Berlin</dd></div>
+          <div><dt class="label">Links</dt><dd><a href="https://soundcloud.com/varia_aves" target="_blank" rel="noopener" data-goatcounter-click="soundcloud">SoundCloud ↗</a> · <a href="https://open.spotify.com/artist/0FmHyiLRUAzilULTVvwmrZ" target="_blank" rel="noopener" data-goatcounter-click="spotify">Spotify ↗</a> · <a href="https://ra.co/dj/variaaves" target="_blank" rel="noopener" data-goatcounter-click="ra-profile">Resident Advisor ↗</a> · <a href="https://www.beatport.com/artist/varia-aves/2407063" target="_blank" rel="noopener" data-goatcounter-click="beatport-artist">Beatport ↗</a> · <a href="https://instagram.com/varia.aves" target="_blank" rel="noopener" data-goatcounter-click="instagram">Instagram ↗</a> · <a href="https://youtube.com/@Varia_Aves" target="_blank" rel="noopener" data-goatcounter-click="youtube-channel">YouTube ↗</a></dd></div>
+          <div><dt class="label">Contact</dt><dd><span id="mail">varia.aves@gmail.com</span></dd></div>
+          <div><dt class="label">Booking</dt><dd>Subfreqs Berlin · <a href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-subfreqs">subfreqs.berlin@gmail.com</a></dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn solid" href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-request">Booking request</a>
+          <a class="btn" href="media/varia-aves-tech-rider.pdf" target="_blank" rel="noopener" data-goatcounter-click="tech-rider">Tech rider (PDF)</a>
+          <button class="btn" id="copy" type="button" data-goatcounter-click="copy-email">Copy contact email</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -305,87 +372,26 @@ main,footer{position:relative;z-index:3}
     </div>
   </section>
 
-  <style>
-  .knick{display:inline-block;transform-origin:0 85%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
-  .on .knick{transform:rotate(6deg)}
-  #about .big{padding-bottom:.32em}
-  .intro{max-width:62ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:28px 0 0}
-  .band{margin:clamp(48px,6vw,80px) 0 0}
-  .band img{width:100%;height:clamp(280px,42vw,600px);object-fit:cover}
-  </style>
-  <section id="about">
+  <section id="releases-sec">
     <div class="wrap">
-      <div class="head"><h2 class="label">About</h2><span class="label">Improvised</span></div>
-      <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
-      <p class="intro">Every set I play is made in the moment, in front of the people who hear it. What you hear exists once, in that room, and then it is gone.</p>
-    </div>
-    <figure class="band reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async"></figure>
-  </section>
-
-  <style>
-  .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
-  .article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
-  .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
-  .article .btn{pointer-events:none;justify-self:start}
-  .article p{margin:0;color:var(--muted);max-width:60ch}
-  .article:hover h3{color:var(--pink)}
-  @media (max-width:700px){.article{grid-template-columns:1fr}}
-  </style>
-  <section id="press">
-    <div class="wrap">
-      <div class="head"><h2 class="label">Press</h2><span class="label">Interview</span></div>
-      <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="hot">and then I bring&nbsp;it&nbsp;in.”</span></p>
-      <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
-        <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
-        <span class="btn sm">Read the interview ↗</span>
-      </a>
-    </div>
-  </section>
-
-  <style>
-  #booking{padding-block:0}
-  .sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .sheet figure{margin:0;position:relative}
-  .sheet figure img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 92%}
-  .sheet .side{padding-block:clamp(48px,6vw,96px);padding-inline:clamp(20px,5vw,80px) max(var(--pad),calc((100vw - 1240px)/2 + 20px))}
-  .sheet .quote{font-size:clamp(36px,3.8vw,58px)}
-  .bio{margin:24px 0 36px;max-width:58ch}
-  .facts{margin:0}
-  .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
-  .facts div:last-child{border-bottom:1px solid var(--line)}
-  .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
-  .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
-  .sheet .row{margin-top:28px}
-  @media (min-width:701px) and (max-width:860px){.sheet figure img{aspect-ratio:3/2!important}}
-  @media (max-width:860px){.sheet .side{padding-inline:var(--pad)}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
-  @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
-  </style>
-  <section id="booking">
-    <div class="sheet">
-      <figure class="reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="(max-width:860px) 100vw, 42vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
-      <div class="side">
-        <div class="head"><h2 class="label">Booking</h2><span class="label">Berlin</span></div>
-        <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
-        <p class="bio">Varia Aves is the live project of Berlin-based Patrick. The name is Latin for colorful birds. Since moving to modular in early 2025 he has played Sisyphos, ://about blank, ANDEREWELT.&nbsp;Festival and OSZI Berlin. He is resident at Ciao Ciao, hosts the live-only night Modular goes Späti and co&#8209;founded the MYZL collective.</p>
-        <dl class="facts">
-          <div><dt class="label">Setup</dt><dd>Eurorack 104&nbsp;HP, Roland TR&#8209;1000</dd></div>
-          <div><dt class="label">Tempo</dt><dd>135–145 BPM</dd></div>
-          <div><dt class="label">Set</dt><dd>60–120 min, ideally 90</dd></div>
-          <div><dt class="label">Needs</dt><dd>Table min. 120 × 60 cm, 3 power sockets, 2 stereo + 1 mono line inputs (6.3 mm jack), booth monitor</dd></div>
-          <div><dt class="label">Visuals</dt><dd>Own live visuals via HDMI (needs projector)</dd></div>
-          <div><dt class="label">Travel</dt><dd>1 person, from Berlin</dd></div>
-          <div><dt class="label">Listen</dt><dd><a href="https://soundcloud.com/varia_aves" target="_blank" rel="noopener" data-goatcounter-click="soundcloud">SoundCloud ↗</a> · <a href="https://open.spotify.com/artist/0FmHyiLRUAzilULTVvwmrZ" target="_blank" rel="noopener" data-goatcounter-click="spotify">Spotify ↗</a></dd></div>
-          <div><dt class="label">Profiles</dt><dd><a href="https://ra.co/dj/variaaves" target="_blank" rel="noopener" data-goatcounter-click="ra-profile">Resident Advisor ↗</a> · <a href="https://www.beatport.com/artist/varia-aves/2407063" target="_blank" rel="noopener" data-goatcounter-click="beatport-artist">Beatport ↗</a></dd></div>
-          <div><dt class="label">Follow</dt><dd><a href="https://instagram.com/varia.aves" target="_blank" rel="noopener" data-goatcounter-click="instagram">Instagram ↗</a> · <a href="https://youtube.com/@Varia_Aves" target="_blank" rel="noopener" data-goatcounter-click="youtube-channel">YouTube ↗</a></dd></div>
-          <div><dt class="label">Rider</dt><dd><a href="media/varia-aves-tech-rider.pdf" target="_blank" rel="noopener" data-goatcounter-click="tech-rider">Tech rider (PDF) ↗</a></dd></div>
-          <div><dt class="label">Contact</dt><dd><span id="mail">varia.aves@gmail.com</span></dd></div>
-          <div><dt class="label">Booking</dt><dd>Subfreqs Berlin · <a href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-subfreqs">subfreqs.berlin@gmail.com</a></dd></div>
-        </dl>
-        <div class="row">
-          <a class="btn solid" href="mailto:subfreqs.berlin@gmail.com" data-goatcounter-click="booking-request">Booking request</a>
-          <button class="btn" id="copy" type="button" data-goatcounter-click="copy-email">Copy contact email</button>
-        </div>
-      </div>
+      <ul class="releases" id="releases" style="margin-top:0">
+        <li class="head"><h2 class="label">Releases</h2><span class="label">2026</span></li>
+        <li class="rel">
+          <img src="media/cover-larp.jpg" alt="Cover of Larp by Varia Aves on Sisma Records" loading="lazy" decoding="async">
+          <div><span class="label">Sisma Records · 2026</span><h3>Larp</h3>
+            <div class="rlinks"><a href="https://www.beatport.com/release/larp/7181806" target="_blank" rel="noopener" data-goatcounter-click="beatport-larp">Beatport ↗</a><a href="https://open.spotify.com/album/7ov12JEEhIcjnN4A7uAnRs" target="_blank" rel="noopener" data-goatcounter-click="spotify-larp">Spotify ↗</a></div></div>
+        </li>
+        <li class="rel">
+          <img src="media/cover-deepcircle.jpg" alt="Cover of Deep Circle Vol. 1 on POINTZERO Rec" loading="lazy" decoding="async">
+          <div><span class="label">POINTZERO Rec · 2026</span><h3>Lavin</h3>
+            <div class="rlinks"><a href="https://pointzer0rec.bandcamp.com/album/deep-circle-vol-1-compiled-by-geometek" target="_blank" rel="noopener" data-goatcounter-click="bandcamp-lavin">Bandcamp ↗</a><a href="https://www.beatport.com/release/deep-circle-vol-1/7097906" target="_blank" rel="noopener" data-goatcounter-click="beatport-lavin">Beatport ↗</a></div></div>
+        </li>
+        <li class="rel">
+          <img src="media/cover-transmissions.jpg" alt="Cover of Transmissions 04" loading="lazy" decoding="async">
+          <div><span class="label">Transmissions · 2026</span><h3>Meet the Jazz</h3>
+            <div class="rlinks"><a href="https://transmissionss.bandcamp.com/track/varia-aves-meet-the-jazz" target="_blank" rel="noopener" data-goatcounter-click="bandcamp-meet-the-jazz">Bandcamp ↗</a></div></div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -572,6 +578,19 @@ document.getElementById('copy').addEventListener('click', function(){
 (function(){var n=Date.now(),l=0;document.querySelectorAll('#gigs .gig').forEach(function(g){var u=Date.parse(g.dataset.until);if(u&&u<n){g.remove()}else{l++}});if(!l){var e=document.getElementById('gigs-empty');if(e)e.hidden=false;var u=document.getElementById('gigs');if(u)u.hidden=true}})();
 </script>
 <script>
+(function(){
+  var st=document.getElementById('stick'), hero=document.querySelector('.hero'), bk=document.getElementById('booking');
+  if(st&&hero&&bk&&'IntersectionObserver' in window){
+    var hv=true,bv=false;
+    function upd(){ var on=!hv&&!bv; st.classList.toggle('on',on); st.setAttribute('aria-hidden',String(!on)); st.tabIndex=on?0:-1; }
+    new IntersectionObserver(function(e){hv=e[0].isIntersecting;upd();}).observe(hero);
+    new IntersectionObserver(function(e){bv=e[0].isIntersecting;upd();}).observe(bk);
+  }
+  function dates(){ var d=document.getElementById('dates'), g=document.getElementById('gigs'); if(!d||!g) return;
+    var any=[].some.call(g.children,function(li){return !li.hidden&&li.offsetParent!==null;});
+    d.hidden=!any; var a=document.querySelector('.drawer nav a[href="#dates"]'); if(a) a.hidden=!any; }
+  if(document.readyState==='complete') dates(); else addEventListener('load',dates);
+})();
 (function(){var y=document.getElementById('gig-yr'); if(y) y.textContent='Live '+new Date().getFullYear();})();
 (function(){var i=document.querySelector('.hero-bg img');if(!i)return;
 function s(){requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.add('in')})})}
