@@ -86,9 +86,18 @@ main,footer{position:relative;z-index:3}
 @media (min-width:861px){.stick{display:none}}
 .hall{padding:0}
 .band.strip{margin:0}
-.band.strip img{height:clamp(200px,26vw,340px);object-position:50% 62%;filter:grayscale(1) contrast(1.08)}
+.band.strip img{height:clamp(220px,26vw,360px);object-position:var(--op,50% 50%);filter:grayscale(1) contrast(1.08)}
+@media (min-width:701px){.band.strip img{object-position:var(--opw,var(--op,50% 50%))}}
 .sub{max-width:34ch;font-size:clamp(19px,1.8vw,22px);line-height:1.45;margin:22px 0 0;color:var(--ink)}
-@media (min-width:861px){#about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end}#about .head{grid-column:1/-1}#about .sub{margin:0 0 .4em}}
+#about .ab-img{display:none}
+@media (min-width:701px){
+  #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto auto 1fr;column-gap:clamp(40px,6vw,96px)}
+  #about .head{grid-column:1/-1}
+  #about .big{grid-column:1;grid-row:2}#about .sub{grid-column:1;grid-row:3;align-self:start;margin-top:4px}
+  #about .ab-img{display:block;grid-column:2;grid-row:2/span 2;margin:0;align-self:stretch;min-height:100%}
+  #about .ab-img img{height:100%;min-height:420px;max-height:640px;object-position:50% 66%;filter:grayscale(1) contrast(1.08)}
+  .hall.stairs{display:none}
+}
 .grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign,.quote span,.knick,.strike,.gig time .d,.grain,.drawer nav a span{-webkit-text-fill-color:currentColor}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -198,11 +207,14 @@ main,footer{position:relative;z-index:3}
   .set .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:transform .6s ease}
   .set .th::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(media/grain.png) 0 0/200px;mix-blend-mode:multiply;opacity:.7}
   .set:hover .th img{transform:scale(1.03)}
-  .set .pl{position:absolute;right:10px;bottom:10px;z-index:1;width:32px;height:32px;display:grid;place-items:center;background:rgba(11,11,11,.78);color:var(--ink);border:1px solid rgba(236,233,226,.5);font-size:11px;transition:background .2s,color .2s}
+  .set .th{outline:1px solid var(--line);outline-offset:-1px}
+  .set .pl{position:absolute;right:12px;bottom:12px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,11,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);border:1px solid rgba(236,233,226,.7);font-size:13px;line-height:1;padding-left:3px;transition:background .2s,color .2s,border-color .2s}
   .set:hover .pl{background:var(--pink);color:var(--bg);border-color:var(--pink)}
-  .set .badge{position:absolute;right:10px;top:10px;z-index:1;margin:0}
-  .set .tx{display:flex;flex-direction:column;flex:1;padding-top:12px}
-  .set h3{margin:4px 0 10px;font-size:clamp(20px,1.9vw,26px)}
+  .set .meta{display:flex;align-items:center;gap:10px}
+  .set .new{color:var(--pink)}
+  .set .new::before{content:"";display:inline-block;width:6px;height:6px;background:var(--pink);margin-right:7px;vertical-align:1px}
+  .set .tx{display:flex;flex-direction:column;flex:1;padding-top:14px}
+  .set h3{margin:6px 0 12px;font-size:clamp(22px,1.9vw,26px)}
   .set .go{margin-top:auto;font:600 15px/1 var(--body);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
   .set:hover .go{color:var(--pink)}
   .badge{display:inline-block;background:var(--pink);color:var(--bg);font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
@@ -216,11 +228,15 @@ main,footer{position:relative;z-index:3}
   .rlinks a{display:inline-flex;align-items:center;min-height:40px;font:600 15px/1 var(--body);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
   .rlinks a:hover{color:var(--pink)}
   @media (max-width:860px){
-    .sets{grid-template-columns:1fr;gap:26px}
-    .set .th{aspect-ratio:2.6/1}
+    .sets{grid-template-columns:1fr;gap:36px}
     .releases{grid-template-columns:1fr}
     .rel{padding:12px 0;border-top:1px solid var(--line)}
     .releases .head{margin-bottom:12px}
+  }
+  @media (min-width:601px) and (max-width:860px){
+    .sets{gap:28px}
+    .set{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+    .set .tx{padding:4px 0 2px}
   }
   </style>
   <section id="listen">
@@ -228,8 +244,8 @@ main,footer{position:relative;z-index:3}
       <div class="head"><h2 class="label">Listen</h2><span class="label">Live recordings</span></div>
       <div class="sets">
         <a class="set" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">
-          <span class="th"><img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="badge">Latest</span><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
-          <span class="tx"><span class="label">YouTube · 85 min</span><h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3><span class="go">Watch the set ↗</span></span>
+          <span class="th"><img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001" loading="lazy" decoding="async" style="object-position:50% 100%"><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
+          <span class="tx"><span class="meta"><span class="label">YouTube · 85 min</span><span class="label new">Latest</span></span><h3>Live at OSZI 001, Ciao&nbsp;Ciao Berlin</h3><span class="go">Watch the set ↗</span></span>
         </a>
         <a class="set" href="https://on.soundcloud.com/KG2EBL0RDFk1UAqVHa" target="_blank" rel="noopener" data-goatcounter-click="soundcloud-endrave">
           <span class="th"><img src="media/live-pink.jpg" alt="Varia Aves live at Endrave, Rostock" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="pl" aria-hidden="true">▶&#xFE0E;</span></span>
@@ -278,16 +294,17 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/live-blue.jpg" srcset="media/live-blue-800.jpg 800w, media/live-blue.jpg 1054w" sizes="100vw" alt="Varia Aves playing modular live, seen across the booth" loading="lazy" decoding="async" style="object-position:50% 38%"></figure>
+    <figure class="band strip reveal"><img src="media/live-blue.jpg" srcset="media/live-blue-800.jpg 800w, media/live-blue.jpg 1054w" sizes="100vw" alt="Varia Aves playing modular live, seen across the booth" loading="lazy" decoding="async" style="--op:50% 36%;--opw:50% 33%"></figure>
   </section>
 
   <style>
   .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
-  .article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
-  .article h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 8px}
-  .article .btn{pointer-events:none;justify-self:start}
+  .article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;align-items:center;margin-top:clamp(36px,4vw,56px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
+  .article .label{grid-column:2;grid-row:1}
+  .article h3{grid-column:2;grid-row:2;font-size:clamp(24px,2.4vw,32px);margin:0}
+  .article .btn{pointer-events:none;justify-self:start;grid-column:1;grid-row:2}
   .article .rd{min-height:56px;padding:10px 16px;line-height:1.25;text-align:left;align-self:center}
-  @media (max-width:600px){.article h3{font-size:22px}}
+  @media (max-width:600px){.article{gap:10px 18px}.article .label{grid-column:1/-1}.article h3{font-size:22px}}
   .article p{margin:0;color:var(--muted);max-width:60ch}
   .article:hover h3{color:var(--pink)}
   </style>
@@ -297,13 +314,13 @@ main,footer{position:relative;z-index:3}
       <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="hot">and then I bring&nbsp;it&nbsp;in.”</span></p>
       <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
         <span class="btn sm rd">Read the<br>interview ↗</span>
-        <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
+        <span class="label">Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3>
       </a>
     </div>
   </section>
 
   <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async"></figure>
+    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async" style="--op:50% 80%"></figure>
   </section>
 
   <style>
@@ -319,11 +336,12 @@ main,footer{position:relative;z-index:3}
       <div class="head"><h2 class="label">About</h2><span class="label">Improvised</span></div>
       <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
       <p class="sub">Every set is improvised on the spot. What you hear exists once, in that room, and then it is gone.</p>
+      <figure class="ab-img band reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="40vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
-  <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/press-stairs.jpg" style="object-position:50% 30%" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="100vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
+  <section class="hall stairs" aria-label="Photo">
+    <figure class="band strip reveal"><img src="media/press-stairs.jpg" style="--op:50% 70%" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="100vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
   </section>
 
   <section id="releases-sec">
