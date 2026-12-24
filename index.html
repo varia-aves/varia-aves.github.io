@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M7 10h18M7 22h18' stroke='%23ece9e2' stroke-width='2.5'/%3E%3Cpath d='M14 16h11' stroke='%23e8629f' stroke-width='2.5'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* Layout follows the 2027 press kit: black ground, Anton for the few big statements, Archivo Narrow for reading,
+/* Layout follows the 2027 press kit: black ground, Anton for the few big statements, Archivo for reading,
    Space Mono for small labels, black and white photos, thin rules. Pink only as a small accent. */
 :root{
   --bg:#0b0b0b; --bg2:#141414; --ink:#ece9e2; --muted:#8f8b84; --line:rgba(236,233,226,.16); --pink:#e8629f;
@@ -39,6 +39,7 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad) max(20px,env(safe-area-inset-right,0px))}
+h2.label{margin:0}
 .label{font:400 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .big{font:400 clamp(64px,11vw,168px)/.95 var(--display);text-transform:uppercase;margin:0}
 h3{font:400 24px/1.1 var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
@@ -55,7 +56,6 @@ p{text-wrap:pretty}
 .ul{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px;text-decoration-thickness:1px}
 .ul:hover{color:var(--pink)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:14px}
-/* every section opens with the press kit's header line: a rule, a label left, a label right */
 section{padding-block:clamp(48px,6vw,96px)}
 .head{display:flex;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
 .head .label:first-child{color:var(--ink)}
@@ -81,11 +81,10 @@ main,footer{position:relative;z-index:3}
 .card:not(.feature):hover .more{background:transparent;color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
 @media (max-width:640px){.gig{align-items:start}.gig time{padding-top:4px}}
 .tm{display:none}@media (hover:hover){.tt{display:none}.tm{display:inline}}
-.rel img{filter:grayscale(1) brightness(.88)}
 .facts a,.hero-mail a,footer .head a{padding-block:10px;margin-block:-10px}
 .grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign,.quote span,.knick,.strike,.gig time .d,.grain,.drawer nav a span{-webkit-text-fill-color:currentColor}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-goatcounter="https://varia-aves.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Varia Aves","url":"https://varia-aves.github.io/","genre":["Techno","Live modular techno"],"foundingLocation":{"@type":"Place","name":"Berlin"},"image":"https://varia-aves.github.io/media/press-corridor.jpg","email":"varia.aves@gmail.com","sameAs":["https://ra.co/dj/variaaves","https://soundcloud.com/varia_aves","https://open.spotify.com/artist/0FmHyiLRUAzilULTVvwmrZ","https://instagram.com/varia.aves","https://youtube.com/@Varia_Aves","https://www.beatport.com/artist/varia-aves/2407063"]}</script>
@@ -131,7 +130,7 @@ main,footer{position:relative;z-index:3}
 }
 </style>
 <header class="hero">
-  <figure class="hero-bg"><img src="media/press-corridor.jpg" alt="Varia Aves standing at the end of a long concrete corridor, holding his modular case" fetchpriority="high"></figure>
+  <figure class="hero-bg"><img src="media/press-corridor.jpg" srcset="media/press-corridor-800.jpg 800w, media/press-corridor.jpg 1415w" sizes="(max-width:700px) 100vw, 72vw" alt="Varia Aves standing at the end of a long concrete corridor, holding his modular case" fetchpriority="high"></figure>
   <div class="wrap top">
     <span class="label">Live modular techno<br>Improvised · Berlin</span>
     <div class="top-r"><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
@@ -206,7 +205,7 @@ main,footer{position:relative;z-index:3}
   .releases{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
   .releases .head{grid-column:1/-1}
   .rel{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
-  .rel img{width:72px;height:72px;object-fit:cover;filter:grayscale(1);transition:filter .3s;outline:1px solid var(--line);outline-offset:-1px}
+  .rel img{width:72px;height:72px;object-fit:cover;filter:grayscale(1) brightness(.88);transition:filter .3s;outline:1px solid var(--line);outline-offset:-1px}
   .rel:hover img{filter:none}
   .rel h3{margin:2px 0 0}
   .rlinks{display:flex;flex-wrap:wrap;gap:0 18px}
@@ -223,7 +222,7 @@ main,footer{position:relative;z-index:3}
   </style>
   <section id="listen">
     <div class="wrap">
-      <div class="head"><span class="label">Listen</span><span class="label">Live recordings</span></div>
+      <div class="head"><h2 class="label">Listen</h2><span class="label">Live recordings</span></div>
       <div class="listen">
         <a class="card feature" href="https://youtu.be/PQ_f-DGu314" target="_blank" rel="noopener" data-goatcounter-click="youtube-oszi">
           <img src="media/yt-oszi.jpg" alt="Varia Aves playing modular live at OSZI 001" loading="lazy" decoding="async">
@@ -253,7 +252,7 @@ main,footer{position:relative;z-index:3}
         </a>
       </div>
       <ul class="releases" id="releases">
-        <li class="head"><span class="label">Releases</span><span class="label">2026</span></li>
+        <li class="head"><h2 class="label">Releases</h2><span class="label">2026</span></li>
         <li class="rel">
           <img src="media/cover-larp.jpg" alt="Cover of Larp by Varia Aves on Sisma Records" loading="lazy" decoding="async">
           <div><span class="label">Sisma Records · 2026</span><h3>Larp</h3>
@@ -290,7 +289,7 @@ main,footer{position:relative;z-index:3}
   </style>
   <section id="dates">
     <div class="wrap">
-      <div class="head"><span class="label">Dates</span><span class="label" id="gig-yr">Live 2026</span></div>
+      <div class="head"><h2 class="label">Dates</h2><span class="label" id="gig-yr">Live 2026</span></div>
       <!-- GIGS: one <li> per date, sorted by date. data-until = when it disappears (morning after the show). -->
       <ul class="gigs" id="gigs">
         <li class="gig" data-until="2026-12-26T09:00:00+01:00">
@@ -321,11 +320,11 @@ main,footer{position:relative;z-index:3}
   </style>
   <section id="about">
     <div class="wrap">
-      <div class="head"><span class="label">About</span><span class="label">Improvised</span></div>
+      <div class="head"><h2 class="label">About</h2><span class="label">Improvised</span></div>
       <h2 class="big">Nothing<br>here is<br>in <span class="knick">order</span></h2>
       <p class="intro">Every set I play is made in the moment, in front of the people who hear it. What you hear exists once, in that room, and then it is gone.</p>
     </div>
-    <figure class="band reveal"><img src="media/press-hall.jpg" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async"></figure>
+    <figure class="band reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async"></figure>
     <div class="wrap pillars">
       <div class="pillar"><span class="label">01</span><h3>The sound</h3><p>Grooves that carry the body so the head can switch off. Deep, but not cold, with a playful twist.</p></div>
       <div class="pillar"><span class="label">02</span><h3>The system</h3><p>Most of the routing is patched before the show, so my hands stay on the voices. A random sequencer writes the melodies, so I often hear them for the first time along with the floor.</p></div>
@@ -345,7 +344,7 @@ main,footer{position:relative;z-index:3}
   </style>
   <section id="press">
     <div class="wrap">
-      <div class="head"><span class="label">Press</span><span class="label">Interview</span></div>
+      <div class="head"><h2 class="label">Press</h2><span class="label">Interview</span></div>
       <p class="quote">“I can feel where a sequence is going before I can hear&nbsp;it, <span class="hot">and then I bring&nbsp;it&nbsp;in.”</span></p>
       <a class="article" href="https://trifec.one/patch-cables-and-happy-accidents-with-varia-aves/" target="_blank" rel="noopener" data-goatcounter-click="trifec-interview">
         <div><span class="label">Interview · Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3></div>
@@ -368,14 +367,15 @@ main,footer{position:relative;z-index:3}
   .facts dt{margin:0} .facts dd{margin:0;font-size:17px}
   .facts a{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px} .facts a:hover{color:var(--pink)}
   .sheet .row{margin-top:28px}
+  @media (min-width:701px) and (max-width:860px){.sheet figure img{aspect-ratio:3/2!important}}
   @media (max-width:860px){.sheet .side{padding-inline:var(--pad)}.sheet{grid-template-columns:1fr}.sheet figure img{min-height:0;aspect-ratio:4/5;position:static}}
   @media (max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
   </style>
   <section id="booking">
     <div class="sheet">
-      <figure class="reveal"><img src="media/press-stairs.jpg" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
+      <figure class="reveal"><img src="media/press-stairs.jpg" srcset="media/press-stairs-800.jpg 800w, media/press-stairs.jpg 1267w" sizes="(max-width:860px) 100vw, 42vw" alt="Varia Aves sitting on a concrete staircase with his modular case" loading="lazy" decoding="async"></figure>
       <div class="side">
-        <div class="head"><span class="label">Booking</span><span class="label">Berlin</span></div>
+        <div class="head"><h2 class="label">Booking</h2><span class="label">Berlin</span></div>
         <p class="quote">“If you took parts of my sets, they wouldn’t be finished tracks. <span class="hot">That’s what makes it feel&nbsp;alive.”</span></p>
         <p class="bio">Varia Aves is the live project of Berlin-based Patrick. The name is Latin for colorful birds. Since moving to modular in early 2025 he has played Sisyphos, ://about blank, ANDEREWELT.&nbsp;Festival and OSZI Berlin. He is resident at Ciao Ciao, hosts the live-only night Modular goes Späti and co&#8209;founded the MYZL collective.</p>
         <dl class="facts">
@@ -404,7 +404,7 @@ main,footer{position:relative;z-index:3}
   .sign{font:400 clamp(64px,11vw,168px)/.95 var(--display);text-transform:uppercase;margin:0}
   .strike{position:relative;display:inline-block}
   .strike::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:.07em;background:var(--pink) url(media/grain.png) 0 0/240px;background-blend-mode:multiply;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.6,0,.2,1)}
-  .sign br+*+.strike::after,.sign .strike:last-child::after{transition-delay:.35s}
+  .sign .strike:last-of-type::after{transition-delay:.35s}
   .sign.on .strike::after{transform:scaleX(1)}
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .gallery figure{margin:0}
@@ -422,12 +422,12 @@ main,footer{position:relative;z-index:3}
 
   <section id="photos">
     <div class="wrap">
-      <div class="head"><span class="label">Press photos</span><span class="label"><span class="tt">Tap</span><span class="tm">Click</span> to download</span></div>
+      <div class="head"><h2 class="label">Press photos</h2><span class="label"><span class="tt">Tap</span><span class="tm">Click</span> to download</span></div>
       <div class="gallery">
-        <figure class="w2 reveal"><a href="media/hires/varia-aves-press-arms.jpg" download data-goatcounter-click="photo-press-arms"><img src="media/press-arms.jpg" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy" decoding="async"></a></figure>
-        <figure class="reveal"><a href="media/hires/varia-aves-press-crouch.jpg" download data-goatcounter-click="photo-press-crouch"><img src="media/press-crouch.jpg" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy" decoding="async"></a></figure>
-        <figure class="reveal"><a href="media/sisyphos.jpg" download data-goatcounter-click="photo-sisyphos"><img src="media/sisyphos.jpg" alt="Varia Aves holding a modular case in front of the Sisyphos duck gate" loading="lazy" decoding="async"></a></figure>
-        <figure class="w2 reveal"><a href="media/live-back.jpg" download data-goatcounter-click="photo-live-back"><img class="lift" src="media/live-back.jpg" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy" decoding="async"></a></figure>
+        <figure class="w2 reveal"><a href="media/hires/varia-aves-press-arms.jpg" download aria-label="Download: Varia Aves in a concrete corridor, arms stretched out to both walls" data-goatcounter-click="photo-press-arms"><img src="media/press-arms.jpg" srcset="media/press-arms-800.jpg 800w, media/press-arms.jpg 2000w" sizes="(max-width:700px) 100vw, 66vw" alt="Varia Aves in a concrete corridor, arms stretched out to both walls" loading="lazy" decoding="async"></a></figure>
+        <figure class="reveal"><a href="media/hires/varia-aves-press-crouch.jpg" download aria-label="Download: Varia Aves crouching in a concrete corridor, modular case in front of him" data-goatcounter-click="photo-press-crouch"><img src="media/press-crouch.jpg" srcset="media/press-crouch-800.jpg 800w, media/press-crouch.jpg 1200w" sizes="(max-width:700px) 50vw, 33vw" alt="Varia Aves crouching in a concrete corridor, modular case in front of him" loading="lazy" decoding="async"></a></figure>
+        <figure class="reveal"><a href="media/hires/varia-aves-sisyphos.jpg" download aria-label="Download: Varia Aves holding a modular case in front of the Sisyphos duck gate" data-goatcounter-click="photo-sisyphos"><img src="media/sisyphos.jpg" srcset="media/sisyphos-800.jpg 800w, media/sisyphos.jpg 1054w" sizes="(max-width:700px) 50vw, 33vw" alt="Varia Aves holding a modular case in front of the Sisyphos duck gate" loading="lazy" decoding="async"></a></figure>
+        <figure class="w2 reveal"><a href="media/hires/varia-aves-live-back.jpg" download aria-label="Download: Varia Aves seen from behind, patching a modular system on stage" data-goatcounter-click="photo-live-back"><img class="lift" src="media/live-back.jpg" srcset="media/live-back-800.jpg 800w, media/live-back.jpg 1054w" sizes="(max-width:700px) 100vw, 66vw" alt="Varia Aves seen from behind, patching a modular system on stage" loading="lazy" decoding="async"></a></figure>
       </div>
     </div>
   </section>
@@ -633,7 +633,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   function set(open){
     d.classList.toggle('open',open); s.hidden=!open;
     d.setAttribute('aria-hidden',String(!open)); b.setAttribute('aria-expanded',String(open));
-    document.body.style.overflow=open?'hidden':''; var mn=document.querySelector('main'); if(mn) mn.inert=open;
+    document.body.style.overflow=open?'hidden':''; ['main','.hero','footer'].forEach(function(q){var e=document.querySelector(q); if(e) e.inert=open;});
     if(open) c.focus(); else b.focus({preventScroll:true});
   }
   b.addEventListener('click',function(){ set(true); });
