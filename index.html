@@ -91,6 +91,8 @@ main,footer{position:relative;z-index:3}
 .fab{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:30;background:rgba(11,11,11,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,border-color .2s}
 .fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab.hide{opacity:0;pointer-events:none}
+.burger.ghost{visibility:hidden}
+.fab.pinned{transition:opacity .2s,border-color .2s}
 @media (prefers-reduced-motion:reduce){.fab{transition:none}}
 .hall{padding:0}
 .band.strip{margin:0}
@@ -699,7 +701,11 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   var fab=document.getElementById('fab'), fabOn=false, hero=document.querySelector('.hero');
   if(fab){
     fab.addEventListener('click',function(){ set(true); });
-    if(hero&&'IntersectionObserver' in window) new IntersectionObserver(function(e){ fabOn=!e[0].isIntersecting; fab.classList.toggle('on',fabOn); fab.setAttribute('aria-hidden',String(!fabOn)); fab.tabIndex=fabOn?0:-1; }).observe(hero);
+    // the menu button travels with the page: a fixed twin sits exactly where the hero burger is
+    var pin=function(){ var r=b.getBoundingClientRect(); fab.style.top=Math.max(12,r.top+scrollY)+'px'; fab.style.right=Math.max(12,document.documentElement.clientWidth-r.right)+'px'; };
+    pin(); addEventListener('resize',pin); addEventListener('load',pin); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pin);
+    fabOn=true; fab.classList.add('on','pinned'); fab.removeAttribute('aria-hidden'); fab.tabIndex=0;
+    b.classList.add('ghost'); b.setAttribute('aria-hidden','true'); b.tabIndex=-1;
   }
   b.addEventListener('click',function(){ set(true); });
   c.addEventListener('click',function(){ set(false); });
