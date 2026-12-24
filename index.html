@@ -140,27 +140,38 @@ main,footer{position:relative;z-index:3}
 </header>
 
 <style>
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(380px,86vw);background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:28px;padding:calc(20px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 28px;transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
-.drawer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
-.drawer .close{align-self:flex-end;width:46px;height:46px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
-.drawer nav{display:flex;flex-direction:column}
-.drawer nav a{font:400 38px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
-.drawer nav a:hover{color:var(--pink)}
-.drawer nav a:last-child{border-bottom:0}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(5,5,5,.62);animation:fade .45s ease}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:max-content;min-width:250px;max-width:82vw;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:clamp(28px,5vh,48px);padding:calc(20px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 36px;transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.drawer.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.drawer::before{content:"";position:absolute;inset:0;background:url(media/grain.png) 0 0/240px;opacity:.06;pointer-events:none}
+.drawer .close{align-self:flex-end;position:relative;width:44px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:0}
+.drawer .close::before,.drawer .close::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:var(--ink);transform:rotate(45deg)}
+.drawer .close::after{transform:rotate(-45deg);background:var(--pink)}
+.drawer .close:hover{border-color:var(--pink)}
+.drawer nav{display:flex;flex-direction:column;gap:2px}
+.drawer nav a{display:flex;align-items:baseline;gap:14px;font:400 clamp(30px,4.2vh,40px)/1.15 var(--display);text-transform:uppercase;text-decoration:none;padding:4px 0;opacity:0;transform:translateX(18px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),color .2s}
+.drawer nav a::before{content:attr(data-n);font:400 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);min-width:18px}
+.drawer nav a span{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.drawer nav a:hover span,.drawer nav a:focus-visible span{background-image:url(media/grain.png),linear-gradient(var(--pink),var(--pink))}
+.drawer.open nav a{opacity:1;transform:none}
+.drawer.open nav a:nth-child(1){transition-delay:.12s}.drawer.open nav a:nth-child(2){transition-delay:.17s}.drawer.open nav a:nth-child(3){transition-delay:.22s}
+.drawer.open nav a:nth-child(4){transition-delay:.27s}.drawer.open nav a:nth-child(5){transition-delay:.32s}.drawer.open nav a:nth-child(6){transition-delay:.37s}
+.drawer .foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .5s ease .42s}
+.drawer.open .foot{opacity:1}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <button class="close" id="close" type="button" aria-label="Close menu">×</button>
   <nav>
-    <a href="#listen">Listen</a>
-    <a href="#dates">Dates</a>
-    <a href="#about">About</a>
-    <a href="#press">Press</a>
-    <a href="#booking">Booking</a>
-    <a href="#photos">Photos</a>
+    <a href="#listen" data-n="01"><span>Listen</span></a>
+    <a href="#dates" data-n="02"><span>Dates</span></a>
+    <a href="#about" data-n="03"><span>About</span></a>
+    <a href="#press" data-n="04"><span>Press</span></a>
+    <a href="#booking" data-n="05"><span>Booking</span></a>
+    <a href="#photos" data-n="06"><span>Photos</span></a>
   </nav>
-  <a class="label ul" href="mailto:varia.aves@gmail.com" style="text-transform:none;letter-spacing:.04em;margin-top:auto">varia.aves@gmail.com</a>
+  <div class="foot"><span class="label">Contact</span><a class="ul" href="mailto:varia.aves@gmail.com" style="font-size:15px">varia.aves@gmail.com</a></div>
 </aside>
 
 <main>
