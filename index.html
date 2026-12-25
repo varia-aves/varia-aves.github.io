@@ -81,7 +81,6 @@ main,footer{position:relative;z-index:3}
 .js .reveal.on{opacity:1;transform:none}
 .js .hero-bg img{filter:brightness(.12) contrast(1.4);transition:filter 2.2s cubic-bezier(.2,.7,.2,1)}
 .js .hero-bg img.in{filter:none}
-@media (max-width:640px){.gig{align-items:start}.gig time{padding-top:4px}}
 .tm{display:none}@media (hover:hover){.tt{display:none}.tm{display:inline}}
 .facts a,footer .head a{padding-block:10px;margin-block:-10px}
 .stick{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:600 15px/1 var(--body);text-decoration:none;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
@@ -274,21 +273,20 @@ main,footer{position:relative;z-index:3}
   </section>
 
   <style>
-  .gigs{list-style:none;margin:0;padding:0}
-  .gig{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 28px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
-  .gig time{grid-column:1;grid-row:1}.gig>div{grid-column:2;grid-row:1/span 2}
-  .gig .go{grid-column:1;grid-row:2;align-self:start;margin-top:10px}
-  .gig time{display:flex;flex-direction:column;line-height:1}
-  .gig time .d{font:400 clamp(44px,5vw,64px)/.9 var(--display)}
-  .gig time .m{margin-top:6px;white-space:nowrap}
+  /* Dates as a timeline: one pink rail, a square per gig, no divider lines */
+  .gigs{list-style:none;margin:0 0 0 5px;padding:0;border-left:1px solid var(--pink)}
+  .gig{position:relative;display:block;padding:0 0 clamp(26px,3vw,36px) clamp(20px,2.4vw,30px)}
+  .gig:last-child{padding-bottom:4px}
+  .gig::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;background:var(--pink)}
+  .gig time{display:flex;align-items:baseline;gap:.7em;margin:0 0 10px;line-height:1;color:var(--pink)}
+  .gig time .d,.gig time .m{font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);-webkit-text-fill-color:var(--pink);background:none;margin:0}
   .gig h3{font-size:clamp(24px,2.4vw,32px);margin:0 0 6px}
-  .gig:last-child{border-bottom:1px solid var(--line)}
-  .gig p{margin:0;color:var(--muted);font-size:16px}
+  .gig p{margin:0;color:var(--muted);font-size:16px;max-width:60ch}
   .gig p b{color:var(--ink);font-weight:600}
-  .gig .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);font:600 14px/1 var(--body);letter-spacing:.02em;text-decoration:none;white-space:nowrap;justify-self:start}
+  .gig .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 14px;border:1px solid var(--ink);font:600 14px/1 var(--body);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
   .gig .go:hover{border-color:var(--pink);color:var(--pink)}
+  @media (min-width:861px){.gig{display:grid;grid-template-columns:minmax(0,760px) auto;column-gap:40px;justify-content:space-between}.gig time,.gig>div{grid-column:1}.gig .go{grid-column:2;grid-row:1/span 2;align-self:end;margin:0}}
   .gigs-empty{margin:0;color:var(--muted)}
-  @media (max-width:640px){.gig{grid-template-columns:106px minmax(0,1fr);gap:6px 14px}.gig .go{gap:6px;padding:0 10px;font-size:13px}.gig .go .ar{font-size:17px}}
   </style>
   <section id="dates">
     <div class="wrap">
