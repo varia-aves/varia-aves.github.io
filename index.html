@@ -199,8 +199,8 @@ main,footer{position:relative;z-index:3}
   <button class="close" id="close" type="button" aria-label="Close menu">×</button>
   <nav>
     <a href="#listen" data-n="01"><span>Listen</span></a>
-    <a href="#dates" data-n="02"><span>Dates</span></a>
-    <a href="#press" data-n="03"><span>Press</span></a>
+    <a href="#press" data-n="02"><span>Press</span></a>
+    <a href="#dates" data-n="03"><span>Dates</span></a>
     <a href="#about" data-n="04"><span>About</span></a>
     <a href="#booking" data-n="05"><span>Booking</span></a>
     <a href="#photos" data-n="06"><span>Photos</span></a>
@@ -288,28 +288,6 @@ main,footer{position:relative;z-index:3}
   @media (min-width:861px){.gig{display:grid;grid-template-columns:minmax(0,760px) auto;column-gap:40px;justify-content:space-between}.gig time,.gig>div{grid-column:1}.gig .go{grid-column:2;grid-row:1/span 2;align-self:end;margin:0}}
   .gigs-empty{margin:0;color:var(--muted)}
   </style>
-  <section id="dates">
-    <div class="wrap">
-      <div class="head"><h2 class="label">Dates</h2></div>
-      <!-- GIGS: one <li> per date, sorted by date. data-until = when it disappears (morning after the show). -->
-      <ul class="gigs" id="gigs">
-        <li class="gig" data-until="2026-12-26T09:00:00+01:00">
-          <time datetime="2026-12-25"><span class="d">25</span><span class="label m">Fri · Dec</span></time>
-          <div>
-            <h3>PHASE:ONE Xmas Special</h3>
-            <p><b>Lokschuppen Berlin</b> · Revaler Straße 99, Berlin-Friedrichshain · 23:00 · B2B live set with Nycto · Free entry with RA ticket</p>
-          </div>
-          <a class="go" href="https://ra.co/events/2572647" target="_blank" rel="noopener" data-goatcounter-click="ra-phaseone-xmas">RA tickets ↗</a>
-        </li>
-      </ul>
-      <p class="gigs-empty" id="gigs-empty" hidden>New dates soon. Booking: <a class="ul" href="mailto:subfreqs.berlin@gmail.com">Subfreqs Berlin</a></p>
-    </div>
-  </section>
-
-  <section class="hall" aria-label="Photo">
-    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async" style="--op:50% 80%"></figure>
-  </section>
-
   <style>
   .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
   .article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;align-items:center;margin-top:clamp(32px,3.5vw,48px);padding:20px 0 0;border-top:1px solid var(--line);text-decoration:none}
@@ -329,6 +307,28 @@ main,footer{position:relative;z-index:3}
         <span class="btn sm rd"><span>Read the<br>interview</span><span class="ar" aria-hidden="true">↗</span></span>
         <span class="label">Trifec.one · 7 Dec 2026</span><h3>Patch cables and happy accidents with Varia Aves</h3>
       </a>
+    </div>
+  </section>
+
+  <section class="hall" aria-label="Photo">
+    <figure class="band strip reveal"><img src="media/press-hall.jpg" srcset="media/press-hall-800.jpg 800w, media/press-hall.jpg 2000w" sizes="100vw" alt="Varia Aves standing small between tall concrete columns in a dark hall" loading="lazy" decoding="async" style="--op:50% 80%"></figure>
+  </section>
+
+  <section id="dates">
+    <div class="wrap">
+      <div class="head"><h2 class="label">Dates</h2></div>
+      <!-- GIGS: one <li> per date, sorted by date. data-until = when it disappears (morning after the show). -->
+      <ul class="gigs" id="gigs">
+        <li class="gig" data-until="2026-12-26T09:00:00+01:00">
+          <time datetime="2026-12-25"><span class="d">25</span><span class="label m">Fri · Dec</span></time>
+          <div>
+            <h3>PHASE:ONE Xmas Special</h3>
+            <p><b>Lokschuppen Berlin</b> · Revaler Straße 99, Berlin-Friedrichshain · 23:00 · B2B live set with Nycto · Free entry with RA ticket</p>
+          </div>
+          <a class="go" href="https://ra.co/events/2572647" target="_blank" rel="noopener" data-goatcounter-click="ra-phaseone-xmas">RA tickets ↗</a>
+        </li>
+      </ul>
+      <p class="gigs-empty" id="gigs-empty" hidden>New dates soon. Booking: <a class="ul" href="mailto:subfreqs.berlin@gmail.com">Subfreqs Berlin</a></p>
     </div>
   </section>
 
