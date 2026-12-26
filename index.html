@@ -109,6 +109,40 @@ main,footer{position:relative;z-index:3}
 }
 .grain,.name,.big,.gig time .d,.quote,.sign,.quote span,.knick,.strike{background-image:url(media/grain.png);background-size:240px;background-color:currentColor;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-transparency:reduce){.name,.big,.quote,.sign,.quote span,.knick,.strike,.gig time .d,.grain,.drawer nav a span{-webkit-text-fill-color:currentColor}}
+/* patch egg: what is patched into the hero cables changes the page (classes on <html> set by the cables script) */
+@property --pink{syntax:'<color>';inherits:true;initial-value:#e8629f}
+html{transition:--pink .6s ease}
+.pa-pitch-off{--pink:#77736d}
+.pa-pitch-lfo{--pink:#e3262f;animation:pa-lfo 4s ease-in-out infinite}
+.pa-pitch-trig{--pink:#e3262f;animation:pa-trig .857s infinite}
+@keyframes pa-lfo{0%,100%{--pink:#e8629f}50%{--pink:#e3262f}}
+@keyframes pa-trig{0%{--pink:#e8629f;animation-timing-function:steps(1,end)}50%{--pink:#e3262f;animation-timing-function:steps(1,end)}to{--pink:#e3262f}}
+/* every text block flips in place (TX): GATE empty = upside down, LFO = flips back and forth; FM breathes the tracking of the running text (FMX) */
+@property --fm{syntax:'<number>';inherits:true;initial-value:0}
+.pa-txt-off :is(.top .label,.name,.tag,.hero-foot .btn,.head>*,.set .tx,.quote,.article>*,.gig time,.gig>div,.gigs-empty,.big,.ans,.rel>div,.bio,.facts dt,.facts dd,.book .btn,.sign){rotate:180deg;animation:pa-flip 1.1s cubic-bezier(.7,0,.2,1) calc(var(--fd,0)*1s) both}
+.pa-txt-lfo :is(.top .label,.name,.tag,.hero-foot .btn,.head>*,.set .tx,.quote,.article>*,.gig time,.gig>div,.gigs-empty,.big,.ans,.rel>div,.bio,.facts dt,.facts dd,.book .btn,.sign){animation:pa-cyc 4.4s cubic-bezier(.7,0,.2,1) calc(var(--fd,0)*1s) infinite}
+.pa-txt-back :is(.top .label,.name,.tag,.hero-foot .btn,.head>*,.set .tx,.quote,.article>*,.gig time,.gig>div,.gigs-empty,.big,.ans,.rel>div,.bio,.facts dt,.facts dd,.book .btn,.sign){animation:pa-unflip 1.1s cubic-bezier(.7,0,.2,1) calc(var(--fd,0)*1s) both}
+html[class*=pa-txt] :is(main,footer){overflow-x:clip} /* blocks mid-flip must not widen the page */
+@keyframes pa-flip{from{rotate:0deg}to{rotate:180deg}}
+@keyframes pa-unflip{from{rotate:180deg}to{rotate:0deg}}
+@keyframes pa-cyc{0%,20%{rotate:0deg}50%,70%{rotate:180deg}to{rotate:360deg}}
+.pa-fm-cv body{--fm:.02}
+.pa-fm-lfo body{--fm:.015;animation:pa-fm 4.4s steps(16) infinite}
+.pa-fm-trig body{--fm:.015;animation:pa-fmt .4286s steps(3) infinite}
+:is(.pa-fm-cv,.pa-fm-lfo,.pa-fm-trig) :is(.name,.tag,h3,.quote,.gig p,.gigs-empty,.big,.ans,.bio,.facts dd,.sign){letter-spacing:calc(var(--fm)*1em)}
+@keyframes pa-fm{0%,100%{--fm:0}50%{--fm:.03}}
+@keyframes pa-fmt{0%{--fm:.03}to{--fm:0}}
+.pa-img-cv :is(.gallery img,.band img,.set .th img,#order .ab-img img,.hero-bg img){opacity:.7}
+.pa-img-lfo :is(.gallery img,.band img,.set .th img,#order .ab-img img,.hero-bg img){opacity:.7;animation:pa-gl 4s ease-in-out infinite}
+.pa-img-trig :is(.gallery img,.band img,.set .th img,#order .ab-img img,.hero-bg img){opacity:.8;animation:pa-gt .4286s ease-out infinite}
+@keyframes pa-gl{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes pa-gt{0%{opacity:1}to{opacity:.6}}
+.hero-bg,.hero>.wrap,main,footer>.wrap{transition:opacity .6s ease}
+.pa-out-off :is(.hero-bg,.hero>.wrap,main,footer>.wrap){opacity:.04}
+.pa-out-off .fab.on:not(.hide),.pa-out-off .stick.on{opacity:.06}
+.pa-re .knick,.pa-re .strike::after{transition:none!important}
+.floor{position:absolute;left:0;z-index:1;pointer-events:none;overflow:visible}
+.floor .hit{pointer-events:stroke;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-goatcounter="https://varia-aves.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -519,15 +553,19 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   // Hero patch cables. Two small patch strips: one at the left (in the margin on wide screens, under the
   // name otherwise) and one top right next to the burger. Grey cables hang plug-to-plug between them as real
   // catenaries; the pink one runs from OUT into the Booking button. Motion: a slow idle sway of every loop
-  // (pendulum around its chord, 7–9.5 s, 2–3 px at the lowest point) plus a heavily low-passed sag
-  // response to scrolling. Runs only while the hero is visible; static with reduced motion. SVG, no filters.
+  // plus a heavily low-passed sag response to scrolling. Runs only while the hero is visible; static with
+  // reduced motion. SVG, no filters.
+  // Easter egg: the patch is real. Hold a plug and drag it to another jack, let go elsewhere and it dangles;
+  // with both ends out a cable drops to the floor (footer), tap it there to bring it home. A tap pulls a
+  // plug / plugs the last dangling cable in / pulls a new cable out of an empty CV, TRIG or LFO.
+  // What lands in GATE (text), PITCH (accent), CLK (photos), FM, RST (retrigger) and OUT is mapped to classes on <html> (CSS: "patch egg").
   var svg=document.getElementById('cables'), hero=document.querySelector('.hero');
   if(!svg||!hero) return;
-  var NS='http://www.w3.org/2000/svg', rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,lastW=0,cables=[],PL=15,INK='#ece9e2',BG='#0b0b0b',PINK='#e8629f';
-  function el(par,tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e;}
+  var NS='http://www.w3.org/2000/svg', rm=matchMedia('(prefers-reduced-motion: reduce)').matches, root=document.documentElement;
+  var W=0,H=0,lastW=0,PL=15,INK='#ece9e2',BG='#0b0b0b',PINK='var(--pink)',M=Math,PI=M.PI;
+  function el(par,tag,at){var e=document.createElementNS(NS,tag);for(var k in at){var v=at[k]; if(/^(var|color-mix)\(/.test(v)) e.style.setProperty(k,v); else e.setAttribute(k,v);} if(par) par.appendChild(e); return e;}
   function rel(node){var r=node.getBoundingClientRect(),h=hero.getBoundingClientRect();return {l:r.left-h.left,r:r.right-h.left,t:r.top-h.top,b:r.bottom-h.top,w:r.width,h:r.height};}
-  function hex(x,y,r){var p=[];for(var i=0;i<6;i++){var a=Math.PI/3*i+Math.PI/6;p.push((x+r*Math.cos(a)).toFixed(2)+','+(y+r*Math.sin(a)).toFixed(2));}return p.join(' ');}
+  function hex(x,y,r){var p=[];for(var i=0;i<6;i++){var a=PI/3*i+PI/6;p.push((x+r*M.cos(a)).toFixed(2)+','+(y+r*M.sin(a)).toFixed(2));}return p.join(' ');}
   function screw(x,y){
     el(svg,'circle',{cx:x,cy:y,r:2.6,fill:BG,stroke:INK,'stroke-width':.8,'stroke-opacity':.32});
     el(svg,'line',{x1:x-1.6,y1:y+1.1,x2:x+1.6,y2:y-1.1,stroke:INK,'stroke-width':.8,'stroke-opacity':.32});
@@ -540,45 +578,55 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     el(svg,'polygon',{points:hex(x,y,8.2),fill:'#121212',stroke:INK,'stroke-width':.9,'stroke-opacity':.5});
     el(svg,'circle',{cx:x,cy:y,r:5.4,fill:BG,stroke:INK,'stroke-width':.8,'stroke-opacity':.4});
     if(empty) el(svg,'circle',{cx:x,cy:y,r:2.3,fill:'#000',stroke:INK,'stroke-width':.6,'stroke-opacity':.35});
-    var t=el(svg,'text',{x:x,y:y-13.5,'text-anchor':'middle',fill:INK,'fill-opacity':.55,'font-size':7.5,'letter-spacing':'.08em','font-family':'"Space Mono",ui-monospace,monospace'});
-    t.textContent=lab;
+    el(svg,'text',{x:x,y:y-13.5,'text-anchor':'middle',fill:INK,'fill-opacity':.55,'font-size':7.5,'letter-spacing':'.08em','font-family':'"Space Mono",ui-monospace,monospace'}).textContent=lab;
   }
-  function plugFront(x,y,c,ang){ // plug seen from the back; the boot points the way the cable leaves (ang, radians)
-    var g=el(svg,'g',{transform:'rotate('+((ang||Math.PI/2)*180/Math.PI-90).toFixed(1)+' '+x+' '+y+')'});
-    el(g,'path',{d:'M'+(x-3.1)+','+(y+3)+' L'+(x-2.2)+','+(y+PL)+' L'+(x+2.2)+','+(y+PL)+' L'+(x+3.1)+','+(y+3)+'Z',fill:'#161616',stroke:c,'stroke-width':.8,'stroke-opacity':.75});
-    el(svg,'circle',{cx:x,cy:y,r:5.5,fill:'#161616',stroke:c,'stroke-width':1.3,'stroke-opacity':.95});
-    el(svg,'circle',{cx:x,cy:y,r:3.3,fill:BG,stroke:c,'stroke-width':.7,'stroke-opacity':.55});
-    el(svg,'path',{d:'M'+(x-4.1)+','+(y-1.6)+' A4.4,4.4 0 0 1 '+(x-1.6)+','+(y-4.1),fill:'none',stroke:INK,'stroke-width':.8,'stroke-opacity':.35});
+  function plugFront(c){ // plug seen from the back, drawn at 0,0; the boot (b) is rotated the way the cable leaves
+    var g=el(svg,'g',{}), b=el(g,'path',{d:'M-3.1,3 L-2.2,'+PL+' L2.2,'+PL+' L3.1,3Z',fill:'#161616',stroke:c,'stroke-width':.8,'stroke-opacity':.75});
+    el(g,'circle',{r:5.5,fill:'#161616',stroke:c,'stroke-width':1.3,'stroke-opacity':.95});
+    el(g,'circle',{r:3.3,fill:BG,stroke:c,'stroke-width':.7,'stroke-opacity':.55});
+    el(g,'path',{d:'M-4.1,-1.6 A4.4,4.4 0 0 1 -1.6,-4.1',fill:'none',stroke:INK,'stroke-width':.8,'stroke-opacity':.35});
+    return {g:g,b:b,f:1};
   }
-  function plugSide(x,y,c,L){ // plug in profile, tip at (x,y) pointing left, cable leaves at x+L
-    var g=el(svg,'g',{transform:'translate('+x+','+y+')'});
+  function plugSide(par,c,L){ // plug in profile, tip at 0,0 pointing left, cable leaves at L,0
+    var g=el(par,'g',{});
     el(g,'path',{d:'M0,0 L2.2,-1.5 H6 V1.5 H2.2Z',fill:c});
     el(g,'rect',{x:6,y:-2.4,width:4,height:4.8,fill:BG,stroke:c,'stroke-width':.8});
     el(g,'rect',{x:10,y:-4.6,width:L*.42,height:9.2,rx:1.4,fill:'#141414',stroke:c,'stroke-width':1});
     for(var i=1;i<6;i++){var kx=10+i*L*.42/6; el(g,'line',{x1:kx,y1:-3.6,x2:kx,y2:3.6,stroke:c,'stroke-width':.6,'stroke-opacity':.55});}
     el(g,'path',{d:'M'+(10+L*.42)+',-3.2 L'+L+',-1.6 V1.6 L'+(10+L*.42)+',3.2Z',fill:'#141414',stroke:c,'stroke-width':.8});
+    return g;
   }
   // Catenary through A and B whose lowest point lies at height yLow (SVG y grows downwards).
   // Returns N points spaced evenly along the arc, each with a sway weight = depth below the chord (0..1).
   function catenary(A,B,yLow,N){
     if(A[0]>B[0]){var t=A;A=B;B=t;}
-    var h1=Math.max(0,yLow-A[1]),h2=Math.max(0,yLow-B[1]),dx=B[0]-A[0];
-    function f(a){return a*Math.acosh(1+h1/a)+a*Math.acosh(1+h2/a)-dx;}
+    var h1=M.max(0,yLow-A[1]),h2=M.max(0,yLow-B[1]),dx=B[0]-A[0];
+    function f(a){return a*M.acosh(1+h1/a)+a*M.acosh(1+h2/a)-dx;}
     var lo=-6,hi=8,a;
-    for(var i=0;i<60;i++){var m=(lo+hi)/2; if(f(Math.pow(10,m))>0) hi=m; else lo=m;}
-    a=Math.pow(10,(lo+hi)/2);
-    var x0=A[0]+a*Math.acosh(1+h1/a), s1=a*Math.sinh((A[0]-x0)/a), s2=a*Math.sinh((B[0]-x0)/a), pts=[], dmax=0;
+    for(var i=0;i<60;i++){var m=(lo+hi)/2; if(f(M.pow(10,m))>0) hi=m; else lo=m;}
+    a=M.pow(10,(lo+hi)/2);
+    var x0=A[0]+a*M.acosh(1+h1/a), s1=a*M.sinh((A[0]-x0)/a), s2=a*M.sinh((B[0]-x0)/a), pts=[], dmax=0;
     for(i=0;i<N;i++){
-      var s=s1+(s2-s1)*i/(N-1), x=x0+a*Math.asinh(s/a), y=yLow-(Math.sqrt(a*a+s*s)-a);
+      var s=s1+(s2-s1)*i/(N-1), x=x0+a*M.asinh(s/a), y=yLow-(M.sqrt(a*a+s*s)-a);
       var d=y-(A[1]+(B[1]-A[1])*(x-A[0])/dx); if(d>dmax) dmax=d; pts.push([x,y,d]);
     }
     pts.forEach(function(p){p[2]=dmax?p[2]/dmax:0;}); pts[0]=[A[0],A[1],0]; pts[N-1]=[B[0],B[1],0];
     return pts;
   }
-  function leave(pts,fromEnd){ // direction in which a cable leaves its jack (for the plug boot)
+  function cat(A,B,y,N){ var p=catenary(A,B,y,N); return A[0]>B[0]?p.reverse():p; } // ordered A -> B
+  function plen(p){ for(var s=0,i=1;i<p.length;i++) s+=M.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]); return s; }
+  function catLen(A,B,len,N){ // hanging cable of a given length between A and B (straight if taut)
+    var dx=B[0]-A[0],dy=B[1]-A[1],ch=M.hypot(dx,dy),i,p=[];
+    if(len<=ch*1.003||ch<1){ for(i=0;i<N;i++) p.push([A[0]+dx*i/(N-1),A[1]+dy*i/(N-1),0]); return p; }
+    var B2=M.abs(dx)<.6?[A[0]+(dx<0?-.6:.6),B[1]]:B, lo=M.max(A[1],B[1]), hi=lo+len, m;
+    for(i=0;i<22;i++){ m=(lo+hi)/2; if(plen(catenary(A,B2,m,12))>len) hi=m; else lo=m; }
+    return cat(A,B2,(lo+hi)/2,N);
+  }
+  function leave(pts,fromEnd){ // direction in which a cable leaves its end (for the plug boot)
     var p=fromEnd?pts.slice().reverse():pts, o=p[0];
-    for(var i=1;i<p.length;i++){var dx=p[i][0]-o[0],dy=p[i][1]-o[1]; if(dx*dx+dy*dy>=PL*PL*1.4) return Math.atan2(dy,dx);}
-    return Math.PI/2;
+    for(var i=1;i<p.length;i++){var dx=p[i][0]-o[0],dy=p[i][1]-o[1]; if(dx*dx+dy*dy>=PL*PL*1.4) return M.atan2(dy,dx);}
+    dx=p[p.length-1][0]-o[0]; dy=p[p.length-1][1]-o[1];          // short cable: just its overall direction
+    return dx*dx+dy*dy>4?M.atan2(dy,dx):PI/2;
   }
   function smooth(p,ph0,ph1){ // Catmull-Rom through p (each [x,y]); ph0/ph1 = phantom points fixing the end tangents
     var q=[ph0||[2*p[0][0]-p[1][0],2*p[0][1]-p[1][1]]].concat(p,[ph1||[2*p[p.length-1][0]-p[p.length-2][0],2*p[p.length-1][1]-p[p.length-2][1]]]);
@@ -589,106 +637,398 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
     }
     return d;
   }
-  function make(spec){
-    var c=spec, lay=svg;
-    if(c.casing) c.p0=el(lay,'path',{fill:'none',stroke:BG,'stroke-width':c.w+2.2,'stroke-opacity':.9});
-    c.p1=el(lay,'path',{fill:'none',stroke:c.col,'stroke-width':c.w,'stroke-opacity':c.op});
-    c.p2=el(lay,'path',{fill:'none',stroke:c.hi||INK,'stroke-width':.6,'stroke-opacity':c.op*.7,transform:'translate(-.55,-.5)'});
-    cables.push(c); return c;
-  }
-  var t0=performance.now(), sag=0;              // sag: low-passed scroll response in px
-  function render(now){
-    var t=(now-t0)/1000;
-    cables.forEach(function(c){
-      var w=2*Math.PI/c.per, sw=c.amp*(Math.sin(w*t+c.ph)+.22*Math.sin(1.63*w*t+c.ph*1.7)); // slow, slightly irregular
-      var lift=sag*c.sg, p=c.pts.map(function(q){return [q[0]+sw*q[2], q[1]+lift*q[2]+Math.abs(sw)*.12*q[2]];});
-      var d=smooth(p,c.ph0,c.ph1);
-      if(c.p0) c.p0.setAttribute('d',d); c.p1.setAttribute('d',d); c.p2.setAttribute('d',d);
-    });
-  }
-  // animation loop: only while the hero is on screen, ~30 fps is plenty for motion this slow
-  var raf=0, vis=true, lastT=0, lastY=scrollY, vel=0, touch=0;
-  function poke(){ touch=Math.min(16,touch+8); start(); }
-  hero.addEventListener('touchstart',poke,{passive:true});
-  hero.addEventListener('pointerdown',poke);
-  function frame(now){
-    raf=0; if(!vis) return;
-    var dt=now-lastT;
-    if(dt>=30){
-      dt=Math.min(dt,100)/1000; lastT=now;
-      var y=scrollY, v=(y-lastY)/dt; lastY=y;              // px/s
-      vel+=(v-vel)*(1-Math.exp(-dt/.35));                    // low-pass the velocity
-      var target=Math.max(-14,Math.min(14,vel*.02))+touch;          // page moves up -> loops lag and hang a touch lower
-      sag+=(target-sag)*(1-Math.exp(-dt/.5)); touch*=Math.exp(-dt/.9);
-      render(now);
-    }
-    raf=requestAnimationFrame(frame);
-  }
-  function start(){ if(!rm&&vis&&!raf&&cables.length){ lastT=0; lastY=scrollY; raf=requestAnimationFrame(frame); } }
-  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
-  function layout(){
-    W=hero.clientWidth; H=hero.offsetHeight; lastW=innerWidth; cables=[];
+
+  // ---- patch state: cables with two ends, each in a jack (j) or free (x,y) ----
+  var SL={a:{col:'#cfcbc2',op:.55,w:2.1,per:8.6,ph:0,home:['TRIG','GATE']},
+          b:{col:'#9a968f',op:.6,w:2.2,per:7.1,ph:2.1,home:['CV','PITCH']},
+          c:{col:'#b9b5ad',op:.58,w:2.1,per:9.4,ph:4,home:['LFO',null]},
+          p:{pink:1,col:PINK,op:1,w:2.3,per:6.4,ph:1.2,home:['OUT','BOOK']}};
+  var G=null, cabs=[], hold=null, tgt=null, press=null, rings={}, seq=0, egg=0, tc=0, clk=1, floor=null, sag=0;
+  function mk(k,j0,j1){ var s=SL[k], c={k:k,e:[{j:j0},{j:j1}],rl:10}; for(var q in s) c[q]=s[q]; return c; }
+  function reset(){ cabs=[mk('a','TRIG','GATE'),mk('b','CV','PITCH'),mk('p','OUT','BOOK')]; hold=null; }
+  function live(c){ return !c.fallen&&!c.fall; }
+  function occ(j){ for(var k=0;k<cabs.length;k++){ var c=cabs[k]; if(live(c)&&(c.e[0].j===j||c.e[1].j===j)) return c; } return null; }
+  function jp(j){ var q=G.J[j]; return q.s==='B'?[q.ex,q.y]:[q.x,q.y]; }      // where the cable meets the plug
+  function pos(e){ return e.j?jp(e.j):[e.x,e.y]; }
+  function dangling(c){ return live(c)&&!hold&&(!c.e[0].j!==!c.e[1].j); }
+  function lastDang(){ var b=null; cabs.forEach(function(c){ if(dangling(c)&&(!b||c.ft>b.ft)) b=c; }); return b; }
+  function pinkOff(){ return cabs.some(function(c){ return c.pink&&c.fallen; }); }
+
+  function measure(){
+    W=hero.clientWidth; H=hero.offsetHeight; lastW=innerWidth;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    while(svg.firstChild) svg.removeChild(svg.firstChild);
     var phone=W<700, nm=document.querySelector('.name'), name=rel(nm), top=rel(document.querySelector('.top .label'));
     var nb=name.b-parseFloat(getComputedStyle(nm).fontSize)*.05;   // bottom of the glyphs, not of the line box
     var bu=rel(document.getElementById('burger')), tag=rel(document.querySelector('.hero-foot .tag'));
     var book=document.querySelector('.hero-foot a.btn[href="#booking"]'), bk=book?rel(book):null;
-    var jy=Math.round(top.t+top.h/2)+5;                // right strip sits on the line of the top label
-    // right strip
-    var xr=bu.l-(phone?30:52), lim=top.r+(phone?24:40), room=xr-lim, xs=[];
-    var n=phone?(room>=90?4:3):6, gap=phone?Math.min(32,room/(n-1)):46;
-    for(var i=n-1;i>=0;i--) xs.push(Math.round(xr-i*gap));
+    var jy=M.round(top.t+top.h/2)+5;                // right strip sits on the line of the top label
+    var xr=bu.l-(phone?30:52), lim=top.r+(phone?24:40), room=xr-lim, xs=[], i;
+    var n=phone?(room>=90?4:3):6, gap=phone?M.min(32,room/(n-1)):46;
+    for(i=n-1;i>=0;i--) xs.push(M.round(xr-i*gap));
     if(xs[0]<lim){ var sh=lim-xs[0]; xs=xs.map(function(x){return x+sh;}); }
-    var labs=phone?(n>3?['CLK','RST','PITCH','OUT']:['CLK','PITCH','OUT']):['CLK','RST','PITCH','GATE','FM','OUT'];
-    var rCLK=0, rPITCH=phone?(n>3?2:1):2;
-    panel(xs[0]-(phone?13:28),xs[n-1]+(phone?13:28),jy,!phone);
+    var labs=phone?(n>3?['GATE','RST','PITCH','OUT']:['GATE','PITCH','OUT']):['GATE','RST','PITCH','CLK','FM','OUT'];
     // left strip: in the margin on the label line when there is room, otherwise a row under the name
-    var mar=top.l, wide=mar>=84, lx=[], ly, lgap=wide?Math.min(26,(mar-40)/2):30, ln=3;
-    for(i=0;i<ln;i++) lx.push(Math.round((wide?mar/2-lgap:Math.max(26,mar+6))+i*lgap));
-    ly=wide?jy:Math.round(nb+(phone?36:32));
-    var llabs=['CV','TRIG','ENV'];
-    panel(lx[0]-(wide?13:40),lx[ln-1]+13,ly,false);
-    // grey cables, nested so they never cross: [left jack, right jack, low point, colour, opacity, width]
-    var plan;
-    if(wide)       plan=[[1,rCLK,nb-60,'#cfcbc2',.55,2.1],[0,rPITCH,nb+10,'#9a968f',.6,2.2]];
-    else if(phone) plan=[[1,rCLK,ly+(tag.t-ly)*.32,'#cfcbc2',.6,2.1],[0,rPITCH,ly+(tag.t-ly)*.5,'#9a968f',.65,2.2]];
-    else           plan=[[1,rCLK,ly+(tag.t-ly)*.6,'#cfcbc2',.55,2.1],[0,rPITCH,ly+(tag.t-ly)*.8,'#9a968f',.6,2.2]];
-    var usedL={},usedR={},P=n-1; usedR[P]=1;
-    var pers=[8.6,7.1,9.4], phs=[0,2.1,4.0];
-    plan.forEach(function(q,k){
-      usedL[q[0]]=usedR[q[1]]=1;
-      var pts=catenary([lx[q[0]],ly],[xs[q[1]],jy],Math.max(q[2],Math.max(ly,jy)+40),phone?22:30);
-      make({pts:pts,col:q[3],op:q[4],w:q[5],per:pers[k]*.75,ph:phs[k],amp:phone?9:11,sg:1,a0:leave(pts,false),a1:leave(pts,true),L:q[0],R:q[1]});
-    });
-    // pink: OUT -> Booking (side-on plug)
-    var pc=null;
-    if(bk){
-      var L=phone?20:26, tx=Math.round(bk.r)-2, ty=Math.round(bk.t+bk.h/2), ex2=tx+L, px=xs[P], pts;
+    var mar=top.l, wide=mar>=84, lx=[], ly, lgap=wide?M.min(26,(mar-40)/2):30;
+    for(i=0;i<3;i++) lx.push(M.round((wide?mar/2-lgap:M.max(26,mar+6))+i*lgap));
+    ly=wide?jy:M.round(nb+(phone?36:32));
+    var J={}, N=phone?22:30, deep;
+    xs.forEach(function(x,i){ J[labs[i]]={x:x,y:jy,s:'R'}; });
+    ['CV','TRIG','LFO'].forEach(function(l,i){ J[l]={x:lx[i],y:ly,s:'L'}; });
+    // sag depth of the 1st, 2nd, 3rd grey cable between the strips (nested, so they never cross)
+    if(wide) deep=[nb-60,nb+10,nb+80];
+    else deep=(phone?[.32,.5,.68]:[.6,.8,.95]).map(function(f){return ly+(tag.t-ly)*f;});
+    deep=deep.map(function(d){return M.max(d,M.max(ly,jy)+40);});
+    G={phone:phone,J:J,N:N,deep:deep,jy:jy,ly:ly,pr:[xs[0]-(phone?13:28),xs[n-1]+(phone?13:28),jy,!phone],pl:[lx[0]-(wide?13:40),lx[2]+13,ly,false]};
+    if(bk){ // pink: OUT -> Booking (side-on plug)
+      var L=phone?20:26, tx=M.round(bk.r)-2, ty=M.round(bk.t+bk.h/2), ex2=tx+L, px=J.OUT.x;
+      J.BOOK={x:tx+L/2,y:ty,s:'B',tx:tx,L:L,ex:ex2};
       if(phone){
         // lazy S down the right side: out of OUT, a bow to the margin beside the name, a soft swing inward
         // over the dark right edge of the photo, then out again and hooked into the plug from the right.
-        var yA=nb, yB=nb+(ty-nb)*.5;
-        pts=[[px,jy,0],[px+(W-14-px)*.55,jy+(nb-jy)*.38,.35],[W-16,nb-20,.8],[W-62,yB,1],[W-13,ty-60,.45],[ex2,ty,0]];
-        pc=make({pts:pts,ph0:[px,jy-40],ph1:[ex2-40,ty-30],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:6,sg:.6,casing:1});
-      }else{
-        pts=catenary([px,jy],[ex2,ty],ty,30).reverse();
-        pc=make({pts:pts,ph1:[ex2-30,ty],col:PINK,hi:'#f6b5d2',op:1,w:2.3,per:6.4,ph:1.2,amp:7,sg:.6,casing:1});
-      }
-      pc.a0=leave(pts,false); pc.tx=tx; pc.ty=ty; pc.L=L;
+        var yB=nb+(ty-nb)*.5;
+        G.pk={pts:[[px,jy,0],[px+(W-14-px)*.55,jy+(nb-jy)*.38,.35],[W-16,nb-20,.8],[W-62,yB,1],[W-13,ty-60,.45],[ex2,ty,0]],ph0:[px,jy-40],ph1:[ex2-40,ty-30],amp:6};
+      }else G.pk={pts:cat([px,jy],[ex2,ty],ty,30),ph1:[ex2-30,ty],amp:7};
     }
-    render(performance.now());
-    xs.forEach(function(x,i){ jack(x,jy,labs[i],!usedR[i]); });
-    lx.forEach(function(x,i){ jack(x,ly,llabs[i],!usedL[i]); });
-    cables.forEach(function(c){
-      if(c===pc){ plugFront(xs[P],jy,PINK,c.a0); plugSide(c.tx,c.ty,PINK,c.L); }
-      else { plugFront(lx[c.L],ly,c.col,c.a0); plugFront(xs[c.R],jy,c.col,c.a1); }
+    G.len={a:plen(cat(jp('TRIG'),jp('GATE'),deep[0],N)),b:plen(cat(jp('CV'),jp('PITCH'),deep[1],N))};
+    G.len.c=G.len.b*.8; G.len.p=G.pk?plen(G.pk.pts):400;
+  }
+  function setT(c){ // dangle length: short, and never below the hero's bottom edge
+    var o=c.e[0].j||c.e[0].held?c.e[0]:c.e[1], A=o.j||o.held?pos(o):[0,0];
+    c.rlT=M.max(14,M.min(c.len*.5,G.phone?118:160,H-A[1]-(G.phone?34:38)));   // incl. the plug itself
+  }
+  function rest(c,e){ var o=c.e[c.e[0]===e?1:0], A=pos(o); e.x=e.px=A[0]+2; e.y=e.py=A[1]+c.rlT; c.rl=c.rlT; }
+
+  function base(c,rank){ // resting shape of a cable with both ends plugged
+    var j0=c.e[0].j,j1=c.e[1].j,A=jp(j0),B=jp(j1),s0=G.J[j0].s,s1=G.J[j1].s,N=G.N,pts,ph0=null,ph1=null,amp=G.phone?9:11;
+    if(c.pink) amp=G.phone?6:7;
+    if(c.pink&&j0==='OUT'&&j1==='BOOK'&&G.pk) return {pts:G.pk.pts,ph0:G.pk.ph0,ph1:G.pk.ph1,amp:G.pk.amp};
+    if(s0==='B'||s1==='B'){
+      var bi=s1==='B', O=bi?A:B, K=bi?B:A, ph=[K[0]-30,K[1]];
+      pts=cat(O,K,M.max(K[1],O[1]+40),N); if(bi) ph1=ph; else { pts.reverse(); ph0=ph; }
+    }else if(rank!=null) pts=cat(A,B,G.deep[M.min(rank,2)],N);
+    else pts=cat(A,B,M.max(A[1],B[1])+M.max(30,M.min(120,M.hypot(B[0]-A[0],B[1]-A[1])*.3)),N);
+    return {pts:pts,ph0:ph0,ph1:ph1,amp:amp};
+  }
+  function shape(c,now){ // current points of a cable
+    var e0=c.e[0],e1=c.e[1],b=c.base,p,i;
+    if(c.fall){
+      var f=c.fall, t=(now-f.t)/1000, dy=f.vy*t+900*t*t, dx=f.vx*t, r=f.r*t, cs=M.cos(r), sn=M.sin(r);
+      p=f.p.map(function(q){ var x=q[0]-f.cx, y=q[1]-f.cy; return [f.cx+x*cs-y*sn+dx, f.cy+x*sn+y*cs+dy]; });
+      return {p:p};
+    }
+    if(e0.j&&e1.j){
+      var w=2*PI/c.pr, sw=b.amp*(M.sin(w*tc+c.ph)+.22*M.sin(1.63*w*tc+c.ph*1.7)), lift=sag*c.sg; // slow, slightly irregular
+      return {p:b.pts.map(function(q){return [q[0]+sw*q[2], q[1]+lift*q[2]+M.abs(sw)*.12*q[2]];}),ph0:b.ph0,ph1:b.ph1};
+    }
+    var A=pos(e0),B=pos(e1),d=M.hypot(B[0]-A[0],B[1]-A[1]);
+    var len=(e0.held&&e1.j||e1.held&&e0.j)?M.max(M.min(c.len,d*1.2+80),d*1.01):M.max(c.rl,d*1.004);
+    p=catLen(A,B,len,G.N);
+    return {p:p,ph0:e0.j&&G.J[e0.j].s==='B'?[A[0]-30,A[1]]:null,ph1:e1.j&&G.J[e1.j].s==='B'?[B[0]-30,B[1]]:null};
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    panel.apply(null,G.pr); panel.apply(null,G.pl);
+    rings={};
+    Object.keys(G.J).forEach(function(j){
+      var q=G.J[j];
+      if(q.s!=='B') jack(q.x,q.y,j,!occ(j));
+      rings[j]=el(svg,'circle',{cx:q.s==='B'?q.tx+5:q.x,cy:q.y,r:q.s==='B'?9:11.5,fill:'none',stroke:INK,'stroke-width':.8,'stroke-opacity':0});
     });
+    var lr=cabs.filter(function(c){ return live(c)&&c.e[0].j&&c.e[1].j&&G.J[c.e[0].j].s+G.J[c.e[1].j].s in {LR:1,RL:1}&&!(c.pink&&c.e[0].j==='OUT'&&c.e[1].j==='BOOK'); });
+    lr.sort(function(a,b){ return M.abs(jp(a.e[1].j)[0]-jp(a.e[0].j)[0])-M.abs(jp(b.e[1].j)[0]-jp(b.e[0].j)[0]); });
+    cabs.forEach(function(c){
+      c.p0=c.p1=c.p2=null; c.pg=[null,null]; c.fp=[null,null];
+      if(c.fallen) return;
+      c.len=G.len[c.k]; setT(c); c.pr=c.pink?c.per:c.per*.75; c.sg=c.pink?.6:1;
+      var op=c.pink?1:c.op+(G.phone?.05:0);
+      c.base=c.e[0].j&&c.e[1].j?base(c,lr.indexOf(c)<0?null:lr.indexOf(c)):null;
+      if(c.pink) c.p0=el(svg,'path',{fill:'none',stroke:BG,'stroke-width':c.w+2.2,'stroke-opacity':.9});
+      c.p1=el(svg,'path',{fill:'none',stroke:c.col,'stroke-width':c.w,'stroke-opacity':op});
+      c.p2=el(svg,'path',{fill:'none',stroke:c.pink?'color-mix(in srgb,var(--pink),#fff 45%)':INK,'stroke-width':.6,'stroke-opacity':op*.7,transform:'translate(-.55,-.5)'});
+    });
+    cabs.forEach(function(c){
+      if(c.fallen) return;
+      c.e.forEach(function(e,i){
+        var q=e.j&&G.J[e.j];
+        if(q&&q.s==='B'){ plugSide(svg,c.col,q.L).setAttribute('transform','translate('+q.tx+','+q.y+')'); c.pg[i]={st:1}; }
+        else if(q) c.pg[i]=plugFront(c.col);
+        else { c.pg[i]={g:plugSide(svg,c.col,G.phone?18:22),L:G.phone?18:22}; }
+      });
+    });
+    hi(); paint();
+  }
+  function render(now){
+    cabs.forEach(function(c){
+      if(c.fallen||!c.p1) return;
+      var s=shape(c,now), p=s.p, d=smooth(p,s.ph0,s.ph1);
+      if(c.p0) c.p0.setAttribute('d',d); c.p1.setAttribute('d',d); c.p2.setAttribute('d',d);
+      for(var i=0;i<2;i++){
+        var g=c.pg[i]; if(!g||g.st) continue;
+        var P=i?p[p.length-1]:p[0], a=leave(p,i===1);
+        if(g.f){ g.g.setAttribute('transform','translate('+P[0].toFixed(1)+','+P[1].toFixed(1)+')'); g.b.setAttribute('transform','rotate('+(a*180/PI-90).toFixed(1)+')'); }
+        else {
+          var ca=M.cos(a), sa=M.sin(a);
+          g.g.setAttribute('transform','translate('+(P[0]-g.L*ca).toFixed(1)+','+(P[1]-g.L*sa).toFixed(1)+') rotate('+(a*180/PI).toFixed(1)+')');
+          c.fp[i]=[P[0]-g.L*.5*ca,P[1]-g.L*.5*sa];
+          if(c.fall&&P[1]-g.L>H+20&&p.every(function(q){return q[1]>H+20;})) c.gone=1;
+        }
+      }
+    });
+    cabs.forEach(function(c){ if(c.gone){ c.gone=0; land(c); } });
+  }
+  function paint(){ // one frame now (reduced motion: free ends simply hang straight down)
+    if(rm) cabs.forEach(function(c){ if(live(c)) c.e.forEach(function(e,i){ var o=c.e[1-i]; if(!e.j&&!e.held&&(o.j||o.held)) rest(c,e); }); });
+    render(performance.now());
+  }
+  function phys(dt){ // free ends: verlet pendulum on a rope that reels in to a short dangle
+    cabs.forEach(function(c){
+      if(!live(c)) return;
+      c.e.forEach(function(e,i){
+        var o=c.e[1-i]; if(e.j||e.held||!(o.j||o.held)) return;
+        var A=pos(o), n=M.max(1,M.round(dt*60)), h=dt/n, wind=clk?40*M.sin(2*PI*tc/3.4+c.ph):0;
+        c.rl+=(c.rlT-c.rl)*(1-M.exp(-dt/.35));
+        for(var k=0;k<n;k++){
+          var dm=c.rlT<60?.93:.978, vx=(e.x-e.px)*dm, vy=(e.y-e.py)*dm; e.px=e.x; e.py=e.y;
+          e.x+=vx+wind*h*h; e.y+=vy+1800*h*h;
+          var dx=e.x-A[0], dy=e.y-A[1], d=M.hypot(dx,dy); if(d>c.rl){ e.x=A[0]+dx*c.rl/d; e.y=A[1]+dy*c.rl/d; }
+        }
+      });
+    });
+  }
+
+  // ---- patch actions ----
+  function free(c,i,kick,v){
+    var e=c.e[i]; if(e.j){ var P=jp(e.j); e.x=P[0]; e.y=P[1]; e.j=null; }
+    e.held=0; e.px=e.x-(v?v[0]:0); e.py=e.y-(v?v[1]:0)+(kick?5:0); c.ft=++seq;
+    var o=c.e[1-i];
+    if(!o.j&&!o.held) return fall(c,v);
+    var A=pos(o); setT(c); c.rl=M.max(10,M.hypot(e.x-A[0],e.y-A[1]));
+  }
+  function fall(c,v){ // both ends out: the cable drops out of the hero and lands on the floor
+    if(rm||!vis) return land(c);
+    var s=shape(c,performance.now()).p, cx=0, cy=0;
+    s.forEach(function(q){ cx+=q[0]/s.length; cy+=q[1]/s.length; });
+    c.fall={t:performance.now(),p:s,cx:cx,cy:cy,vx:(v?v[0]*40:0)+(M.random()-.5)*50,vy:v?M.max(-400,v[1]*50):-110,r:(M.random()-.5)*.9};
     start();
   }
+  function land(c){ c.fall=null; c.fallen=1; c.e.forEach(function(e){ e.j=null; e.held=0; }); if(hold&&hold.c===c) hold=null; draw(); drawFloor(); apply(); }
+  function plug(c,i,j){
+    var e=c.e[i]; e.j=j; e.held=0; c.fall=null;
+  }
+  function spawn(j){ // pull a cable out of an empty source jack: a cable from the floor first, then a spare one
+    var c=null;
+    cabs.forEach(function(q){ if(!c&&!q.pink&&q.fallen) c=q; });
+    if(!c){ var k=['a','b','c'].filter(function(k){ return !cabs.some(function(q){return q.k===k;}); })[0]; if(!k) return null; c=mk(k,null,null); cabs.push(c); }
+    var P=jp(j); c.fallen=0; c.fall=null; c.len=G.len[c.k];
+    c.e=[{j:j},{j:null,x:P[0],y:P[1],px:P[0],py:P[1]+5}]; c.ft=++seq; setT(c); c.rl=10;
+    if(floor) drawFloor();
+    return c;
+  }
+  function home(c){ // a cable picked up from the floor goes back to its jacks
+    c.fallen=0; c.fall=null; c.len=G.len[c.k];
+    var h=c.home.filter(function(j){ return j&&G.J[j]; });
+    h.forEach(function(j){ var o=occ(j); if(o&&o!==c) free(o,o.e[0].j===j?0:1,1); });
+    c.e=c.home.map(function(j){ return {j:j&&G.J[j]?j:null}; });
+    if(!c.e[0].j&&!c.e[1].j){ if(c.pink) c.e[0].j='OUT'; else { cabs.splice(cabs.indexOf(c),1); return; } }
+    c.e.forEach(function(e,i){ if(!e.j){ var o=pos(c.e[1-i]); e.x=e.px=o[0]; e.y=e.py=o[1]; free(c,i,1); } });
+  }
+  function tap(h){
+    if(h.c){
+      var c=h.c, e=c.e[h.i];
+      if(e.j) return free(c,h.i,1), 1;
+      if(c.pink){ var j=c.home[h.i]; if(j&&G.J[j]&&!occ(j)) return plug(c,h.i,j), 1; return 0; }
+      cabs.splice(cabs.indexOf(c),1); return 1;   // a dangling grey cable is put away
+    }
+    var d=lastDang();
+    if(G.J[h.j].s==='L'&&spawn(h.j)) return 1;     // an empty CV / TRIG / LFO hands out a new cable
+    if(d) return plug(d,d.e[0].j?1:0,h.j), 1;
+    var pk=cabs.filter(function(c){return c.pink&&c.fallen;})[0];
+    if(pk){ home(pk); return 1; }
+    return 0;
+  }
+  function apply(){ // patch -> page
+    function src(d){ var c=occ(d); if(!c||!G.J[d]) return 'off'; var o=c.e[c.e[0].j===d?1:0].j; return o==='LFO'?'lfo':o==='TRIG'||o==='OUT'?'trig':o==='CV'?'cv':'off'; }
+    var on={}, p=src('PITCH'), k=src('GATE'), o=occ('OUT');
+    if(p!=='cv') on['pa-pitch-'+p]=1;
+    if(k==='off'||k==='lfo') on['pa-txt-'+k]=1;
+    ['CLK','FM'].forEach(function(d){ var s=src(d); if(s!=='off') on['pa-'+(d==='CLK'?'img':'fm')+'-'+s]=1; });
+    if(!o||o!==occ('BOOK')) on['pa-out-off']=1;
+    if(on['pa-txt-off']) root.classList.remove('pa-txt-back');
+    if(root.classList.contains('pa-txt-off')&&!on['pa-txt-off']){ root.classList.add('pa-txt-back'); clearTimeout(backT); backT=setTimeout(function(){ root.classList.remove('pa-txt-back'); },1500); }
+    if((on['pa-txt-off']||on['pa-txt-lfo'])&&!stag){ stag=1; document.querySelectorAll(TX).forEach(function(e){ e.style.setProperty('--fd',(M.random()*.2).toFixed(2)); }); }
+    clk=k!=='off';
+    var r=src('RST');                       // RST retriggers the page: CV once, LFO every 4 s, TRIG every bar
+    if(r!==rstS){ clearInterval(rstT); rstT=0; rstS=r; if(r!=='off'){ retrig(); if(!rm&&r!=='cv') rstT=setInterval(retrig,r==='trig'?1714:4000); } }
+    ['pitch-off','pitch-lfo','pitch-trig','txt-off','txt-lfo','img-cv','img-lfo','img-trig','fm-cv','fm-lfo','fm-trig','out-off'].forEach(function(n){ root.classList.toggle('pa-'+n,!!on['pa-'+n]); });
+  }
+  // ---- retrigger (RST): all visible text scrambles and resolves, the photo develops again, ORDER / strikes replay ----
+  var rstS='off', rstT=0, scr=0, GL='ABCDEFGHKLMNOPRSTVWXYZ', scrN=[], scrE=[], backT=0, stag=0;
+  var TX='.top .label,.name,.tag,.hero-foot .btn,.head>*,.set .tx,.quote,.article>*,.gig time,.gig>div,.gigs-empty,.big,.ans,.rel>div,.bio,.facts dt,.facts dd,.book .btn,.sign';
+  function unscr(){ // put every scrambled text node and locked box back exactly as it was
+    scrN.forEach(function(it){ it.n.nodeValue=it.o; }); scrE.forEach(function(x){ x[0].style.width=x[1]; x[0].style.height=x[2]; }); scrN=[]; scrE=[];
+  }
+  function seen(e){ var r=e.getBoundingClientRect(); return r.bottom>0&&r.top<innerHeight&&r.height>0; }
+  function retrig(){
+    if(document.hidden) return;
+    if(rm){ if(document.body.animate) document.body.animate([{opacity:1},{opacity:.45},{opacity:1}],{duration:420}); return; }
+    unscr(); cancelAnimationFrame(scr);
+    var budget=1800, seenN=new Set();
+    document.querySelectorAll(TX).forEach(function(h){
+      if(budget<=0||!seen(h)) return;
+      var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n,got=0;
+      while((n=w.nextNode())&&budget>0){
+        if(seenN.has(n)||!/[A-Za-z0-9]/.test(n.nodeValue)) continue;
+        seenN.add(n); got=1; var o=n.nodeValue; budget-=o.length;
+        scrN.push({n:n,o:o,c:o.split(''),r:o.split('').map(function(c){ return /[A-Za-z0-9À-ÿ]/.test(c)?110+M.random()*480:-1; })});
+      }
+      if(got){ scrE.push([h,h.style.width,h.style.height]); h.style.width=h.offsetWidth+'px'; h.style.height=h.offsetHeight+'px'; }
+    });
+    if(scrN.length){
+      var t0=performance.now(), last=-99;
+      (function step(now){
+        var t=now-t0;
+        if(t>=620){ unscr(); scr=0; return; }
+        if(t-last>=48){ last=t; scrN.forEach(function(it){ it.n.nodeValue=it.c.map(function(c,i){ if(it.r[i]<0||t>=it.r[i]) return c; var g=/[0-9]/.test(c)?'0123456789':c>='a'&&c<='z'||c>'ß'?'abcdefghklmnoprstuvwxyz':GL; return g[M.random()*g.length|0]; }).join(''); }); }
+        scr=requestAnimationFrame(step);
+      })(t0);
+    }
+    var im=document.querySelector('.hero-bg img');
+    if(im&&seen(im)){ im.style.transition='none'; im.classList.remove('in'); void im.offsetWidth; im.style.transition='filter 1.3s cubic-bezier(.2,.7,.2,1)'; im.classList.add('in'); }
+    var on=[document.querySelector('#order .big'),document.querySelector('.signoff .sign')].filter(function(e){ return e&&e.classList.contains('on')&&seen(e); });
+    if(on.length){
+      root.classList.add('pa-re'); on.forEach(function(e){ e.classList.remove('on'); }); void document.body.offsetWidth;
+      root.classList.remove('pa-re'); void document.body.offsetWidth;
+      requestAnimationFrame(function(){ on.forEach(function(e){ e.classList.add('on'); }); });
+    }
+  }
+  function count(){ if(egg) return; egg=1; var g=window.goatcounter; if(g&&g.count) g.count({path:'easter-patch',title:'patch cables',event:true}); }
+  function hi(){ // a very quiet ring on the jacks a held / dangling cable could go into
+    var dg=hold||lastDang();
+    Object.keys(rings).forEach(function(j){ rings[j].setAttribute('stroke-opacity',j===tgt?.8:dg&&!occ(j)?(hold?.26:.16):0); });
+  }
+
+  // ---- floor: fallen cables lie on the footer line ----
+  function drawFloor(){
+    var ft=document.querySelector('footer'), hd=ft&&ft.querySelector('.head'), fl=cabs.filter(function(c){return c.fallen;});
+    if(!hd||(!floor&&!fl.length)) return;
+    if(!floor){ floor=el(null,'svg',{'aria-hidden':'true','class':'floor'}); ft.appendChild(floor); }
+    while(floor.firstChild) floor.removeChild(floor.firstChild);
+    floor.style.display=fl.length?'':'none';
+    var fr=ft.getBoundingClientRect(), hr=hd.getBoundingClientRect(), fw=fr.width, x=hr.left-fr.left;
+    floor.style.top=(hr.top-fr.top-30)+'px'; floor.setAttribute('viewBox','0 0 '+fw+' 30'); floor.setAttribute('width',fw); floor.setAttribute('height',30);
+    fl.forEach(function(c,k){
+      var L=18, wl=M.max(60,M.min(c.len*.3,190,(hr.width-4*L-24)/2)), x0=x+L+k*(wl+2*L+20), y=24.9, pts=[[x0,y]];
+      if(x0+wl+L>x+hr.width) x0=x+L+(k%2)*(wl*.4);
+      pts=[[x0,y],[x0+7,27.6]];
+      for(var u=1;u<6;u++) pts.push([x0+7+(wl-14)*u/6,28.4-.6*M.sin(u*1.9+k)]);
+      pts.push([x0+wl-7,27.6],[x0+wl,y]);
+      var d=smooth(pts,[x0-8,y],[x0+wl+8,y]), g=el(floor,'g',{});
+      if(c.pink) el(g,'path',{d:d,fill:'none',stroke:BG,'stroke-width':c.w+2.2});
+      el(g,'path',{d:d,fill:'none',stroke:c.col,'stroke-width':c.w,'stroke-opacity':c.pink?1:c.op+.1,'stroke-linecap':'round'});
+      plugSide(g,c.col,L).setAttribute('transform','translate('+(x0-L)+','+y+')');
+      plugSide(g,c.col,L).setAttribute('transform','translate('+(x0+wl+L)+','+y+') rotate(180)');
+      var hit=el(g,'path',{d:'M'+(x0-L)+','+y+' H'+(x0+wl+L),stroke:'#000','stroke-opacity':0,'stroke-width':28,'class':'hit'});
+      hit.addEventListener('click',function(){ home(c); draw(); drawFloor(); apply(); });
+    });
+  }
+
+  // ---- pointer: hold a plug and drag it; taps as a fallback ----
+  function hp(e){ var r=hero.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+  function pick(x,y,R,el0){
+    if(!G) return null;
+    var lk=!!(el0&&el0.closest&&el0.closest('a,button'));   // over a link only a loose plug right under the pointer counts
+    var best=null,bd=R*R,dg=!!lastDang(),pf=pinkOff();
+    var ok=function(j){ var q=G.J[j]; return !occ(j)&&(dg||q.s==='L'||pf&&(j==='OUT'||j==='BOOK')); };
+    if(!lk) for(var j in G.J){ var q0=G.J[j]; if((q0.x-x)*(q0.x-x)+(q0.y-y)*(q0.y-y)<144&&ok(j)) return {j:j}; }   // a jack hit dead-on wins over a swinging plug
+    cabs.forEach(function(c){ if(live(c)) c.e.forEach(function(e,i){
+      var P=e.j?[G.J[e.j].x,G.J[e.j].y]:c.fp[i]; if(!P) return; if(lk&&(e.j||(P[0]-x)*(P[0]-x)+(P[1]-y)*(P[1]-y)>196)) return;
+      var d=(P[0]-x)*(P[0]-x)+(P[1]-y)*(P[1]-y)-(e.j?0:60*R); if(d<bd){ bd=d; best={c:c,i:i}; }
+    }); });
+    if(best||lk) return best;
+    Object.keys(G.J).forEach(function(j){
+      var q=G.J[j], d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);
+      if(d<bd&&ok(j)){ bd=d; best={j:j}; }
+    });
+    return best;
+  }
+  function near(x,y,R){ var b=null,bd=R*R; Object.keys(G.J).forEach(function(j){ var q=G.J[j], d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y); if(d<bd&&!occ(j)){ bd=d; b=j; } }); return b; }
+  function grab(){
+    var h=press.h,c,i;
+    if(h.c){ c=h.c; i=h.i; var e=c.e[i]; if(e.j){ var P=jp(e.j); e.x=P[0]; e.y=P[1]; e.j=null; } }
+    else { if(G.J[h.j].s!=='L') return 0; c=spawn(h.j); if(!c) return 0; i=1; }
+    var o=c.e[1-i]; c.e[i].held=1; hold={c:c,i:i};
+    if(!o.j){ c.rl=M.max(10,M.hypot(o.x-c.e[i].x,o.y-c.e[i].y)); setT(c); }
+    count(); draw(); apply(); return 1;
+  }
+  hero.addEventListener('touchstart',function(e){ // block scrolling only when the finger lands on a plug / jack
+    if(e.touches.length===1){ var p=hp(e.touches[0]); if(pick(p[0],p[1],22,e.target)) e.preventDefault(); }
+  },{passive:false});
+  hero.addEventListener('pointerdown',function(e){
+    if(press||e.button>0) return;
+    var p=hp(e), h=pick(p[0],p[1],e.pointerType==='touch'?22:16,e.target); if(!h) return;
+    press={id:e.pointerId,x:p[0],y:p[1],h:h,m:0,lx:p[0],ly:p[1],lt:e.timeStamp,vx:0,vy:0,touch:e.pointerType==='touch'};
+    try{ hero.setPointerCapture(e.pointerId); }catch(_){}
+    if(e.pointerType==='mouse') e.preventDefault();
+  });
+  hero.addEventListener('pointermove',function(e){
+    var p=hp(e);
+    if(!press){ if(e.pointerType==='mouse') hero.style.cursor=pick(p[0],p[1],16,e.target)?'grab':''; return; }
+    if(e.pointerId!==press.id) return;
+    if(!press.m){ if(M.hypot(p[0]-press.x,p[1]-press.y)<6) return; if(!grab()){ press=null; return; } press.m=1; hero.style.cursor='grabbing'; }
+    var dt=M.max(8,e.timeStamp-press.lt); press.vx=(p[0]-press.lx)/dt; press.vy=(p[1]-press.ly)/dt; press.lx=p[0]; press.ly=p[1]; press.lt=e.timeStamp;
+    if(!hold) return;
+    var e2=hold.c.e[hold.i]; e2.x=p[0]; e2.y=p[1];
+    var t=near(p[0],p[1],press.touch?36:30); if(t!==tgt){ tgt=t; hi(); }
+    if(!raf) paint();
+  });
+  function up(e){
+    if(!press||e.pointerId!==press.id) return;
+    var p=press; press=null; hero.style.cursor='';
+    if(p.m&&hold){
+      var c=hold.c,i=hold.i,t=tgt; hold=null; tgt=null; c.e[i].held=0;
+      if(t) plug(c,i,t); else free(c,i,0,[p.vx*16,p.vy*16]);
+    }else if(!p.m&&e.type==='pointerup'){ if(!tap(p.h)) return; count(); }
+    else return;
+    draw(); drawFloor(); apply(); start();
+  }
+  hero.addEventListener('pointerup',up); hero.addEventListener('pointercancel',up);
+
+  // animation loop: only while the hero is on screen, ~30 fps is plenty for motion this slow (60 while dragging)
+  var raf=0, vis=true, lastT=0, lastY=scrollY, vel=0, touch=0;
+  function poke(){ touch=M.min(16,touch+8); start(); }
+  hero.addEventListener('touchstart',poke,{passive:true});
+  hero.addEventListener('pointerdown',poke);
+  function frame(now){
+    raf=0; if(!vis) return;
+    var dt=now-lastT, fast=hold||cabs.some(function(c){return c.fall;});
+    if(dt>=(fast?0:30)){
+      dt=M.min(dt,100)/1000; lastT=now;
+      var y=scrollY, v=(y-lastY)/dt; lastY=y;              // px/s
+      vel+=(v-vel)*(1-M.exp(-dt/.35));                     // low-pass the velocity
+      var target=M.max(-14,M.min(14,vel*.02))+touch;       // page moves up -> loops lag and hang a touch lower
+      sag+=(target-sag)*(1-M.exp(-dt/.5)); touch*=M.exp(-dt/.9);
+      if(clk) tc+=dt;                                      // nothing in GATE: the sway stands still
+      phys(dt); render(now);
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(!rm&&vis&&!raf&&cabs.length){ lastT=0; lastY=scrollY; raf=requestAnimationFrame(frame); } }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } cabs.filter(function(c){return c.fall;}).forEach(land); }
+  function layout(){
+    measure();
+    cabs.forEach(function(c){ if(live(c)) c.e.forEach(function(e){ if(e.j&&!G.J[e.j]){ e.j=null; e.held=0; e.x=e.y=0; e.lost=1; } }); });
+    cabs.forEach(function(c){
+      if(!live(c)) return;
+      c.len=G.len[c.k]; setT(c);
+      if(!c.e[0].j&&!c.e[1].j){ c.fallen=1; return; }
+      c.e.forEach(function(e){ if(!e.j&&!e.held){ rest(c,e); if(e.lost){ e.lost=0; c.ft=++seq; } } });
+    });
+    draw(); drawFloor(); apply(); start();
+  }
   var tmr=0;
-  function relayout(){ clearTimeout(tmr); tmr=setTimeout(function(){ if(innerWidth!==lastW||hero.offsetHeight!==H) layout(); },200); }
-  layout();
+  function relayout(){ clearTimeout(tmr); tmr=setTimeout(function(){ if(innerWidth!==lastW||hero.offsetHeight!==H) layout(); else if(floor) drawFloor(); },200); }
+  reset(); layout();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
   addEventListener('load',layout);
   addEventListener('resize',relayout);
