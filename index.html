@@ -293,7 +293,9 @@ main,footer{position:relative;z-index:3}
     .gig:has(.go:active) h3::after,.gig:has(.go:hover) h3::after{color:var(--pink);transform:translate(2px,-2px)}
   }
   @media (min-width:861px){.gig{display:grid;grid-template-columns:minmax(0,760px) auto;column-gap:40px;justify-content:space-between}.gig time,.gig>div{grid-column:1}.gig .go{grid-column:2;grid-row:1/span 2;align-self:end;margin:0}}
-  .gigs-empty{margin:0;color:var(--muted)}
+  .gigs-empty{position:relative;margin:0 0 0 5px;padding:2px 0 4px clamp(20px,2.4vw,30px);border-left:1px solid var(--pink);color:var(--muted)}
+  .gigs-empty::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--pink)}
+  .gigs:not(:has(.gig)){display:none}
   </style>
   <style>
   .quote{font:400 clamp(40px,5vw,80px)/1.02 var(--display);text-transform:uppercase;margin:0;max-width:19ch;text-wrap:balance}
@@ -326,13 +328,12 @@ main,footer{position:relative;z-index:3}
       <div class="head"><h2 class="label">Dates</h2></div>
       <!-- GIGS: one <li> per date, sorted by date. data-until = when it disappears (morning after the show). -->
       <ul class="gigs" id="gigs">
-        <li class="gig" data-until="2026-12-26T09:00:00+01:00">
-          <time datetime="2026-12-25"><span class="d">25</span><span class="label m">Fri · Dec</span></time>
+        <li class="gig" data-until="2027-01-02T09:00:00+01:00">
+          <time datetime="2027-01-01"><span class="d">01</span><span class="label m">Fri · Jan</span></time>
           <div>
-            <h3>PHASE:ONE Xmas Special</h3>
-            <p><b>Lokschuppen Berlin</b> · Revaler Straße 99, Berlin-Friedrichshain · 23:00 · B2B live set with Nycto · Free entry with RA ticket</p>
+            <h3>New Year</h3>
+            <p><b>Private party</b> · Live set</p>
           </div>
-          <a class="go" href="https://ra.co/events/2572647" target="_blank" rel="noopener" data-goatcounter-click="ra-phaseone-xmas">RA tickets ↗</a>
         </li>
       </ul>
       <p class="gigs-empty" id="gigs-empty" hidden>New dates soon. Booking: <a class="ul" href="mailto:subfreqs.berlin@gmail.com">Subfreqs Berlin</a></p>
@@ -753,7 +754,7 @@ footer .head{margin:0;flex-wrap:wrap;border-top:1px solid var(--line);padding-to
   }
   function dates(){ var d=document.getElementById('dates'), g=document.getElementById('gigs'); if(!d||!g) return;
     var any=[].some.call(g.children,function(li){return !li.hidden&&li.offsetParent!==null;});
-    d.hidden=!any; var a=document.querySelector('.drawer nav a[href="#dates"]'); if(a) a.hidden=!any; }
+    var e=document.getElementById('gigs-empty'); if(e) e.hidden=any; }
   if(document.readyState==='complete') dates(); else addEventListener('load',dates);
 })();
 (function(){var y=document.getElementById('gig-yr'); if(y) y.textContent='Live '+new Date().getFullYear();})();
